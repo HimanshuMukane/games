@@ -1,0 +1,76 @@
+/* ==========================================================================
+   Pac-Man Lite — Gameplay Stage & Responsive Maze Canvas (#screen-play)
+   ========================================================================== */
+
+#screen-play.active {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.play-viewport {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: clamp(6px, 1.5dvh, 14px) clamp(8px, 2vw, 20px) clamp(8px, 1.5dvh, 14px);
+  position: relative;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.maze-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #04050a;
+  border: 2px solid #1e357d;
+  box-shadow:
+    0 0 0 1px rgba(63, 109, 255, 0.35),
+    0 18px 54px rgba(0, 0, 0, 0.78),
+    0 0 56px rgba(59, 107, 255, 0.18);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.maze-stage.is-plus {
+  border-color: #5c1f35;
+  box-shadow:
+    0 0 0 1px rgba(255, 75, 92, 0.35),
+    0 18px 54px rgba(0, 0, 0, 0.78),
+    0 0 56px rgba(255, 75, 92, 0.16);
+}
+
+#game {
+  display: block;
+  touch-action: none;
+}
+
+.play-micro-hint {
+  flex: 0 0 auto;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(142, 160, 212, 0.65);
+  text-align: center;
+  pointer-events: none;
+}
+
+@media (max-height: 620px), (max-width: 640px) {
+  .play-micro-hint {
+    display: none;
+  }
+}

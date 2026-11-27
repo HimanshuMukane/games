@@ -1,0 +1,290 @@
+/* ==========================================================================
+   15 Sliding Puzzle — Gameplay Board, Animated Tiles & Directional Indicators
+   ========================================================================== */
+
+#screen-game.active {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+#board-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(10px, 2.2dvh, 24px) clamp(12px, 3vw, 32px);
+}
+
+/* Square Board Container — scaled responsively by JS ResizeObserver (--board-px) with CSS fallback */
+#board {
+  --n: 4;
+  --tile-gap: clamp(6px, 1.1vw, 10px);
+  --board-pad: clamp(8px, 1.3vw, 12px);
+  --board-px: min(90vw, 66dvh, 580px);
+  position: relative;
+  width: var(--board-px);
+  height: var(--board-px);
+  padding: var(--board-pad);
+  background: linear-gradient(160deg, #151e3b 0%, #0e152c 100%);
+  border-radius: 14px;
+  border: 2px solid #2e3b68;
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.58),
+    inset 0 0 36px rgba(3, 6, 18, 0.55),
+    0 0 0 1px rgba(125, 211, 252, 0.08);
+  touch-action: none;
+  flex-shrink: 0;
+}
+
+#board.is-single-mode {
+  border-color: rgba(129, 140, 248, 0.45);
+}
+
+/* Recessed Grid Slot Guides */
+.board-slots {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--n), minmax(0, 1fr));
+  gap: var(--tile-gap);
+  pointer-events: none;
+}
+
+.board-slot {
+  border-radius: 10px;
+  background: rgba(6, 10, 24, 0.56);
+  border: 1px solid rgba(56, 75, 130, 0.25);
+  box-shadow: inset 2px 2px 6px rgba(2, 4, 12, 0.65);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 5px 7px;
+}
+
+.board-slot-num {
+  font-family: var(--font-display);
+  font-size: calc(var(--board-px) / var(--n) * 0.14);
+  font-weight: 700;
+  color: rgba(148, 163, 184, 0.14);
+  line-height: 1;
+}
+
+/* Tile Layer Positioned Over Exact Inner Slot Bounds */
+.board-tiles {
+  position: absolute;
+  inset: var(--board-pad);
+  pointer-events: none;
+}
+
+/* Individual Sliding Tile */
+.tile {
+  --r: 0;
+  --c: 0;
+  position: absolute;
+  pointer-events: auto;
+  width: calc((100% - (var(--n) - 1) * var(--tile-gap)) / var(--n));
+  height: calc((100% - (var(--n) - 1) * var(--tile-gap)) / var(--n));
+  left: calc(var(--c) * (100% + var(--tile-gap)) / var(--n));
+  top: calc(var(--r) * (100% + var(--tile-gap)) / var(--n));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #3b4a7d, #27345b);
+  border: 2px solid #4c5d99;
+  color: #f0f4ff;
+  cursor: default;
+  box-shadow:
+    0 5px 12px rgba(2, 5, 15, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition:
+    left 145ms cubic-bezier(0.22, 1, 0.36, 1),
+    top 145ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 120ms ease,
+    background 140ms ease,
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+  will-change: left, top;
+}
+
+.tile-num {
+  font-family: var(--font-display);
+  font-size: calc(var(--board-px) / var(--n) * 0.33);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 4px rgba(2, 5, 16, 0.55);
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* Subtle Indicator When Tile Is In Its Solved Home Slot */
+.tile.in-place {
+  background: linear-gradient(145deg, #35507c, #24385d);
+  border-color: rgba(74, 222, 128, 0.52);
+}
+
+.tile.in-place::before {
+  content: '';
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.75);
+}
+
+/* Movable Tiles Only */
+.tile.movable {
+  cursor: pointer;
+}
+
+/* Subtle Directional Arrow Toward Gap */
+.tile-arrow {
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: calc(var(--board-px) / var(--n) * 0.13);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--accent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+
+.tile[data-move-dir="up"] .tile-arrow {
+  top: 4px;
+  left: 50%;
+  transform: translate(-50%, 3px);
+}
+
+.tile[data-move-dir="down"] .tile-arrow {
+  bottom: 4px;
+  left: 50%;
+  transform: translate(-50%, -3px);
+}
+
+.tile[data-move-dir="left"] .tile-arrow {
+  left: 4px;
+  top: 50%;
+  transform: translate(3px, -50%);
+}
+
+.tile[data-move-dir="right"] .tile-arrow {
+  right: 4px;
+  top: 50%;
+  transform: translate(-3px, -50%);
+}
+
+/* Hover Highlight ONLY on Actually Movable Tiles */
+@media (hover: hover) {
+  .tile.movable:hover {
+    background: linear-gradient(145deg, #4b5fa3, #354782);
+    border-color: var(--accent);
+    box-shadow:
+      0 7px 16px rgba(2, 5, 15, 0.55),
+      0 0 14px rgba(125, 211, 252, 0.24),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    z-index: 2;
+  }
+
+  #board.is-single-mode .tile.movable:hover {
+    border-color: var(--accent-violet);
+    box-shadow:
+      0 7px 16px rgba(2, 5, 15, 0.55),
+      0 0 14px rgba(196, 181, 253, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+
+  .tile.movable:hover .tile-arrow {
+    opacity: 0.95;
+  }
+
+  .tile.movable[data-move-dir="up"]:hover .tile-arrow { transform: translate(-50%, 0); }
+  .tile.movable[data-move-dir="down"]:hover .tile-arrow { transform: translate(-50%, 0); }
+  .tile.movable[data-move-dir="left"]:hover .tile-arrow { transform: translate(0, -50%); }
+  .tile.movable[data-move-dir="right"]:hover .tile-arrow { transform: translate(0, -50%); }
+}
+
+.tile.movable:active {
+  transform: scale(0.97);
+}
+
+/* Hint Highlight (Classic Mode) */
+.tile.hint {
+  border-color: #7dd3fc;
+  box-shadow:
+    0 0 0 2px rgba(125, 211, 252, 0.55),
+    0 0 18px rgba(125, 211, 252, 0.42);
+  animation: hintPulse 0.6s ease-in-out infinite alternate;
+  z-index: 3;
+}
+
+.tile.hint .tile-arrow {
+  opacity: 1;
+}
+
+@keyframes hintPulse {
+  from { filter: brightness(1); }
+  to { filter: brightness(1.22); }
+}
+
+/* Victory Pop State */
+.tile.won {
+  background: linear-gradient(145deg, #22c55e, #15803d);
+  border-color: #86efac;
+  box-shadow:
+    0 6px 16px rgba(22, 163, 74, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  animation: tileWinPop 0.5s ease forwards;
+}
+
+.tile.won::before {
+  display: none;
+}
+
+@keyframes tileWinPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.07); }
+  100% { transform: scale(1); }
+}
+
+/* Compact Bottom Controls Footer */
+.play-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px clamp(12px, 2.5vw, 24px) max(8px, env(safe-area-inset-bottom, 8px));
+  flex-shrink: 0;
+}
+
+.play-hint {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(0.54rem, 0.8vw, 0.66rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(147, 163, 200, 0.72);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+@media (max-width: 620px) {
+  .play-hint {
+    font-size: 0.54rem;
+    letter-spacing: 0.04em;
+  }
+}
+
+@media (max-height: 520px) {
+  .play-footer {
+    display: none;
+  }
+}

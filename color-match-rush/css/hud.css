@@ -1,0 +1,141 @@
+/* ==========================================================================
+   Color Match Rush — In-Game Top HUD Bar
+   ========================================================================== */
+
+.hud-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  flex-shrink: 0;
+}
+
+.hud-pills {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(6px, 1.2vw, 12px);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.hud-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(6px, 1dvh, 9px) clamp(8px, 1.2vw, 14px);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  border: 2px solid var(--border-dim);
+  box-shadow: var(--shadow-hard);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  min-width: 0;
+}
+
+.hud-pill-label {
+  font-family: var(--font-display);
+  font-size: clamp(0.5rem, 0.78vw, 0.62rem);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7f93b8;
+  line-height: 1.1;
+}
+
+.hud-pill-val {
+  font-family: var(--font-display);
+  font-size: clamp(0.9rem, 1.65vw, 1.22rem);
+  font-weight: 900;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  color: #38bdf8;
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+}
+
+.hud-val-combo {
+  color: #fdba74;
+  text-shadow: 0 0 12px rgba(253, 186, 116, 0.45);
+}
+
+.hud-val-best {
+  color: #fde047;
+  text-shadow: 0 0 12px rgba(253, 224, 71, 0.45);
+}
+
+.hud-val-time {
+  color: #fda4af;
+  text-shadow: 0 0 12px rgba(253, 164, 175, 0.45);
+}
+
+.hud-pill.is-urgent {
+  border-color: var(--danger);
+  animation: hudUrgentPulse 0.65s ease-in-out infinite;
+}
+
+@keyframes hudUrgentPulse {
+  0%, 100% {
+    box-shadow: var(--shadow-hard);
+  }
+  50% {
+    box-shadow: var(--shadow-hard), 0 0 16px rgba(248, 113, 113, 0.55);
+  }
+}
+
+.hud-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.btn-hud-icon {
+  width: clamp(36px, 4.4vw, 44px);
+  height: clamp(38px, 5dvh, 46px);
+  padding: 0;
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  border: 2px solid var(--border-dim);
+  box-shadow: var(--shadow-hard);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.btn-hud-icon:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-hud-icon.is-muted {
+  border-color: rgba(248, 113, 113, 0.55);
+  color: #fda4af;
+}
+
+@media (max-width: 600px) {
+  .hud-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .hud-pills {
+    width: 100%;
+    order: 2;
+  }
+
+  .hud-controls {
+    width: 100%;
+    justify-content: flex-end;
+    order: 1;
+  }
+
+  .btn-hud-icon {
+    height: 34px;
+    width: 38px;
+    font-size: 0.72rem;
+  }
+}

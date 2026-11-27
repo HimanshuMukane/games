@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Color Match Rush</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Orbitron:wght@600;800;900&display=swap" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/hud.css" />
+  <link rel="stylesheet" href="css/game.css" />
+  <link rel="stylesheet" href="css/screens.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <!-- HOME SCREEN (100vw x 100dvh, zero scroll) -->
+    <section id="screen-home" class="screen active" aria-label="Home">
+      <header class="home-header">
+        <div class="home-brand">
+          <img class="brand-emblem" src="assets/ui/emblem.svg" alt="Color Match Rush Emblem" />
+          <div class="brand-titles">
+            <span class="brand-kicker">STROOP REFLEX ARCADE</span>
+            <h1 class="home-title">COLOR MATCH RUSH</h1>
+          </div>
+        </div>
+
+        <div class="home-header-actions">
+          <button id="btn-home-sound" class="btn btn-sm btn-sound" type="button" aria-pressed="false">SOUND: ON</button>
+        </div>
+      </header>
+
+      <main class="home-stage">
+        <div class="mode-grid">
+          <!-- Mode 1: Classic Stroop -->
+          <article id="card-classic" class="mode-card mode-classic is-selected" data-selected="true">
+            <div class="mode-card-top">
+              <div class="mode-card-bar">
+                <span class="mode-badge">40S RUSH</span>
+                <span class="mode-keycap">KEY 1</span>
+              </div>
+              <h2 class="mode-name">CLASSIC STROOP</h2>
+              <p class="mode-desc">40s rush: does the word meaning match its ink color? Build streaks up to x5!</p>
+            </div>
+
+            <div class="mode-preview" aria-hidden="true">
+              <span class="preview-word preview-word-classic">GREEN</span>
+              <span class="preview-caption">WORD = INK &rarr; MATCH</span>
+            </div>
+
+            <div class="mode-stats-row">
+              <div class="mode-stat-chip">
+                <span class="mode-stat-label">BEST</span>
+                <strong id="classic-best" class="mode-stat-value">0</strong>
+              </div>
+              <div class="mode-stat-chip">
+                <span class="mode-stat-label">STREAK</span>
+                <strong id="classic-streak" class="mode-stat-value mode-stat-streak">0</strong>
+              </div>
+            </div>
+
+            <div class="mode-actions">
+              <button id="btn-start-classic" class="btn btn-primary" type="button">START CLASSIC &#9654;</button>
+            </div>
+          </article>
+
+          <!-- Mode 2: Reverse Rule -->
+          <article id="card-reverse" class="mode-card mode-reverse" data-selected="false">
+            <div class="mode-card-top">
+              <div class="mode-card-bar">
+                <span class="mode-badge">TWIST MODE</span>
+                <span class="mode-keycap">KEY 2</span>
+              </div>
+              <h2 class="mode-name">REVERSE RULE</h2>
+              <p class="mode-desc">Every 6th answer flips the rule to REVERSE &mdash; Yes means mismatch! +15 base pts.</p>
+            </div>
+
+            <div class="mode-preview" aria-hidden="true">
+              <span class="preview-word preview-word-reverse">BLUE</span>
+              <span class="preview-caption">ON REVERSE: MISMATCH = MATCH</span>
+            </div>
+
+            <div class="mode-stats-row">
+              <div class="mode-stat-chip">
+                <span class="mode-stat-label">BEST</span>
+                <strong id="reverse-best" class="mode-stat-value">0</strong>
+              </div>
+              <div class="mode-stat-chip">
+                <span class="mode-stat-label">STREAK</span>
+                <strong id="reverse-streak" class="mode-stat-value mode-stat-streak">0</strong>
+              </div>
+            </div>
+
+            <div class="mode-actions">
+              <button id="btn-start-reverse" class="btn btn-violet" type="button">START REVERSE &#9654;</button>
+            </div>
+          </article>
+        </div>
+      </main>
+
+      <footer class="home-footer">
+        <p class="control-hint">
+          <span>1 / 2</span> OR <span>&larr; / &rarr;</span> CHOOSE MODE &middot;
+          <span>ENTER / SPACE</span> START &middot;
+          <span>M</span> MUTE &middot;
+          DURING PLAY: <span>L-CLICK</span> MATCH / <span>R-CLICK</span> NO MATCH
+        </p>
+        <div class="footer-palette-dots" aria-hidden="true">
+          <span class="palette-dot" style="background:#f87171;color:#f87171"></span>
+          <span class="palette-dot" style="background:#60a5fa;color:#60a5fa"></span>
+          <span class="palette-dot" style="background:#4ade80;color:#4ade80"></span>
+          <span class="palette-dot" style="background:#fde047;color:#fde047"></span>
+          <span class="palette-dot" style="background:#c084fc;color:#c084fc"></span>
+        </div>
+      </footer>
+    </section>
+
+    <!-- GAMEPLAY SCREEN -->
+    <section id="screen-game" class="screen" aria-label="Color Match Rush Gameplay">
+      <header class="hud-bar" aria-label="Gameplay HUD">
+        <div class="hud-pills">
+          <div class="hud-pill">
+            <span class="hud-pill-label">SCORE</span>
+            <strong id="hud-score" class="hud-pill-val">0</strong>
+          </div>
+          <div class="hud-pill">
+            <span class="hud-pill-label">COMBO</span>
+            <strong id="hud-combo" class="hud-pill-val hud-val-combo">x1</strong>
+          </div>
+          <div class="hud-pill">
+            <span class="hud-pill-label">BEST</span>
+            <strong id="hud-best" class="hud-pill-val hud-val-best">0</strong>
+          </div>
+          <div id="hud-time-pill" class="hud-pill">
+            <span class="hud-pill-label">TIME</span>
+            <strong id="hud-time" class="hud-pill-val hud-val-time">40s</strong>
+          </div>
+        </div>
+
+        <div class="hud-controls">
+          <button id="btn-hud-mute" class="btn btn-hud-icon" type="button" title="Toggle Sound (M)" aria-label="Toggle Sound">&#128266;</button>
+          <button id="btn-hud-restart" class="btn btn-hud-icon" type="button" title="Restart Run (R)" aria-label="Restart Run">&#8635;</button>
+          <button id="btn-hud-pause" class="btn btn-hud-icon" type="button" title="Pause Game (P / Esc)" aria-label="Pause Game">&#10074;&#10074;</button>
+        </div>
+      </header>
+
+      <main id="game-stage" class="game-stage">
+        <div id="rule-banner" class="rule-banner" aria-live="polite">
+          <span id="rule-badge" class="rule-pill">NORMAL</span>
+          <span id="rule-text" class="rule-text">MATCH &middot; Is the ink the word?</span>
+          <span id="rule-counter" class="rule-counter">CLASSIC 40S</span>
+        </div>
+
+        <div id="prompt-card" class="prompt-card" aria-label="Color Prompt Card">
+          <div id="prompt-word" class="prompt-word" style="color:#38bdf8">READY</div>
+          <div id="prompt-sub" class="prompt-sub">Make your first move to start the 40s clock</div>
+          <div class="timerbar" aria-hidden="true"><i id="tbar"></i></div>
+          <div class="card-mouse-hint" aria-hidden="true">
+            <span>L-CLICK CARD / SWIPE &rarr; MATCH</span>
+            <span>R-CLICK CARD / &larr; SWIPE NO MATCH</span>
+          </div>
+        </div>
+
+        <div class="answer-grid">
+          <button id="btn-no" class="answer-btn answer-no" type="button">
+            <span class="answer-label">NO MATCH</span>
+            <small class="answer-keys">&larr; / A / N / 1 &middot; R-CLICK</small>
+          </button>
+          <button id="btn-yes" class="answer-btn answer-yes" type="button">
+            <span class="answer-label">MATCH</span>
+            <small class="answer-keys">&rarr; / D / Y / 2 &middot; L-CLICK</small>
+          </button>
+        </div>
+      </main>
+    </section>
+
+    <!-- PAUSE OVERLAY -->
+    <section id="screen-pause" class="screen screen-modal" aria-label="Paused">
+      <div class="modal-card modal-compact">
+        <span id="pause-mode-tag" class="modal-kicker">CLASSIC STROOP</span>
+        <h2 class="modal-title">PAUSED</h2>
+        <div class="modal-stack">
+          <button id="btn-resume" class="btn btn-primary" type="button">RESUME (P / ESC)</button>
+          <button id="btn-pause-restart" class="btn btn-secondary" type="button">RESTART (R)</button>
+          <button id="btn-pause-mute" class="btn btn-secondary" type="button">SOUND: ON (M)</button>
+          <button id="btn-pause-home" class="btn btn-ghost" type="button">HOME (H)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME OVER OVERLAY -->
+    <section id="screen-gameover" class="screen screen-modal" aria-label="Time Up">
+      <div class="modal-card">
+        <div class="victory-banner">
+          <img src="assets/ui/victory.svg" alt="Round Complete Emblem" />
+        </div>
+        <span id="gameover-kicker" class="modal-kicker kicker-gold">CLASSIC STROOP</span>
+        <h2 id="gameover-title" class="modal-title">TIME UP!</h2>
+        <p id="gameover-subtitle" class="modal-subtitle">Reflexes logged.</p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">SCORE</span>
+            <strong id="gameover-score" class="stat-val stat-val-score">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">MAX STREAK</span>
+            <strong id="gameover-streak" class="stat-val stat-val-streak">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">BEST SCORE</span>
+            <strong id="gameover-best" class="stat-val stat-val-best">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">ACCURACY</span>
+            <strong id="gameover-accuracy" class="stat-val stat-val-acc">0%</strong>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-gameover-home" class="btn btn-ghost" type="button">HOME</button>
+          <button id="btn-play-again" class="btn btn-primary" type="button">PLAY AGAIN</button>
+        </div>
+        <p class="modal-hint">ENTER / SPACE PLAY AGAIN &middot; R RESTART &middot; H HOME</p>
+      </div>
+    </section>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/config/modes.js"></script>
+  <script src="js/services/storage.js"></script>
+  <script src="js/services/audio.js"></script>
+  <script src="js/ui/screen-manager.js"></script>
+  <script src="js/ui/home-ui.js"></script>
+  <script src="js/game/color-match-rush.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

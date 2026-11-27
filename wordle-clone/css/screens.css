@@ -1,0 +1,326 @@
+/* ==========================================================================
+   Wordle Clone — Modal Overlays (Pause, End-of-Round Result, Rules)
+   ========================================================================== */
+
+.screen-modal.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 3vw, 24px);
+  background: rgba(6, 10, 22, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 40;
+}
+
+.modal-card {
+  width: min(92vw, 440px);
+  max-height: 92dvh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(18px, 3vw, 26px);
+  background: linear-gradient(165deg, #161f39, #0c1122);
+  border: 2px solid var(--border-strong);
+  border-top: 4px solid var(--emerald);
+  border-radius: 16px;
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.75);
+  animation: modalPop 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-card.modal-compact {
+  width: min(90vw, 360px);
+  text-align: center;
+}
+
+.modal-card.is-win {
+  border-top-color: var(--emerald-bright);
+}
+
+.modal-card.is-lose {
+  border-top-color: var(--danger);
+}
+
+.modal-card.is-hard {
+  border-top-color: var(--gold);
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: center;
+}
+
+.modal-kicker {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--emerald);
+}
+
+.modal-card.is-lose .modal-kicker {
+  color: var(--danger);
+}
+
+.modal-card.is-hard .modal-kicker {
+  color: var(--gold);
+}
+
+.modal-title {
+  font-size: clamp(1.38rem, 3vw, 1.88rem);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.modal-card.is-win .modal-title {
+  color: var(--emerald-bright);
+  text-shadow: 0 0 22px rgba(74, 222, 128, 0.48);
+}
+
+.modal-card.is-lose .modal-title {
+  color: var(--danger);
+  text-shadow: 0 0 22px rgba(251, 113, 133, 0.42);
+}
+
+.modal-subtitle {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #b7c2df;
+  line-height: 1.4;
+}
+
+.modal-subtitle b {
+  color: var(--gold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Result Graphic */
+.result-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.result-banner img {
+  width: min(100%, 300px);
+  height: auto;
+  max-height: 92px;
+  object-fit: contain;
+  display: block;
+}
+
+/* 4-Cell Stats Summary in Result Modal */
+.result-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.result-stat-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-inset);
+  border: 1px solid var(--border-subtle);
+}
+
+.result-stat-val {
+  font-size: 1.06rem;
+  font-weight: 900;
+  color: var(--emerald-bright);
+}
+
+.result-stat-lbl {
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* Guess Distribution Bars */
+.dist-section {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.dist-heading {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  text-align: left;
+}
+
+#result-dist {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.drow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.74rem;
+  color: #8b93b8;
+}
+
+.drow .dl {
+  width: 12px;
+  text-align: right;
+  font-weight: 800;
+}
+
+.drow .dt {
+  height: 18px;
+  border-radius: 4px;
+  min-width: 20px;
+  background: #2b3152;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 6px;
+  font-weight: 800;
+  color: #d6def7;
+  transition: width 0.45s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.drow .dt.hot {
+  background: linear-gradient(90deg, var(--emerald), var(--emerald-deep));
+  color: #ffffff;
+}
+
+/* Modal Stacks & Action Footers */
+.modal-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding-top: 4px;
+}
+
+.modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.modal-actions-3 {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 8px;
+}
+
+.modal-actions-split {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.modal-actions-split .btn {
+  flex: 1;
+}
+
+/* Rules Modal */
+.rules-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+
+.rule-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-inset);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: #cbd5e1;
+}
+
+.rule-item strong {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--emerald-bright);
+}
+
+.rule-item.is-gold strong {
+  color: var(--gold);
+}
+
+.rule-legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.legend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.legend-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.legend-dot.green { background: var(--emerald); }
+.legend-dot.gold { background: var(--gold-mid); }
+.legend-dot.slate { background: var(--absent-bg); border: 1px solid var(--absent-border); }
+
+@media (max-height: 600px) {
+  .result-banner {
+    display: none;
+  }
+
+  .modal-card {
+    gap: 10px;
+    padding: 14px 18px;
+  }
+}
+
+@media (max-width: 440px) {
+  .modal-actions-3 {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .modal-actions-3 .btn-next-word {
+    grid-column: 1 / -1;
+  }
+}

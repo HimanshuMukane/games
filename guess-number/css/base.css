@@ -1,0 +1,292 @@
+/* ==========================================================================
+   Guess Number — Base Reset, Dark Cyan/Amber Tokens & Shared Components
+   ========================================================================== */
+
+:root {
+  --accent: #22d3ee;
+  --accent-2: #38bdf8;
+  --accent-soft: rgba(34, 211, 238, 0.14);
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.14);
+  --emerald: #22c55e;
+  --danger: #fb7185;
+
+  --surface-bg: #040714;
+  --surface-inset: #060a16;
+  --surface-dark: #091021;
+  --surface-card: #0d162c;
+  --surface-elevated: #142240;
+  --panel: rgba(8, 14, 30, 0.92);
+  --panel-strong: #070c1b;
+
+  --border-dim: rgba(148, 163, 184, 0.28);
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(226, 232, 240, 0.56);
+
+  --ink: #f8fafc;
+  --ink-muted: #94a3b8;
+
+  /* Thermal Tier Palette */
+  --tier-exact: #16a34a;
+  --tier-boiling: #dc2626;
+  --tier-veryhot: #ea580c;
+  --tier-hot: #d97706;
+  --tier-warm: #ca8a04;
+  --tier-cool: #0284c7;
+  --tier-cold: #1d4ed8;
+  --tier-freezing: #4338ca;
+
+  --radius-lg: 8px;
+  --radius-md: 6px;
+  --radius-sm: 4px;
+
+  --shadow-hard: 3px 3px 0 #02040a;
+  --shadow-hard-lg: 4px 4px 0 #02040a;
+  --shadow-hard-accent: 3px 3px 0 var(--accent);
+  --shadow-hard-amber: 3px 3px 0 var(--amber);
+
+  --font-display: 'Orbitron', 'Chakra Petch', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'Chakra Petch', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100vw;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--surface-bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(34, 211, 238, 0.13), transparent 44%),
+    radial-gradient(circle at 84% 86%, rgba(251, 191, 36, 0.10), transparent 46%),
+    linear-gradient(180deg, #040714 0%, #070d1e 100%);
+}
+
+/* Subtle tactical cyber-grid backdrop */
+#app::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Vignette */
+#app::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(ellipse at 50% 45%, transparent 56%, rgba(2, 4, 10, 0.48) 100%);
+}
+
+/* Shared Screen Stack */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: none;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* Shared Arcade Geometric Buttons */
+.btn {
+  appearance: none;
+  border: 2px solid var(--border-dim);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-hard);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition:
+    transform 0.1s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.1s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.12s ease,
+    border-color 0.12s ease,
+    color 0.12s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  border-color: var(--border-strong);
+  box-shadow: 4px 4px 0 #02040a;
+}
+
+.btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #02040a;
+}
+
+.btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn:focus-visible,
+.tile-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.btn-sm {
+  padding: 7px 12px;
+  font-size: 0.72rem;
+  border-radius: var(--radius-sm);
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: #ffffff;
+  color: #030712;
+  font-weight: 900;
+  box-shadow: var(--shadow-hard);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #67e8f9;
+  border-color: #ffffff;
+  box-shadow: 5px 5px 0 #02040a;
+}
+
+.btn-amber {
+  background: var(--amber);
+  border-color: #fef3c7;
+  color: #140b00;
+  font-weight: 900;
+  box-shadow: var(--shadow-hard);
+}
+
+.btn-amber:hover:not(:disabled) {
+  background: #fcd34d;
+  border-color: #ffffff;
+  box-shadow: 5px 5px 0 #02040a;
+}
+
+.btn-secondary {
+  background: var(--surface-card);
+  border-color: var(--border-dim);
+  color: var(--ink);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-elevated);
+  border-color: var(--accent);
+}
+
+.btn-ghost {
+  background: var(--surface-inset);
+  border-color: rgba(148, 163, 184, 0.24);
+  color: var(--ink-muted);
+  box-shadow: 2px 2px 0 #02040a;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  color: var(--ink);
+  border-color: var(--border-strong);
+  background: var(--surface-card);
+}
+
+.btn-ghost.is-muted {
+  border-color: rgba(251, 113, 133, 0.55);
+  color: #fda4af;
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom, 18px));
+  transform: translate(-50%, 16px);
+  z-index: 120;
+  padding: 9px 16px;
+  border-radius: var(--radius-md);
+  background: var(--panel-strong);
+  border: 2px solid var(--accent);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-hard-accent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  max-width: min(90vw, 460px);
+  text-align: center;
+}
+
+.toast.active,
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  80% { transform: translateX(-3px); }
+}
+
+.is-shaking {
+  animation: shake 0.28s ease;
+}
+
+@keyframes chipPop {
+  from {
+    transform: scale(0.76);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

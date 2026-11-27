@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Dash Wave</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Orbitron:wght@600;800;900&display=swap" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/screens.css" />
+  <link rel="stylesheet" href="css/hud.css" />
+</head>
+
+<body>
+  <div id="app">
+    <!-- Full-bleed Phaser 3 Gameplay Canvas -->
+    <div id="game" aria-hidden="true"></div>
+
+    <!-- HOME SCREEN (100dvh, zero scroll, uses assets/home.png background) -->
+    <section id="screen-home" class="screen active" aria-label="Home">
+      <!-- Top Bar: Transparent Logo Area + Top-Right Utility Icons -->
+      <header class="home-header">
+        <div class="home-brand" aria-label="Dash Wave">
+          <img src="assets/icons/logo.svg" alt="Dash Wave" class="home-logo-svg" />
+        </div>
+
+        <div class="home-top-right">
+          <button id="btn-open-gift" class="icon-btn-glass" type="button" title="Mystery Gift"
+            aria-label="Mystery Gift">
+            <img src="assets/icons/gift.svg" alt="" class="ui-svg-icon" />
+            <span id="home-gift-badge" class="icon-dot-badge" aria-hidden="true"></span>
+          </button>
+          <button id="btn-open-achievements" class="icon-btn-glass" type="button" title="Achievements"
+            aria-label="Achievements">
+            <img src="assets/icons/trophy.svg" alt="" class="ui-svg-icon" />
+            <span id="home-trophy-badge" class="icon-count-badge" style="display:none">0</span>
+          </button>
+          <button id="btn-open-stats" class="icon-btn-glass" type="button" title="Flight Stats"
+            aria-label="Flight Stats">
+            <img src="assets/icons/stats.svg" alt="" class="ui-svg-icon" />
+          </button>
+
+          <div class="gem-pill gem-pill-neon" aria-label="Space Gems">
+            <img src="assets/icons/gem.svg" alt="" class="ui-svg-icon gem-svg" />
+            <span id="home-gems" class="gem-count">0</span>
+            <button id="btn-add-gems-home" class="btn-gem-add" type="button" title="Open Gem Store"
+              aria-label="Add Gems">+</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Left Top Meta Rail: Profile + Status/Info Box -->
+      <aside class="home-left-rail" aria-label="Pilot Overview">
+        <button id="btn-open-profile" class="glass-panel profile-card" type="button">
+          <div id="home-pilot-avatar" class="pilot-avatar-box" aria-hidden="true"></div>
+          <div class="pilot-info">
+            <span id="home-pilot-name" class="pilot-name">Pilot</span>
+            <span id="home-pilot-level" class="pilot-lvl">Lv. 1</span>
+            <div class="xp-bar-track">
+              <div id="home-pilot-xp-fill" class="xp-bar-fill"></div>
+            </div>
+          </div>
+        </button>
+
+        <div class="glass-panel currency-card">
+          <div class="currency-row">
+            <img src="assets/icons/star.svg" alt="Stardust" class="currency-svg-icon" />
+            <strong id="home-stardust-val" class="currency-val">0</strong>
+          </div>
+          <div class="currency-row">
+            <img src="assets/icons/distance.svg" alt="Best Distance" class="currency-svg-icon" />
+            <strong id="home-best-distance" class="currency-val">0 m</strong>
+          </div>
+          <div class="currency-row">
+            <img src="assets/icons/ticket.svg" alt="Tickets" class="currency-svg-icon" />
+            <strong id="home-tickets-val" class="currency-val">0</strong>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Platform: Equipped Ship + Sector Selector + Hexagonal PLAY / ENDLESS / RACE -->
+      <main class="home-center-stage">
+        <div class="ship-pedestal">
+          <div class="pedestal-glow" aria-hidden="true"></div>
+          <img id="home-ship-img" src="assets/ships/blaze-fighter.svg" alt="Equipped Ship" class="home-center-ship" />
+          <div class="ship-nameplate">
+            <span id="home-ship-name" class="ship-plate-name">Blaze Fighter</span>
+          </div>
+        </div>
+
+        <button id="btn-select-level" class="sector-chip-btn" type="button">
+          <img src="assets/icons/sector.svg" alt="" class="ui-svg-icon" />
+          <span id="home-world-badge" class="sector-chip-world">WORLD 1</span>
+          <span id="home-level-label" class="sector-chip-name">1-1 · Orbit Gate</span>
+          <span class="sector-chip-arrow">▾</span>
+        </button>
+
+        <!-- Primary Hexagonal PLAY Button (ONLY button with shine sweep) -->
+        <div class="hex-wrap hex-wrap-play">
+          <button id="btn-start-classic" class="hex-btn hex-btn-play" type="button">
+            <img src="assets/icons/play.svg" alt="" class="play-svg-icon" />
+            <span>PLAY</span>
+          </button>
+        </div>
+
+        <!-- Secondary Hexagonal Mode Pills -->
+        <div class="home-mode-pills">
+          <div class="hex-wrap hex-wrap-endless">
+            <button id="btn-start-endless" class="hex-btn hex-btn-endless" type="button">
+              <img src="assets/icons/endless.svg" alt="" class="pill-svg-icon" />
+              <span>ENDLESS</span>
+            </button>
+          </div>
+
+          <div class="race-pill-group">
+            <div class="hex-wrap hex-wrap-race">
+              <button id="btn-start-race" class="hex-btn hex-btn-race" type="button">
+                <img src="assets/icons/race.svg" alt="" class="pill-svg-icon" />
+                <span>RACE (VS AI)</span>
+              </button>
+            </div>
+            <button id="btn-race-diff-toggle" class="race-diff-chip" type="button" title="Toggle Race Difficulty">
+              <span id="home-race-diff">EASY</span>
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <!-- Bottom Corners: SHOP (left), Footer Meta Links, SETTINGS (right) -->
+      <footer class="home-bottom-corners">
+        <button id="btn-open-shop" class="corner-btn corner-btn-shop" type="button">
+          <img src="assets/icons/themes.svg" alt="" class="ui-svg-icon" />
+          <span>SHOP</span>
+        </button>
+
+        <div class="home-footer-meta">
+          <span class="meta-version">v1.2.0</span>
+          <span class="meta-sep">|</span>
+          <a href="https://sanshuteam.com" target="_blank" rel="noopener noreferrer" class="meta-link">sanshu team</a>
+          <span class="meta-sep">|</span>
+          <a href="privacy.html" target="_blank" rel="noopener noreferrer" class="meta-link">Privacy</a>
+          <span class="meta-sep">|</span>
+          <a href="partners.html" target="_blank" rel="noopener noreferrer" class="meta-link">Partners</a>
+        </div>
+
+        <button id="btn-open-settings" class="corner-btn corner-btn-settings" type="button">
+          <img src="assets/icons/settings.svg" alt="" class="ui-svg-icon" />
+          <span>SETTINGS</span>
+        </button>
+      </footer>
+    </section>
+
+    <!-- IN-GAME HUD -->
+    <section id="hud-game" class="hud" aria-label="Gameplay HUD">
+      <div class="hud-left">
+        <div class="hud-stat">
+          <span class="hud-stat-label">DIST</span>
+          <span id="hud-distance" class="hud-stat-val">0 m</span>
+        </div>
+        <div class="hud-stat hud-stat-dust">
+          <span class="hud-stat-label">✦</span>
+          <span id="hud-stardust" class="hud-stat-val">0</span>
+        </div>
+        <span id="hud-mode-tag" class="hud-pill hud-mode">CLASSIC</span>
+        <span id="hud-rank-badge" class="hud-pill hud-rank">1ST</span>
+      </div>
+
+      <div id="hud-progress-wrap" class="hud-progress-wrap">
+        <span id="hud-progress-label" class="hud-progress-label">0%</span>
+        <div class="hud-progress-track">
+          <div id="hud-progress-fill" class="hud-progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <button id="btn-pause" class="btn btn-hud-pause" type="button" aria-label="Pause Game">❚❚</button>
+      </div>
+    </section>
+
+    <!-- SHOP / SHIP HANGAR -->
+    <section id="screen-shop" class="screen screen-overlay shop-split-screen" aria-label="Ship Hangar">
+      <header class="overlay-topbar">
+        <div class="topbar-title-group">
+          <span class="topbar-kicker">FLEET CUSTOMIZATION</span>
+          <h2 class="topbar-title">SHIP HANGAR</h2>
+        </div>
+        <div class="topbar-right">
+          <div class="gem-pill">
+            <img src="assets/icons/gem.svg" alt="" class="ui-svg-icon gem-svg" />
+            <span id="shop-gems" class="gem-count">0</span>
+            <button id="btn-add-gems-shop" class="btn-gem-add" type="button" aria-label="Add Gems">+</button>
+          </div>
+          <button id="btn-shop-back" class="btn btn-secondary btn-sm" type="button">BACK</button>
+        </div>
+      </header>
+
+      <div class="shop-split-body">
+        <!-- Left Side: Equipped/Inspected Ship Spotlight -->
+        <aside class="shop-spotlight-pane">
+          <div class="spotlight-card">
+            <div class="spotlight-badge" id="shop-spotlight-status">EQUIPPED</div>
+            <div class="spotlight-visual">
+              <div class="spotlight-glow" aria-hidden="true"></div>
+              <img id="shop-spotlight-img" src="assets/ships/blaze-fighter.svg" alt="Ship Preview" class="spotlight-ship-img" />
+            </div>
+            <h3 id="shop-spotlight-name" class="spotlight-title">Blaze Fighter</h3>
+            <p id="shop-spotlight-desc" class="spotlight-desc">Standard high-thrust tactical interceptor.</p>
+            <div class="spotlight-stats">
+              <div class="spotlight-stat-row">
+                <span>Plasma Trail</span>
+                <span id="shop-spotlight-trail" class="spotlight-trail-val">#FF8A2B</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Side: Catalog Grid of items with shop_frame.svg -->
+        <main class="shop-items-pane">
+          <div id="shop-grid" class="shop-frame-grid" aria-live="polite"></div>
+        </main>
+      </div>
+    </section>
+
+    <!-- LEVEL / WORLD SELECT (assets/world_select.png bg, Left Preview + Scrollable Right Rows) -->
+    <section id="screen-level-select" class="screen screen-overlay world-select-screen" aria-label="Select World">
+      <header class="overlay-topbar world-select-topbar">
+        <div class="topbar-right">
+          <div class="gem-pill gem-pill-neon">
+            <img src="assets/icons/gem.svg" alt="" class="ui-svg-icon gem-svg" />
+            <span id="levels-gems" class="gem-count">0</span>
+            <button id="btn-add-gems-levels" class="btn-gem-add" type="button" aria-label="Add Gems">+</button>
+          </div>
+          <button id="btn-levels-back" class="btn btn-secondary btn-sm" type="button">BACK</button>
+        </div>
+      </header>
+
+      <div class="world-select-body">
+        <aside class="world-preview-pane">
+          <div class="world-preview-frame">
+            <img id="world-preview-img" src="assets/backgrounds/Purple Nebula with Planets.png" alt="World Preview" class="world-preview-img" />
+          </div>
+        </aside>
+
+        <main class="worlds-scroll-pane">
+          <div id="worlds-container" class="worlds-list"></div>
+        </main>
+      </div>
+    </section>
+
+
+    <!-- PROFILE MODAL (Holo Frame) -->
+    <section id="screen-profile" class="screen screen-modal" aria-label="Pilot Profile">
+      <div class="holo-modal holo-profile">
+        <div class="holo-header-tab">
+          <span class="holo-kicker">PILOT LICENSE</span>
+          <h2 class="holo-title">PROFILE</h2>
+        </div>
+
+        <div class="profile-modal-head">
+          <div id="profile-avatar-preview" class="profile-avatar-preview"></div>
+          <div class="profile-meta-right">
+            <span id="profile-level-label" class="pilot-lvl">Lv. 1</span>
+            <div class="xp-bar-track">
+              <div id="profile-xp-fill" class="xp-bar-fill"></div>
+            </div>
+            <span id="profile-xp-text" class="pilot-xp-text">0 / 120 XP</span>
+          </div>
+          <label for="profile-avatar-upload" class="holo-cyan-btn profile-upload-btn" title="Upload Custom Avatar">
+            UPLOAD PHOTO
+          </label>
+          <input id="profile-avatar-upload" type="file" accept="image/*" style="display:none" />
+        </div>
+
+        <label class="profile-input-label" for="profile-name-input">CALLSIGN</label>
+        <input id="profile-name-input" class="profile-name-input" type="text" maxlength="16" placeholder="Pilot" />
+        <div id="profile-avatar-grid" class="profile-avatar-grid"></div>
+
+        <div class="holo-profile-footer">
+          <button id="btn-profile-close" class="holo-close-pill" type="button">CLOSE</button>
+          <button id="btn-save-profile" class="holo-gold-btn" type="button">SAVE</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAILY QUESTS MODAL -->
+    <section id="screen-quests" class="screen screen-modal" aria-label="Daily Quests">
+      <div class="modal-card modal-meta">
+        <span class="modal-kicker">DAILY OBJECTIVES</span>
+        <h2 class="modal-title">DAILY QUESTS</h2>
+        <p id="quests-reset-note" class="modal-subtitle">Resets daily at midnight</p>
+        <div id="quests-list" class="meta-list"></div>
+        <div class="modal-actions">
+          <button id="btn-quests-close" class="btn btn-primary" type="button">CLOSE</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS MODAL (Holo Frame) -->
+    <section id="screen-achievements" class="screen screen-modal" aria-label="Achievements">
+      <div class="holo-modal holo-achievements">
+        <div class="holo-header-tab">
+          <span class="holo-kicker">MILESTONES</span>
+          <h2 class="holo-title">ACHIEVEMENTS</h2>
+        </div>
+        <div id="achievements-list" class="holo-scroll-list"></div>
+        <div class="holo-footer-actions">
+          <button id="btn-achievements-close" class="holo-close-pill" type="button">CLOSE</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS MODAL (Holo Frame) -->
+    <section id="screen-stats" class="screen screen-modal" aria-label="Flight Statistics">
+      <div class="holo-modal holo-stats">
+        <div class="holo-header-tab">
+          <span class="holo-kicker">FLIGHT LOG</span>
+          <h2 class="holo-title">STATISTICS</h2>
+        </div>
+        <div id="stats-grid" class="stats-grid holo-stats-grid"></div>
+        <div class="holo-footer-actions">
+          <button id="btn-stats-close" class="holo-close-pill" type="button">CLOSE</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS MODAL (Smash Karts Style Tabbed Modal) -->
+    <section id="screen-settings" class="screen screen-modal" aria-label="Settings">
+      <div class="smash-settings-container">
+        <!-- Close Button overlapping top-right -->
+        <button id="btn-settings-done" class="smash-close-btn" type="button" aria-label="Close Settings">
+          <span>✕</span>
+        </button>
+
+        <!-- Top Navigation Tabs -->
+        <div class="smash-tabs-bar" role="tablist">
+          <button id="tab-btn-gameplay" class="smash-tab-btn active" role="tab" aria-selected="true" type="button">Gameplay</button>
+          <button id="tab-btn-controls" class="smash-tab-btn" role="tab" aria-selected="false" type="button">Controls</button>
+          <button id="tab-btn-account" class="smash-tab-btn" role="tab" aria-selected="false" type="button">Account</button>
+        </div>
+
+        <!-- Main Blue Window Content -->
+        <div class="smash-settings-box">
+          <!-- Tab 1: Gameplay -->
+          <div id="tab-panel-gameplay" class="smash-tab-panel active" role="tabpanel">
+            <h2 class="smash-panel-title">Gameplay</h2>
+            <div class="smash-rows-list">
+              <div class="smash-row">
+                <span class="smash-label">Volume</span>
+                <div class="smash-slider-wrap">
+                  <input id="set-volume" class="smash-slider" type="range" min="0" max="100" step="5" value="80" />
+                </div>
+              </div>
+
+              <div class="smash-row">
+                <span class="smash-label">Sound Effects (SFX)</span>
+                <label class="smash-checkbox-label">
+                  <input id="set-sfx" class="smash-checkbox" type="checkbox" checked />
+                  <span class="smash-checkbox-custom"></span>
+                </label>
+              </div>
+
+              <div class="smash-row">
+                <span class="smash-label">Synth Music</span>
+                <label class="smash-checkbox-label">
+                  <input id="set-music" class="smash-checkbox" type="checkbox" checked />
+                  <span class="smash-checkbox-custom"></span>
+                </label>
+              </div>
+
+              <div class="smash-row">
+                <span class="smash-label">Thruster Particles</span>
+                <label class="smash-checkbox-label">
+                  <input id="set-particles" class="smash-checkbox" type="checkbox" checked />
+                  <span class="smash-checkbox-custom"></span>
+                </label>
+              </div>
+
+              <div class="smash-row">
+                <span class="smash-label">Camera Shake</span>
+                <label class="smash-checkbox-label">
+                  <input id="set-shake" class="smash-checkbox" type="checkbox" checked />
+                  <span class="smash-checkbox-custom"></span>
+                </label>
+              </div>
+
+              <div class="smash-row">
+                <span class="smash-label">Frame Rate</span>
+                <div class="smash-pill-display">
+                  <span class="smash-pill-prefix">60FPS</span>
+                  <span class="smash-pill-toggle active"></span>
+                </div>
+              </div>
+
+              <div class="smash-row">
+                <span class="smash-label">Quality</span>
+                <select id="set-quality" class="smash-select">
+                  <option value="high">High</option>
+                  <option value="medium">Medium</option>
+                  <option value="low">Low</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Controls -->
+          <div id="tab-panel-controls" class="smash-tab-panel" role="tabpanel" style="display:none;">
+            <h2 class="smash-panel-title">Controls</h2>
+            <div class="smash-controls-diagram">
+              <div class="diagram-key-group">
+                <div class="key-cluster">
+                  <span class="key-cap">W</span>
+                  <div class="key-row">
+                    <span class="key-cap">A</span>
+                    <span class="key-cap">S</span>
+                    <span class="key-cap">D</span>
+                  </div>
+                </div>
+                <span class="diagram-sub">Ascend / Dive</span>
+              </div>
+
+              <div class="diagram-key-group">
+                <div class="key-spacebar">Space</div>
+                <span class="diagram-sub">Hold = Wave Ascend</span>
+              </div>
+
+              <div class="diagram-key-group">
+                <div class="key-cluster">
+                  <span class="key-cap">▲</span>
+                  <div class="key-row">
+                    <span class="key-cap">◀</span>
+                    <span class="key-cap">▼</span>
+                    <span class="key-cap">▶</span>
+                  </div>
+                </div>
+                <span class="diagram-sub">Arrows</span>
+              </div>
+            </div>
+
+            <div class="smash-row" style="margin-top: 14px;">
+              <span class="smash-label">Gamepad Controls</span>
+              <label class="smash-checkbox-label">
+                <input id="set-gamepad" class="smash-checkbox" type="checkbox" checked />
+                <span class="smash-checkbox-custom"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Tab 3: Account -->
+          <div id="tab-panel-account" class="smash-tab-panel" role="tabpanel" style="display:none;">
+            <h2 class="smash-panel-title">Account</h2>
+            <p class="smash-account-sub">Connect your pilot identity to synchronize hangar progress and gems across devices.</p>
+
+            <div class="smash-account-actions">
+              <button class="smash-blue-btn" type="button" id="btn-account-email">Add Email</button>
+              <button class="smash-blue-btn" type="button" id="btn-account-report">Report Issue</button>
+              <button id="btn-reset-save" class="smash-blue-btn smash-btn-danger" type="button">Reset Save</button>
+            </div>
+
+            <div class="smash-linked-section">
+              <h4 class="smash-linked-title">Linked Accounts</h4>
+              <p class="smash-linked-sub">Google, CrazyGames, Sanshu</p>
+            </div>
+          </div>
+
+          <!-- Bottom SKID Bar -->
+          <footer class="smash-skid-footer">
+            <span class="smash-skid-text" id="smash-skid-val">SKID: DW8X-97Q-SPACE-ALPHA</span>
+            <button class="smash-copy-btn" type="button" id="btn-copy-skid">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy</span>
+            </button>
+          </footer>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAUSE OVERLAY -->
+    <section id="screen-pause" class="screen screen-modal" aria-label="Paused">
+      <div class="modal-card modal-compact">
+        <span class="modal-kicker">FLIGHT SUSPENDED</span>
+        <h2 class="modal-title">PAUSED</h2>
+        <div class="modal-stack">
+          <button id="btn-resume" class="btn btn-primary" type="button">RESUME</button>
+          <button id="btn-restart" class="btn btn-secondary" type="button">RESTART</button>
+          <button id="btn-pause-settings" class="btn btn-ghost" type="button">SETTINGS</button>
+          <button id="btn-pause-home" class="btn btn-ghost" type="button">HOME</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAIL OVERLAY (Half-Outside Character + Concise Icon-Only Box) -->
+    <section id="screen-fail" class="screen screen-modal" aria-label="Mission Failed">
+      <div class="result-stage result-stage-fail">
+        <img id="fail-character-img" src="assets/ui/defeat-loss.png" alt="Defeat" class="result-character-overlap" />
+        <div class="modal-card modal-results result-card-overlap">
+          <h2 class="modal-title result-title">CRASHED</h2>
+
+          <div class="result-stats-vertical-row result-stats-4">
+            <div class="result-stat-vertical" title="Distance">
+              <img src="assets/icons/distance.svg" alt="Distance" class="result-stat-svg" />
+              <strong id="fail-distance" class="result-stat-num">0 m</strong>
+            </div>
+            <div class="result-stat-vertical" title="Best Distance">
+              <img src="assets/icons/trophy.svg" alt="Best" class="result-stat-svg" />
+              <strong id="fail-best" class="result-stat-num">0 m</strong>
+            </div>
+            <div class="result-stat-vertical" title="Stardust">
+              <img src="assets/icons/star.svg" alt="Stardust" class="result-stat-svg" />
+              <strong id="fail-stardust" class="result-stat-num">0</strong>
+            </div>
+            <div class="result-stat-vertical result-stat-gold" title="Gems Earned">
+              <img src="assets/icons/gem.svg" alt="Gems" class="result-stat-svg" />
+              <strong id="fail-gems-earned" class="result-stat-num">+0</strong>
+            </div>
+          </div>
+
+          <div class="result-icon-actions">
+            <button id="btn-ad-revive" class="btn btn-gold btn-icon-only" type="button" title="Watch Ad: Revive"
+              aria-label="Watch Ad: Revive">
+              <img src="assets/icons/revive.svg" alt="" class="action-svg-icon" />
+            </button>
+            <button id="btn-ad-double-fail" class="btn btn-gold btn-icon-only" type="button" title="Watch Ad: 2X Gems"
+              aria-label="Watch Ad: 2X Gems">
+              <img src="assets/icons/ad-double.svg" alt="" class="action-svg-icon" />
+              <span class="ad-2x-tag">2X</span>
+            </button>
+            <button id="btn-fail-retry" class="btn btn-primary btn-icon-only" type="button" title="Retry"
+              aria-label="Retry">
+              <img src="assets/icons/retry.svg" alt="" class="action-svg-icon" />
+            </button>
+            <button id="btn-fail-shop" class="btn btn-secondary btn-icon-only" type="button" title="Shop"
+              aria-label="Shop">
+              <img src="assets/icons/shop.svg" alt="" class="action-svg-icon" />
+            </button>
+            <button id="btn-fail-home" class="btn btn-ghost btn-icon-only" type="button" title="Home" aria-label="Home">
+              <img src="assets/icons/home.svg" alt="" class="action-svg-icon" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VICTORY OVERLAY (Half-Outside Character + Concise Icon-Only Box) -->
+    <section id="screen-victory" class="screen screen-modal" aria-label="Victory">
+      <div class="result-stage result-stage-victory">
+        <img id="victory-character-img" src="assets/ui/victory-win.png" alt="Victory"
+          class="result-character-overlap" />
+        <div class="modal-card modal-results result-card-overlap">
+          <h2 id="victory-title" class="modal-title result-title">VICTORY!</h2>
+
+          <div class="result-stats-vertical-row result-stats-2">
+            <div class="result-stat-vertical" title="Stardust">
+              <img src="assets/icons/star.svg" alt="Stardust" class="result-stat-svg" />
+              <strong id="victory-stardust" class="result-stat-num">0</strong>
+            </div>
+            <div class="result-stat-vertical result-stat-gold" title="Gems Earned">
+              <img src="assets/icons/gem.svg" alt="Gems" class="result-stat-svg" />
+              <strong id="victory-gems-earned" class="result-stat-num">+0</strong>
+            </div>
+          </div>
+
+          <div class="result-icon-actions">
+            <button id="btn-ad-double-win" class="btn btn-gold btn-icon-only" type="button" title="Watch Ad: 2X Gems"
+              aria-label="Watch Ad: 2X Gems">
+              <img src="assets/icons/ad-double.svg" alt="" class="action-svg-icon" />
+              <span class="ad-2x-tag">2X</span>
+            </button>
+            <button id="btn-victory-home" class="btn btn-ghost btn-icon-only" type="button" title="Home"
+              aria-label="Home">
+              <img src="assets/icons/home.svg" alt="" class="action-svg-icon" />
+            </button>
+            <button id="btn-victory-next" class="btn btn-primary btn-icon-only" type="button" title="Next Sector"
+              aria-label="Next Sector">
+              <img src="assets/icons/next.svg" alt="" class="action-svg-icon" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GEM STORE MODAL (Holo Frame) -->
+    <section id="screen-gem-store" class="screen screen-modal" aria-label="Gem Store">
+      <div class="holo-modal holo-store">
+        <div class="holo-header-tab">
+          <span class="holo-kicker">SPACE VAULT</span>
+          <h2 class="holo-title">GEM STORE</h2>
+        </div>
+
+        <div class="holo-gem-pill">
+          <img src="assets/icons/gem.svg" alt="" class="ui-svg-icon gem-svg" />
+          <span id="store-gems" class="gem-count">0</span>
+        </div>
+
+        <div id="gem-packs-grid" class="gem-packs-grid holo-packs-grid"></div>
+
+        <div class="holo-store-footer">
+          <button id="btn-ad-free-gems" class="holo-gold-btn" type="button">▶ WATCH AD: +15 GEMS</button>
+          <button id="btn-store-close" class="holo-close-pill holo-close-wide" type="button">CLOSE</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- REWARDED AD OVERLAY -->
+    <section id="screen-ad" class="screen screen-modal" aria-label="Rewarded Transmission">
+      <div class="modal-card modal-ad">
+        <span class="modal-kicker kicker-gold">SPONSORED TRANSMISSION</span>
+        <h2 id="ad-title" class="modal-title">REWARDED AD</h2>
+        <p id="ad-subtitle" class="modal-subtitle">Decoding subspace transmission...</p>
+        <div id="ad-reward" class="ad-reward-badge">Reward incoming</div>
+
+        <div class="ad-progress-track">
+          <div id="ad-progress-fill" class="ad-progress-fill"></div>
+        </div>
+        <p id="ad-countdown" class="ad-countdown">3s</p>
+
+        <button id="btn-ad-cancel" class="btn btn-ghost btn-sm" type="button">CANCEL</button>
+      </div>
+    </section>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- Scripts in exact required load order -->
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="js/config/catalog.js"></script>
+  <script src="js/services/storage.js"></script>
+  <script src="js/services/audio.js"></script>
+  <script src="js/services/ads.js"></script>
+  <script src="js/game/phaser-engine.js"></script>
+  <script src="js/ui/screen-manager.js"></script>
+  <script src="js/ui/meta-ui.js"></script>
+  <script src="js/ui/home-ui.js"></script>
+  <script src="js/ui/shop-ui.js"></script>
+  <script src="js/ui/settings-ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>

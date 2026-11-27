@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Sudoku — Logic Matrix</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Orbitron:wght@600;800;900&display=swap" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/hud.css" />
+  <link rel="stylesheet" href="css/game.css" />
+  <link rel="stylesheet" href="css/screens.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <!-- HOME SCREEN (100dvh, zero scroll) -->
+    <section id="screen-home" class="screen active" aria-label="Home">
+      <header class="home-header">
+        <div class="home-brand-wrap">
+          <img class="brand-emblem" src="assets/ui/emblem.svg" alt="" />
+          <div class="home-brand">
+            <span class="brand-kicker">9×9 DEDUCTION MATRIX</span>
+            <h1 class="home-title">SUDOKU</h1>
+          </div>
+        </div>
+
+        <div class="header-pills">
+          <div class="stat-pill" title="Total Puzzles Solved">
+            <span class="stat-pill-kicker">SOLVED</span>
+            <strong id="home-total-wins" class="stat-pill-val">0</strong>
+          </div>
+          <button id="btn-home-mute" class="btn btn-ghost btn-sm" type="button" aria-label="Toggle Sound">
+            <span id="home-mute-icon" aria-hidden="true">🔊</span>
+            <span id="home-mute-label">SFX ON</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="home-stage">
+        <div class="mode-grid">
+          <!-- Mode Card 1: CLASSIC -->
+          <article id="card-classic" class="mode-card mode-classic is-selected" data-mode="classic">
+            <div class="mode-card-top">
+              <div class="mode-badge-row">
+                <span class="mode-badge">UNLIMITED</span>
+                <span class="mode-key-hint">KEY 1</span>
+              </div>
+              <h2 class="mode-name">CLASSIC</h2>
+              <p class="mode-desc">Unlimited checks &amp; mistakes. Pure logic at your own pace.</p>
+            </div>
+
+            <div class="diff-block">
+              <span class="diff-block-label">DIFFICULTY &amp; BEST TIME</span>
+              <div class="diff-picker" role="group" aria-label="Classic Difficulty">
+                <button class="diff-btn" type="button" data-mode="classic" data-diff="easy">
+                  <span class="diff-name">EASY</span>
+                  <span class="diff-clues">42 clues</span>
+                  <strong class="diff-best" data-best="classic:easy">--:--</strong>
+                </button>
+                <button class="diff-btn is-active" type="button" data-mode="classic" data-diff="medium">
+                  <span class="diff-name">MEDIUM</span>
+                  <span class="diff-clues">34 clues</span>
+                  <strong class="diff-best" data-best="classic:medium">--:--</strong>
+                </button>
+                <button class="diff-btn" type="button" data-mode="classic" data-diff="hard">
+                  <span class="diff-name">HARD</span>
+                  <span class="diff-clues">28 clues</span>
+                  <strong class="diff-best" data-best="classic:hard">--:--</strong>
+                </button>
+              </div>
+            </div>
+
+            <div class="mode-actions">
+              <button id="btn-start-classic" class="btn btn-primary" type="button">PLAY CLASSIC ▶</button>
+            </div>
+          </article>
+
+          <!-- Mode Card 2: THREE STRIKES -->
+          <article id="card-strikes" class="mode-card mode-strikes" data-mode="strikes">
+            <div class="mode-card-top">
+              <div class="mode-badge-row">
+                <span class="mode-badge badge-strikes">3 STRIKES · 2 AUDITS</span>
+                <span class="mode-key-hint">KEY 2</span>
+              </div>
+              <h2 class="mode-name">THREE STRIKES</h2>
+              <p class="mode-desc">3 mistakes end the run. Only 2 Audit checks per board.</p>
+            </div>
+
+            <div class="diff-block">
+              <span class="diff-block-label">DIFFICULTY &amp; BEST TIME</span>
+              <div class="diff-picker" role="group" aria-label="Three Strikes Difficulty">
+                <button class="diff-btn" type="button" data-mode="strikes" data-diff="easy">
+                  <span class="diff-name">EASY</span>
+                  <span class="diff-clues">42 clues</span>
+                  <strong class="diff-best" data-best="strikes:easy">--:--</strong>
+                </button>
+                <button class="diff-btn is-active" type="button" data-mode="strikes" data-diff="medium">
+                  <span class="diff-name">MEDIUM</span>
+                  <span class="diff-clues">34 clues</span>
+                  <strong class="diff-best" data-best="strikes:medium">--:--</strong>
+                </button>
+                <button class="diff-btn" type="button" data-mode="strikes" data-diff="hard">
+                  <span class="diff-name">HARD</span>
+                  <span class="diff-clues">28 clues</span>
+                  <strong class="diff-best" data-best="strikes:hard">--:--</strong>
+                </button>
+              </div>
+            </div>
+
+            <div class="mode-actions">
+              <button id="btn-start-strikes" class="btn btn-strikes" type="button">PLAY THREE STRIKES ▶</button>
+            </div>
+          </article>
+        </div>
+      </main>
+
+      <footer class="home-footer">
+        <p class="control-hint">
+          <span><strong>HOME:</strong> 1/2 OR ←/→ MODE · ↑/↓ DIFFICULTY · ENTER/SPACE START · M MUTE</span>
+          <span class="hint-sep">|</span>
+          <span><strong>PLAY:</strong> CLICK DIGIT TO LOCK · RIGHT-CLICK NOTE/ERASE · SHIFT+1-9 NOTE · Z UNDO</span>
+        </p>
+      </footer>
+    </section>
+
+    <!-- GAMEPLAY SCREEN (100dvh, zero scroll) -->
+    <section id="screen-game" class="screen screen-game" aria-label="Sudoku Board">
+      <header id="hud-game" class="hud-bar">
+        <div class="hud-left">
+          <button id="btn-hud-home" class="btn btn-hud-icon" type="button" title="Home Menu" aria-label="Home Menu">⌂</button>
+          <span id="hud-mode-badge" class="hud-pill">CLASSIC</span>
+          <select id="hud-diff" class="hud-select" aria-label="Difficulty">
+            <option value="easy">Easy (42)</option>
+            <option value="medium" selected>Medium (34)</option>
+            <option value="hard">Hard (28)</option>
+          </select>
+        </div>
+
+        <div class="hud-center">
+          <div class="hud-stat">
+            <span class="hud-stat-label">TIME</span>
+            <strong id="hud-timer" class="hud-stat-val">00:00</strong>
+          </div>
+          <div id="hud-mistakes-box" class="hud-stat">
+            <span id="hud-mistakes-label" class="hud-stat-label">MISTAKES</span>
+            <strong id="hud-mistakes" class="hud-stat-val">0</strong>
+            <div id="hud-strikes-pips" class="strike-pips" aria-hidden="true">
+              <span class="strike-pip"></span>
+              <span class="strike-pip"></span>
+              <span class="strike-pip"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-hud-restart" class="btn btn-hud-sm" type="button" title="New Board (R)">NEW</button>
+          <button id="btn-hud-mute" class="btn btn-hud-icon" type="button" title="Mute (M)" aria-label="Toggle Mute">🔊</button>
+          <button id="btn-hud-pause" class="btn btn-hud-icon" type="button" title="Pause (P / Esc)" aria-label="Pause Game">❚❚</button>
+        </div>
+      </header>
+
+      <main class="game-main">
+        <div class="board-column">
+          <div class="board-status">
+            <span id="hud-progress" class="status-progress">0% · 47 LEFT</span>
+            <span id="game-msg" class="status-msg" aria-live="polite">Select a cell or lock a digit</span>
+          </div>
+
+          <div id="board-shell" class="board-shell">
+            <div id="board" class="sudoku-board" role="grid" aria-label="9 by 9 Sudoku Grid"></div>
+            <div id="board-pause-veil" class="board-pause-veil" aria-hidden="true">
+              <span>PAUSED</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="control-deck" aria-label="Controls">
+          <div class="deck-header">
+            <span class="deck-title">DIGIT PAD</span>
+            <button id="btn-lock" class="btn-lock-pill" type="button" title="Toggle Digit Lock (L)">
+              LOCK: OFF
+            </button>
+          </div>
+
+          <div id="pad" class="number-pad" role="group" aria-label="Digits 1 through 9"></div>
+
+          <div id="toolrow" class="tool-grid">
+            <button id="btn-undo" class="btn btn-tool" type="button" title="Undo (Z / Ctrl+Z)">
+              <span class="tool-ico" aria-hidden="true">↺</span>
+              <span>UNDO</span>
+            </button>
+            <button id="btn-erase" class="btn btn-tool" type="button" title="Erase Cell (Backspace / Del / 0)">
+              <span class="tool-ico" aria-hidden="true">⌫</span>
+              <span>ERASE</span>
+            </button>
+            <button id="btn-notes" class="btn btn-tool" type="button" title="Toggle Pencil Notes (N)">
+              <span class="tool-ico" aria-hidden="true">✎</span>
+              <span id="notes-label">NOTES: OFF</span>
+            </button>
+            <button id="btn-check" class="btn btn-tool btn-tool-accent" type="button" title="Check Board (C)">
+              <span class="tool-ico" aria-hidden="true">✓</span>
+              <span id="check-label">CHECK</span>
+            </button>
+          </div>
+
+          <p class="deck-hint">
+            ARROWS/WASD MOVE · SHIFT+1-9 NOTE · R-CLICK NOTE/ERASE · Z UNDO · C CHECK
+          </p>
+        </aside>
+      </main>
+    </section>
+
+    <!-- PAUSE OVERLAY -->
+    <section id="screen-pause" class="screen screen-modal" aria-label="Paused">
+      <div class="modal-card modal-compact">
+        <span class="modal-kicker">TIMER SUSPENDED</span>
+        <h2 class="modal-title">PAUSED</h2>
+        <p id="pause-subtitle" class="modal-subtitle">Classic · Medium · 00:00</p>
+        <div class="modal-stack">
+          <button id="btn-resume" class="btn btn-primary" type="button">RESUME ▶</button>
+          <button id="btn-pause-restart" class="btn btn-secondary" type="button">NEW BOARD</button>
+          <button id="btn-pause-home" class="btn btn-ghost" type="button">HOME</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME OVER OVERLAY (THREE STRIKES) -->
+    <section id="screen-fail" class="screen screen-modal" aria-label="Game Over">
+      <div class="modal-card modal-results">
+        <div class="modal-emblem-wrap">
+          <img class="modal-emblem" src="assets/ui/gameover.svg" alt="" />
+        </div>
+        <span class="modal-kicker kicker-danger">THREE STRIKES</span>
+        <h2 class="modal-title">GAME OVER</h2>
+        <p id="fail-subtitle" class="modal-subtitle">Three incorrect entries locked the matrix.</p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">TIME</span>
+            <strong id="fail-time" class="stat-val">00:00</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">STRIKES</span>
+            <strong id="fail-strikes" class="stat-val val-danger">3 / 3</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">SOLVED</span>
+            <strong id="fail-progress" class="stat-val">0%</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">DIFFICULTY</span>
+            <strong id="fail-diff" class="stat-val">MEDIUM</strong>
+          </div>
+        </div>
+
+        <div class="modal-actions modal-actions-split">
+          <button id="btn-fail-home" class="btn btn-ghost" type="button">HOME</button>
+          <button id="btn-fail-retry" class="btn btn-strikes" type="button">PLAY AGAIN ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VICTORY OVERLAY -->
+    <section id="screen-victory" class="screen screen-modal" aria-label="Victory">
+      <div class="modal-card modal-results modal-victory">
+        <div class="modal-emblem-wrap">
+          <img class="modal-emblem" src="assets/ui/victory.svg" alt="Victory Emblem" />
+        </div>
+        <span id="victory-kicker" class="modal-kicker kicker-gold">MATRIX COMPLETE</span>
+        <h2 class="modal-title">YOU WIN!</h2>
+        <p id="victory-subtitle" class="modal-subtitle">Every row, column, and box aligned.</p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">TIME</span>
+            <strong id="victory-time" class="stat-val">00:00</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">BEST</span>
+            <strong id="victory-best" class="stat-val val-gold">00:00</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">MISTAKES</span>
+            <strong id="victory-mistakes" class="stat-val">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">MODE</span>
+            <strong id="victory-mode" class="stat-val">CLASSIC</strong>
+          </div>
+        </div>
+
+        <div class="modal-actions modal-actions-split">
+          <button id="btn-victory-home" class="btn btn-ghost" type="button">HOME</button>
+          <button id="btn-victory-retry" class="btn btn-primary" type="button">PLAY AGAIN ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/config/modes.js"></script>
+  <script src="js/services/storage.js"></script>
+  <script src="js/services/audio.js"></script>
+  <script src="js/game/sudoku.js"></script>
+  <script src="js/ui/screen-manager.js"></script>
+  <script src="js/ui/home-ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

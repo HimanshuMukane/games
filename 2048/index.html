@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#18120f" />
+  <title>2048</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Outfit:wght@700;800;900&display=swap" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/hud.css" />
+  <link rel="stylesheet" href="css/game.css" />
+  <link rel="stylesheet" href="css/screens.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- HOME SCREEN (Full viewport 100dvh, zero scroll) -->
+    <section id="screen-home" class="screen active" aria-label="Mode Select">
+      <header class="home-header">
+        <div class="home-brand">
+          <img class="brand-emblem" src="assets/ui/emblem.svg" alt="" aria-hidden="true" />
+          <div class="brand-copy">
+            <span class="world-kicker">4×4 NUMBER MERGE ARCADE</span>
+            <h1 class="home-title">2048</h1>
+          </div>
+        </div>
+
+        <div class="home-header-actions">
+          <button id="btn-home-mute" class="btn btn-ghost btn-mute" type="button" aria-label="Toggle Sound">
+            <span class="mute-icon" aria-hidden="true">🔊</span>
+            <span class="mute-label">SOUND ON</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="home-stage">
+        <div class="mode-grid" role="listbox" aria-label="Game Modes">
+          <!-- Mode 1: Classic -->
+          <article id="card-classic" class="mode-card mode-classic is-selected" data-mode="classic" role="option" aria-selected="true" tabindex="-1">
+            <div class="mode-card-top">
+              <div class="mode-badge-row">
+                <span class="mode-badge">STANDARD 4×4</span>
+                <span class="key-badge" aria-hidden="true">1</span>
+              </div>
+              <h2 class="mode-name">CLASSIC</h2>
+              <p class="mode-meta">Merge matching tiles to forge 2048, then keep chasing higher powers.</p>
+            </div>
+
+            <div class="mode-card-visual">
+              <div class="mode-stats-row">
+                <div class="mode-stat-cell">
+                  <span class="mode-stat-label">BEST SCORE</span>
+                  <strong id="home-classic-best" class="mode-stat-val">0</strong>
+                </div>
+                <div class="mode-stat-cell">
+                  <span class="mode-stat-label">BEST TILE</span>
+                  <strong id="home-classic-tile" class="mode-stat-val">—</strong>
+                </div>
+              </div>
+              <div class="mini-tile-strip" aria-hidden="true">
+                <span class="mini-tile mt-64">64</span>
+                <span class="mini-tile mt-256">256</span>
+                <span class="mini-tile mt-1024">1024</span>
+                <span class="mini-tile mt-2048">2048</span>
+              </div>
+            </div>
+
+            <div class="mode-actions">
+              <button id="btn-start-classic" class="btn btn-primary" type="button" data-start-mode="classic">START CLASSIC ▶</button>
+            </div>
+          </article>
+
+          <!-- Mode 2: Daily Sprint -->
+          <article id="card-daily" class="mode-card mode-daily" data-mode="daily" role="option" aria-selected="false" tabindex="-1">
+            <div class="mode-card-top">
+              <div class="mode-badge-row">
+                <span id="home-daily-date" class="mode-badge badge-daily">DAILY UTC</span>
+                <span class="key-badge" aria-hidden="true">2</span>
+              </div>
+              <h2 class="mode-name">DAILY SPRINT</h2>
+              <p class="mode-meta">Repeatable seeded daily opening. Forge 1024 within 120 moves.</p>
+            </div>
+
+            <div class="mode-card-visual">
+              <div class="mode-stats-row">
+                <div class="mode-stat-cell">
+                  <span class="mode-stat-label">TODAY BEST</span>
+                  <strong id="home-daily-best" class="mode-stat-val">0</strong>
+                </div>
+                <div class="mode-stat-cell">
+                  <span class="mode-stat-label">BEST TILE</span>
+                  <strong id="home-daily-tile" class="mode-stat-val">—</strong>
+                </div>
+              </div>
+              <div class="sprint-spec">
+                <span class="sprint-pill">TARGET: 1024</span>
+                <span class="sprint-pill">LIMIT: 120 MOVES</span>
+              </div>
+            </div>
+
+            <div class="mode-actions">
+              <button id="btn-start-daily" class="btn btn-primary" type="button" data-start-mode="daily">START SPRINT ▶</button>
+            </div>
+          </article>
+
+          <!-- Mode 3: Practice -->
+          <article id="card-practice" class="mode-card mode-practice" data-mode="practice" role="option" aria-selected="false" tabindex="-1">
+            <div class="mode-card-top">
+              <div class="mode-badge-row">
+                <span class="mode-badge badge-practice">UNDO ENABLED</span>
+                <span class="key-badge" aria-hidden="true">3</span>
+              </div>
+              <h2 class="mode-name">PRACTICE</h2>
+              <p class="mode-meta">Rewind mistakes with Z / U. Practice runs keep separate peak stats.</p>
+            </div>
+
+            <div class="mode-card-visual">
+              <div class="mode-stats-row">
+                <div class="mode-stat-cell">
+                  <span class="mode-stat-label">PEAK SCORE</span>
+                  <strong id="home-practice-best" class="mode-stat-val">0</strong>
+                </div>
+                <div class="mode-stat-cell">
+                  <span class="mode-stat-label">PEAK TILE</span>
+                  <strong id="home-practice-tile" class="mode-stat-val">—</strong>
+                </div>
+              </div>
+              <div class="undo-picker" role="group" aria-label="Practice Undo Charges">
+                <button id="btn-undo-prev" class="btn-step" type="button" aria-label="Previous Undo Mode">◀</button>
+                <span id="home-practice-undo" class="undo-picker-value">3 UNDOS</span>
+                <button id="btn-undo-next" class="btn-step" type="button" aria-label="Next Undo Mode">▶</button>
+              </div>
+            </div>
+
+            <div class="mode-actions">
+              <button id="btn-start-practice" class="btn btn-primary" type="button" data-start-mode="practice">START PRACTICE ▶</button>
+            </div>
+          </article>
+        </div>
+      </main>
+
+      <footer class="home-footer">
+        <span class="home-chip">1 / 2 / 3 OR ◀ ▶ SELECT · ENTER PLAY</span>
+        <p class="control-hint">ARROWS / WASD · CLICK-DRAG OR SWIPE BOARD · Z / U UNDO · M MUTE</p>
+        <span id="home-runs-chip" class="home-chip home-chip-accent">0 RUNS PLAYED</span>
+      </footer>
+    </section>
+
+    <!-- GAMEPLAY SCREEN (Full viewport 100dvh, zero scroll, HUD never overlaps board) -->
+    <section id="screen-game" class="screen" aria-label="2048 Gameplay">
+      <header id="hud-game" class="hud" aria-label="Game HUD">
+        <div class="hud-left">
+          <button id="btn-hud-home" class="btn btn-hud-nav" type="button" title="Back to Modes (H)">
+            <span aria-hidden="true">◀</span>
+            <span class="hud-btn-text">HOME</span>
+          </button>
+          <span id="hud-mode-badge" class="hud-pill">CLASSIC</span>
+        </div>
+
+        <div class="hud-stats">
+          <div class="hud-stat">
+            <span class="hud-stat-label">SCORE</span>
+            <strong id="hud-score" class="hud-stat-val">0</strong>
+          </div>
+          <div class="hud-stat hud-stat-best">
+            <span class="hud-stat-label">BEST</span>
+            <strong id="hud-best" class="hud-stat-val">0</strong>
+          </div>
+          <div id="hud-moves-box" class="hud-stat hud-stat-moves">
+            <span id="hud-moves-label" class="hud-stat-label">MOVES</span>
+            <strong id="hud-moves" class="hud-stat-val">0</strong>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-hud-undo" class="btn btn-hud-undo" type="button" hidden disabled title="Undo Move (Z / U)">UNDO (3)</button>
+          <button id="btn-hud-mute" class="btn btn-hud-icon" type="button" aria-label="Toggle Sound (M)" title="Toggle Sound (M)">🔊</button>
+          <button id="btn-hud-restart" class="btn btn-hud-icon" type="button" aria-label="Restart Run (R)" title="Restart (R)">↻</button>
+          <button id="btn-hud-pause" class="btn btn-hud-pause" type="button" aria-label="Pause Game (P / Esc)" title="Pause (P / Esc)">❚❚</button>
+        </div>
+      </header>
+
+      <main id="board-stage" class="board-stage">
+        <div id="game" class="board" role="application" aria-label="2048 4 by 4 tile grid"></div>
+      </main>
+
+      <footer class="game-footer">
+        <span id="game-status" class="game-status">Reach 2048 · 0 moves</span>
+        <span class="game-controls-hint">Arrows / WASD · Click-Drag / Swipe · R Restart · P Pause</span>
+      </footer>
+    </section>
+
+    <!-- PAUSE OVERLAY -->
+    <section id="screen-pause" class="screen screen-modal" aria-label="Game Paused">
+      <div class="modal-card modal-compact">
+        <span class="modal-kicker">RUN SUSPENDED</span>
+        <h2 class="modal-title">PAUSED</h2>
+        <p id="pause-mode-meta" class="modal-subtitle">Classic · 0 moves</p>
+        <div class="modal-stack">
+          <button id="btn-pause-resume" class="btn btn-primary" type="button">RESUME [P / ESC]</button>
+          <button id="btn-pause-restart" class="btn btn-secondary" type="button">RESTART [R]</button>
+          <button id="btn-pause-mute" class="btn btn-ghost" type="button">SOUND: ON [M]</button>
+          <button id="btn-pause-home" class="btn btn-ghost" type="button">MODE SELECT [H]</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VICTORY OVERLAY -->
+    <section id="screen-victory" class="screen screen-modal" aria-label="Victory">
+      <div class="victory-svg-layout">
+        <div class="victory-svg-banner">
+          <img src="assets/ui/victory.svg" alt="2048 Victory Crest" />
+        </div>
+
+        <span id="victory-kicker" class="modal-kicker kicker-gold">TARGET FORGED</span>
+        <h2 id="victory-title" class="modal-title">YOU WIN!</h2>
+        <p id="victory-subtitle" class="modal-subtitle">You reached 2048!</p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">SCORE</span>
+            <strong id="victory-score" class="stat-val">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">BEST</span>
+            <strong id="victory-best" class="stat-val">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">PEAK TILE</span>
+            <strong id="victory-tile" class="stat-val">2048</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">MOVES</span>
+            <strong id="victory-moves" class="stat-val">0</strong>
+          </div>
+        </div>
+
+        <div class="modal-actions modal-actions-victory">
+          <button id="btn-victory-keep" class="btn btn-gold" type="button">KEEP GOING [ENTER]</button>
+          <button id="btn-victory-restart" class="btn btn-primary" type="button">NEW GAME [R]</button>
+          <button id="btn-victory-home" class="btn btn-ghost" type="button">HOME [H]</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME OVER OVERLAY -->
+    <section id="screen-gameover" class="screen screen-modal" aria-label="Game Over">
+      <div class="modal-card modal-results">
+        <div class="defeat-svg-banner">
+          <img src="assets/ui/defeat.svg" alt="Board Locked Emblem" />
+        </div>
+        <span id="gameover-kicker" class="modal-kicker kicker-danger">NO MOVES REMAIN</span>
+        <h2 id="gameover-title" class="modal-title">GAME OVER</h2>
+        <p id="gameover-subtitle" class="modal-subtitle">The board is locked.</p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">SCORE</span>
+            <strong id="gameover-score" class="stat-val">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">BEST</span>
+            <strong id="gameover-best" class="stat-val">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">PEAK TILE</span>
+            <strong id="gameover-tile" class="stat-val">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">MOVES</span>
+            <strong id="gameover-moves" class="stat-val">0</strong>
+          </div>
+        </div>
+
+        <div class="modal-actions modal-actions-gameover">
+          <button id="btn-gameover-undo" class="btn btn-gold" type="button" hidden>UNDO MOVE [U]</button>
+          <button id="btn-gameover-retry" class="btn btn-primary" type="button">TRY AGAIN [ENTER]</button>
+          <button id="btn-gameover-home" class="btn btn-ghost" type="button">HOME [H]</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/config/modes.js"></script>
+  <script src="js/services/storage.js"></script>
+  <script src="js/services/audio.js"></script>
+  <script src="js/game/game2048.js"></script>
+  <script src="js/ui/screen-manager.js"></script>
+  <script src="js/ui/home-ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

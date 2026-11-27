@@ -1,0 +1,254 @@
+/* ==========================================================================
+   Sudoku — Base Reset, Dark Indigo/Slate Tokens & Arcade Components
+   ========================================================================== */
+
+:root {
+  --bg: #080b14;
+  --surface-inset: #0b0f1b;
+  --surface-dark: #101524;
+  --surface-card: #161d30;
+  --surface-elevated: #1e2740;
+  --board-bg: #171e30;
+  --panel: rgba(13, 18, 32, 0.94);
+
+  --line: #2d364d;
+  --line-strong: #64748b;
+  --border-dim: rgba(148, 163, 184, 0.28);
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(226, 232, 240, 0.56);
+
+  --given: #edf1f8;
+  --user: #6cb3ff;
+  --accent: #4f8fe8;
+  --accent-bright: #6cb3ff;
+  --accent-soft: rgba(79, 143, 232, 0.18);
+
+  --sel: rgba(108, 179, 255, 0.30);
+  --rel: rgba(108, 179, 255, 0.09);
+  --same: rgba(108, 179, 255, 0.21);
+
+  --strikes: #fb7185;
+  --strikes-soft: rgba(251, 113, 133, 0.16);
+  --bad: #ff6b6b;
+  --good: #6fe3a0;
+  --gold: #fbbf24;
+
+  --ink: #eef2f9;
+  --ink-muted: #93a0b8;
+
+  --radius-lg: 8px;
+  --radius-md: 6px;
+  --radius-sm: 4px;
+
+  --shadow-hard: 3px 3px 0 #02040a;
+  --shadow-hard-lg: 5px 5px 0 #02040a;
+  --shadow-hard-accent: 3px 3px 0 var(--accent);
+
+  --font-display: 'Orbitron', 'Chakra Petch', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'Chakra Petch', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(79, 143, 232, 0.14), transparent 46%),
+    radial-gradient(circle at 84% 86%, rgba(251, 113, 133, 0.09), transparent 46%),
+    linear-gradient(180deg, #090d18 0%, #070a13 100%);
+}
+
+/* Subtle architectural grid backdrop */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.24;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Shared Screen Stack */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: none;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* Shared Arcade Geometric Buttons */
+.btn {
+  appearance: none;
+  border: 2px solid var(--border-dim);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-hard);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition:
+    transform 0.1s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.1s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.12s ease,
+    border-color 0.12s ease,
+    color 0.12s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  border-color: var(--border-strong);
+  box-shadow: 4px 4px 0 #02040a;
+}
+
+.btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #02040a;
+}
+
+.btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn:focus-visible,
+.diff-btn:focus-visible,
+.hud-select:focus-visible,
+.btn-lock-pill:focus-visible,
+.pad-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.btn-sm {
+  padding: 7px 12px;
+  font-size: 0.72rem;
+  border-radius: var(--radius-sm);
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: #dbeafe;
+  color: #050a14;
+  font-weight: 900;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-bright);
+  border-color: #ffffff;
+  box-shadow: 5px 5px 0 #02040a;
+}
+
+.btn-strikes {
+  background: var(--strikes);
+  border-color: #ffe4e6;
+  color: #16040b;
+  font-weight: 900;
+}
+
+.btn-strikes:hover:not(:disabled) {
+  background: #fda4af;
+  border-color: #ffffff;
+  box-shadow: 5px 5px 0 #02040a;
+}
+
+.btn-secondary {
+  background: var(--surface-card);
+  border-color: var(--border-dim);
+  color: var(--ink);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-elevated);
+  border-color: var(--accent);
+}
+
+.btn-ghost {
+  background: var(--surface-inset);
+  border-color: rgba(148, 163, 184, 0.24);
+  color: var(--ink-muted);
+  box-shadow: 2px 2px 0 #02040a;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  color: var(--ink);
+  border-color: var(--border-strong);
+  background: var(--surface-card);
+}
+
+/* Toast Notification Bar */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom, 18px));
+  transform: translate(-50%, 16px);
+  z-index: 100;
+  padding: 9px 18px;
+  border-radius: var(--radius-md);
+  background: #070a16;
+  border: 2px solid var(--accent);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-hard-accent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  max-width: min(92vw, 440px);
+  text-align: center;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

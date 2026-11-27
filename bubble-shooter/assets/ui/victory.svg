@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 140" fill="none">
+  <defs>
+    <radialGradient id="vGold" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#fef9c3"/>
+      <stop offset="50%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </radialGradient>
+    <radialGradient id="vCyan" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#bae6fd"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </radialGradient>
+    <radialGradient id="vRose" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#fecdd3"/>
+      <stop offset="50%" stop-color="#e74c3c"/>
+      <stop offset="100%" stop-color="#881337"/>
+    </radialGradient>
+  </defs>
+  <polygon points="36,70 68,20 352,20 384,70 352,120 68,120" fill="#090e1c" stroke="#38bdf8" stroke-width="3"/>
+  <polygon points="52,70 78,32 342,32 368,70 342,108 78,108" fill="#0e1528" stroke="#46528a" stroke-width="1.5"/>
+  <polygon points="14,70 40,48 40,92" fill="#38bdf8"/>
+  <polygon points="406,70 380,48 380,92" fill="#38bdf8"/>
+  <polygon points="94,58 144,58 130,70 144,82 94,82 108,70" fill="#38bdf8" fill-opacity="0.85"/>
+  <polygon points="326,58 276,58 290,70 276,82 326,82 312,70" fill="#38bdf8" fill-opacity="0.85"/>
+  <circle cx="174" cy="70" r="18" fill="url(#vCyan)"/>
+  <circle cx="246" cy="70" r="18" fill="url(#vRose)"/>
+  <circle cx="210" cy="64" r="24" fill="url(#vGold)" stroke="#fef3c7" stroke-width="2"/>
+  <ellipse cx="168" cy="62" rx="5.5" ry="2.8" transform="rotate(-30 168 62)" fill="#fff" fill-opacity="0.75"/>
+  <ellipse cx="240" cy="62" rx="5.5" ry="2.8" transform="rotate(-30 240 62)" fill="#fff" fill-opacity="0.75"/>
+  <ellipse cx="202" cy="54" rx="7.5" ry="3.8" transform="rotate(-30 202 54)" fill="#fff" fill-opacity="0.82"/>
+</svg>

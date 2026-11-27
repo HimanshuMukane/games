@@ -1,0 +1,197 @@
+/* ==========================================================================
+   Bubble Shooter — Modal Overlays (#screen-pause, #screen-gameover)
+   ========================================================================== */
+
+.screen-modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(14px, 3vw, 24px);
+  background: rgba(4, 7, 18, 0.8);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  z-index: 30;
+}
+
+.screen-modal.active {
+  display: flex;
+}
+
+.modal-card {
+  width: min(92vw, 430px);
+  max-height: 92dvh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(20px, 3.2vw, 26px);
+  background: var(--surface-dark);
+  border: 2px solid var(--border-strong);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-hard-lg);
+  text-align: center;
+  animation: modalPop 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-compact {
+  width: min(90vw, 350px);
+}
+
+#screen-gameover .modal-card {
+  border-top-color: var(--danger);
+}
+
+#screen-gameover.is-new-best .modal-card {
+  border-top-color: var(--gold);
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-banner {
+  width: min(80vw, 310px);
+  margin: 0 auto;
+}
+
+.modal-banner img {
+  width: 100%;
+  height: auto;
+  max-height: 100px;
+  object-fit: contain;
+  display: block;
+}
+
+.modal-kicker {
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.kicker-danger {
+  color: var(--danger);
+}
+
+.kicker-gold {
+  color: var(--gold);
+}
+
+.modal-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.38rem, 3vw, 1.85rem);
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.modal-subtitle {
+  margin: -8px 0 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  line-height: 1.35;
+}
+
+.new-best-pill {
+  display: none;
+  align-self: center;
+  padding: 4px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(251, 191, 36, 0.16);
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+#screen-gameover.is-new-best .new-best-pill {
+  display: inline-flex;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stat-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 11px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-inset);
+  border: 2px solid rgba(148, 163, 184, 0.26);
+  box-shadow: inset 2px 2px 0 rgba(2, 4, 10, 0.7);
+}
+
+.stat-label {
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.stat-val {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 900;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+#over-best {
+  color: var(--gold);
+}
+
+.modal-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 2px solid var(--border-subtle);
+}
+
+.modal-hint {
+  margin: -6px 0 0;
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 400px) {
+  .modal-actions {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Math Blocks</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Orbitron:wght@600;800;900&display=swap" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/hud.css" />
+  <link rel="stylesheet" href="css/game.css" />
+  <link rel="stylesheet" href="css/screens.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- HOME SCREEN (100vw x 100dvh, zero scroll) -->
+    <section id="screen-home" class="screen active" aria-label="Math Blocks Home">
+      <header class="home-header">
+        <div class="home-brand">
+          <img class="brand-emblem" src="assets/ui/emblem.svg" alt="Math Blocks Emblem" />
+          <div class="brand-titles">
+            <span class="world-kicker">6×6 CHAIN ARITHMETIC</span>
+            <h1 class="home-title">MATH BLOCKS</h1>
+          </div>
+        </div>
+
+        <div class="home-header-actions">
+          <div class="header-stat-pill" aria-label="Best Overall Score">
+            <span>TOP SCORE</span>
+            <strong id="home-overall-best">0</strong>
+          </div>
+          <button id="btn-home-mute" class="pill-toggle" type="button" aria-label="Toggle Sound">
+            <span class="mute-icon" aria-hidden="true">🔊</span>
+            <span class="mute-label">SFX ON</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="home-stage">
+        <div class="mode-grid" role="listbox" aria-label="Game Modes">
+          <!-- Mode 1: Classic (2+ Chain) -->
+          <article id="card-classic" class="mode-card mode-classic is-selected" data-mode="classic" tabindex="-1">
+            <div class="mode-card-top">
+              <div class="mode-top-row">
+                <span class="mode-badge">STANDARD · 90S</span>
+                <span class="mode-key-hint">[1]</span>
+              </div>
+              <h2 class="mode-name">CLASSIC (2+ CHAIN)</h2>
+              <p class="mode-meta">
+                <span>BEST: <strong id="best-score-classic">0</strong></span>
+                <span>CLEARS: <strong id="best-clears-classic">0</strong></span>
+              </p>
+            </div>
+
+            <div class="mode-card-visual" aria-hidden="true">
+              <div class="demo-chain">
+                <span class="demo-tile" style="background:#4ade80">4</span>
+                <span class="demo-op">+</span>
+                <span class="demo-tile" style="background:#60a5fa">6</span>
+                <span class="demo-op">=</span>
+                <span class="demo-target">10</span>
+              </div>
+              <p class="mode-desc">
+                Connect 2 or more adjacent blocks (orthogonal or diagonal) to hit the target sum. Longer chains pay more!
+              </p>
+            </div>
+
+            <div class="mode-actions">
+              <button id="btn-start-classic" class="btn btn-primary" type="button">PLAY CLASSIC ▶</button>
+            </div>
+          </article>
+
+          <!-- Mode 2: Chain 3+ (Exact arcadeChain = 3 mode) -->
+          <article id="card-plus" class="mode-card mode-plus" data-mode="plus" tabindex="-1">
+            <div class="mode-card-top">
+              <div class="mode-top-row">
+                <span class="mode-badge">ARCADE+ · 90S</span>
+                <span class="mode-key-hint">[2]</span>
+              </div>
+              <h2 class="mode-name">CHAIN 3+</h2>
+              <p class="mode-meta">
+                <span>BEST: <strong id="best-score-plus">0</strong></span>
+                <span>CLEARS: <strong id="best-clears-plus">0</strong></span>
+              </p>
+            </div>
+
+            <div class="mode-card-visual" aria-hidden="true">
+              <div class="demo-chain">
+                <span class="demo-tile" style="background:#fde047">3</span>
+                <span class="demo-op">+</span>
+                <span class="demo-tile" style="background:#2dd4bf">5</span>
+                <span class="demo-op">+</span>
+                <span class="demo-tile" style="background:#f472b6">4</span>
+                <span class="demo-op">=</span>
+                <span class="demo-target">12</span>
+              </div>
+              <p class="mode-desc">
+                Minimum 3-block chains required! Carve longer connected paths across the 6×6 grid for huge multipliers.
+              </p>
+            </div>
+
+            <div class="mode-actions">
+              <button id="btn-start-plus" class="btn btn-sky" type="button">PLAY CHAIN 3+ ▶</button>
+            </div>
+          </article>
+        </div>
+      </main>
+
+      <footer class="home-footer">
+        <div class="selected-chip">
+          <span>MODE:</span>
+          <strong id="home-selected-label">CLASSIC (2+ CHAIN)</strong>
+        </div>
+
+        <p class="control-hint">
+          DRAG OR CLICK TO CHAIN · R-CLICK CLEAR · ARROWS/WASD + SPACE OR SHIFT+MOVE · H HINT · M MUTE
+        </p>
+
+        <span class="footer-kbd-hint">1/2 OR ◀ ▶ · ENTER START</span>
+      </footer>
+    </section>
+
+    <!-- GAMEPLAY SCREEN (100vw x 100dvh, zero scroll) -->
+    <section id="screen-play" class="screen" aria-label="Gameplay Board">
+      <div class="play-shell">
+        <header id="hud-game" aria-label="Game Controls">
+          <div class="hud-group">
+            <span id="hud-mode-tag" class="hud-pill">CLASSIC 2+</span>
+            <span id="hud-clock-badge" class="hud-clock-badge">READY</span>
+          </div>
+
+          <div class="hud-group">
+            <button id="btn-play-mute" class="btn-hud" type="button" title="Mute / Unmute (M)" aria-label="Toggle Sound">
+              <span class="mute-icon" aria-hidden="true">🔊</span>
+              <span class="btn-hud-label">SFX</span>
+            </button>
+            <button id="btn-play-home" class="btn-hud" type="button" title="Mode Select" aria-label="Home">
+              <span aria-hidden="true">⌂</span>
+              <span class="btn-hud-label">HOME</span>
+            </button>
+            <button id="btn-pause" class="btn-hud" type="button" title="Pause (P / Esc)" aria-label="Pause Game">
+              <span aria-hidden="true">❚❚</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="hud-telemetry" aria-label="Score Telemetry">
+          <div class="stat-tile">
+            <span class="stat-tile-label">TARGET</span>
+            <strong class="stat-tile-val val-target" id="target">10</strong>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile-label">SUM</span>
+            <strong class="stat-tile-val val-sum" id="sum">0</strong>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile-label">SCORE</span>
+            <strong class="stat-tile-val" id="score">0</strong>
+          </div>
+          <div class="stat-tile" id="time-box">
+            <span class="stat-tile-label">TIME</span>
+            <strong class="stat-tile-val val-time" id="time">90s</strong>
+          </div>
+        </div>
+
+        <main class="board-center">
+          <div class="board-frame">
+            <div class="board-stage" id="board-stage">
+              <div class="grid" id="grid" role="grid" aria-label="Math Blocks 6 by 6 Grid"></div>
+              <svg class="chain-svg" id="chain-svg" aria-hidden="true"></svg>
+            </div>
+          </div>
+        </main>
+
+        <footer class="play-bar">
+          <span class="play-msg" id="msg">Build a connected chain of at least 2 blocks.</span>
+          <div class="play-actions">
+            <button class="btn btn-secondary" id="clrBtn" type="button" title="Clear Chain (C / Right-Click)">CLEAR</button>
+            <button class="btn btn-gold" id="hintBtn" type="button" title="Find Chain Start (H)">HINT (2)</button>
+            <button class="btn btn-primary" id="resBtn" type="button" title="Restart Run (R)">RESTART</button>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <!-- PAUSE MODAL -->
+    <section id="screen-pause" class="screen screen-modal" aria-label="Paused">
+      <div class="modal-card modal-compact">
+        <span class="modal-kicker" id="pause-mode">CLASSIC (2+ CHAIN)</span>
+        <h2 class="modal-title">PAUSED</h2>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">SCORE</span>
+            <strong class="stat-val is-teal" id="pause-score">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">TIME LEFT</span>
+            <strong class="stat-val" id="pause-time">90s</strong>
+          </div>
+        </div>
+
+        <div class="modal-stack">
+          <button id="btn-resume" class="btn btn-primary" type="button">RESUME ▶</button>
+          <button id="btn-pause-restart" class="btn btn-secondary" type="button">RESTART (R)</button>
+          <button id="btn-pause-mute" class="btn btn-secondary" type="button">SOUND: ON (M)</button>
+          <button id="btn-pause-home" class="btn btn-ghost" type="button">MODE SELECT</button>
+        </div>
+
+        <p class="modal-shortcut-note">P OR ESC TO RESUME · R RESTART · M MUTE</p>
+      </div>
+    </section>
+
+    <!-- GAME OVER / RESULTS MODAL -->
+    <section id="screen-gameover" class="screen screen-modal" aria-label="Time Up Results">
+      <div class="modal-card" id="gameover-card">
+        <div class="victory-banner" id="gameover-banner">
+          <img src="assets/ui/victory.svg" alt="Math Blocks Emblem" />
+        </div>
+
+        <span class="modal-kicker" id="gameover-kicker">CLASSIC (2+ CHAIN)</span>
+        <h2 class="modal-title" id="gameover-title">TIME UP!</h2>
+        <p class="modal-subtitle" id="gameover-subtitle">Blocks tallied.</p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">SCORE</span>
+            <strong class="stat-val is-teal" id="go-score">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">CLEARS</span>
+            <strong class="stat-val" id="go-clears">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">BEST SCORE</span>
+            <strong class="stat-val is-gold" id="go-best-score">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">BEST CLEARS</span>
+            <strong class="stat-val" id="go-best-clears">0</strong>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-play-again" class="btn btn-primary" type="button">PLAY AGAIN ▶</button>
+          <button id="btn-gameover-home" class="btn btn-ghost" type="button">HOME</button>
+        </div>
+
+        <p class="modal-shortcut-note">ENTER OR SPACE TO PLAY AGAIN · ESC FOR HOME</p>
+      </div>
+    </section>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/config/modes.js"></script>
+  <script src="js/services/storage.js"></script>
+  <script src="js/services/audio.js"></script>
+  <script src="js/ui/screen-manager.js"></script>
+  <script src="js/game/math-blocks.js"></script>
+  <script src="js/ui/home-ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

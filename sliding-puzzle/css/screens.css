@@ -1,0 +1,201 @@
+/* ==========================================================================
+   15 Sliding Puzzle — Modal Overlays (Pause & Victory)
+   ========================================================================== */
+
+.screen-modal.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(14px, 3vw, 24px);
+  background: rgba(5, 8, 20, 0.8);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 30;
+}
+
+.modal-card {
+  width: min(92vw, 420px);
+  max-height: 92dvh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(20px, 3.2vw, 28px);
+  background: var(--surface-dark);
+  border: 2px solid var(--border-strong);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-hard-lg);
+  animation: modalPop 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-compact {
+  width: min(90vw, 370px);
+  text-align: center;
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-kicker {
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.kicker-emerald {
+  color: var(--emerald);
+}
+
+.modal-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.42rem, 3vw, 1.9rem);
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.modal-subtitle {
+  margin: -8px 0 0;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  line-height: 1.35;
+}
+
+.modal-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+#screen-pause .modal-stack .btn-primary {
+  padding: 13px 18px;
+  font-size: 0.9rem;
+}
+
+/* Stats Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stat-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 11px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-inset);
+  border: 2px solid rgba(148, 163, 184, 0.24);
+  box-shadow: inset 2px 2px 0 rgba(3, 6, 18, 0.7);
+}
+
+.stat-label {
+  font-family: var(--font-display);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.stat-val {
+  font-family: var(--font-display);
+  font-size: 1.16rem;
+  font-weight: 900;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Victory Modal Layout (Mirrors final/space SVG Emblem Layout) */
+#screen-victory.screen-modal.active {
+  background: rgba(5, 8, 20, 0.84);
+}
+
+.victory-svg-layout {
+  width: min(92vw, 460px);
+  max-height: 94dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: clamp(16px, 2.5vw, 24px);
+  background: rgba(11, 17, 36, 0.94);
+  border: 2px solid rgba(74, 222, 128, 0.58);
+  border-top: 4px solid var(--emerald);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-hard-lg), 0 0 36px rgba(22, 163, 74, 0.22);
+  animation: modalPop 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.victory-svg-banner {
+  width: min(82vw, 360px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.victory-svg-banner img {
+  width: 100%;
+  height: auto;
+  max-height: 138px;
+  object-fit: contain;
+  display: block;
+}
+
+.record-badge {
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(251, 191, 36, 0.14);
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  box-shadow: 2px 2px 0 #030612;
+}
+
+.victory-stats,
+.victory-actions {
+  width: 100%;
+}
+
+.modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 8px;
+}
+
+.modal-actions-split {
+  justify-content: space-between;
+}
+
+.modal-actions-split .btn-ghost {
+  flex: 0 0 36%;
+}
+
+.modal-actions-split .btn-primary {
+  flex: 1 1 auto;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}

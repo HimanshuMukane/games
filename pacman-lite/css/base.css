@@ -1,0 +1,252 @@
+/* ==========================================================================
+   Pac-Man Lite — Base Reset, Neon Arcade Tokens & Shared Components
+   ========================================================================== */
+
+:root {
+  --pac-yellow: #ffe14d;
+  --pac-yellow-soft: rgba(255, 225, 77, 0.16);
+  --accent: #3f6dff;
+  --accent-bright: #5e8bff;
+  --accent-soft: rgba(63, 109, 255, 0.16);
+  --danger: #ff4b5c;
+  --danger-soft: rgba(255, 75, 92, 0.16);
+  --pink-gate: #ff9fd0;
+  --pellet: #ffd9a0;
+  --emerald: #34d399;
+
+  --surface-bg: #05060d;
+  --surface-inset: #04050a;
+  --surface-dark: #080c1d;
+  --surface-card: #0c1229;
+  --surface-elevated: #131c3d;
+  --panel: rgba(8, 12, 29, 0.92);
+  --panel-strong: #060916;
+
+  --border-dim: rgba(63, 109, 255, 0.42);
+  --border-subtle: rgba(131, 148, 198, 0.22);
+  --border-strong: rgba(204, 218, 255, 0.68);
+
+  --ink: #eef2ff;
+  --ink-muted: #8ea0d4;
+
+  --radius-lg: 8px;
+  --radius-md: 6px;
+  --radius-sm: 4px;
+
+  --shadow-hard: 3px 3px 0 #020308;
+  --shadow-hard-lg: 5px 5px 0 #020308;
+  --shadow-hard-accent: 3px 3px 0 var(--accent);
+  --shadow-hard-gold: 3px 3px 0 var(--pac-yellow);
+  --shadow-hard-danger: 3px 3px 0 var(--danger);
+
+  --font-display: 'Orbitron', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: 'Chakra Petch', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100vw;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 0%, #141a3a 0%, #05060d 62%);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 8%, rgba(63, 109, 255, 0.22) 0%, transparent 56%),
+    radial-gradient(circle at 18% 85%, rgba(255, 225, 77, 0.06) 0%, transparent 45%),
+    radial-gradient(circle at 82% 85%, rgba(255, 75, 92, 0.07) 0%, transparent 45%),
+    linear-gradient(180deg, #090e24 0%, #05060d 65%);
+}
+
+/* Subtle arcade pixel grid aura behind UI */
+#app::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(63, 109, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(63, 109, 255, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+  z-index: 0;
+}
+
+/* Shared Screen Stack */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: none;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.screen.active {
+  display: flex;
+}
+
+.btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* Shared Arcade Geometric Buttons */
+.btn {
+  appearance: none;
+  border: 2px solid var(--border-dim);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.82rem;
+  letter-spacing: 0.07em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-hard);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition:
+    transform 0.1s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.1s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.12s ease,
+    border-color 0.12s ease,
+    color 0.12s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  border-color: var(--border-strong);
+  box-shadow: 4px 4px 0 #020308;
+}
+
+.btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #020308;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-sm {
+  padding: 7px 12px;
+  font-size: 0.72rem;
+  border-radius: var(--radius-sm);
+}
+
+.btn-primary {
+  background: var(--pac-yellow);
+  border-color: #fff6bd;
+  color: #090b16;
+  font-weight: 900;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #ffea78;
+  border-color: #ffffff;
+  box-shadow: 4px 4px 0 #020308, 0 0 18px rgba(255, 225, 77, 0.35);
+}
+
+.btn-rush {
+  background: var(--danger);
+  border-color: #ffc2c8;
+  color: #09060e;
+  font-weight: 900;
+}
+
+.btn-rush:hover:not(:disabled) {
+  background: #ff6977;
+  border-color: #ffffff;
+  box-shadow: 4px 4px 0 #020308, 0 0 18px rgba(255, 75, 92, 0.4);
+}
+
+.btn-secondary {
+  background: var(--surface-card);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-elevated);
+  border-color: #ffffff;
+}
+
+.btn-ghost {
+  background: var(--surface-inset);
+  border-color: rgba(131, 148, 198, 0.28);
+  color: var(--ink-muted);
+  box-shadow: 2px 2px 0 #020308;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  color: var(--ink);
+  border-color: var(--border-strong);
+  background: var(--surface-card);
+  box-shadow: 3px 3px 0 #020308;
+}
+
+.btn-sound.is-muted {
+  border-color: rgba(255, 75, 92, 0.65);
+  color: #ff9ba5;
+}
+
+/* Toast Notification Bar */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom, 18px));
+  transform: translate(-50%, 16px);
+  z-index: 100;
+  padding: 9px 18px;
+  border-radius: var(--radius-md);
+  background: var(--panel-strong);
+  border: 2px solid var(--pac-yellow);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-hard-gold);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  max-width: min(90vw, 420px);
+  text-align: center;
+}
+
+.toast.active,
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

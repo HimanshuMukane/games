@@ -1,0 +1,255 @@
+/* ==========================================================================
+   Tower Defense — Base Reset, Slate/Cyan/Gold Tokens & Shared Components
+   ========================================================================== */
+
+:root {
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --accent-glow: rgba(56, 189, 248, 0.35);
+  --gold: #fbbf24;
+  --gold-soft: rgba(251, 191, 36, 0.14);
+  --emerald: #34d399;
+  --danger: #fb7185;
+
+  --surface-inset: #060b14;
+  --surface-dark: #09111e;
+  --surface-card: #0e1728;
+  --surface-elevated: #152238;
+  --panel: rgba(8, 14, 26, 0.92);
+  --panel-strong: #070c17;
+  --border-dim: rgba(148, 163, 184, 0.28);
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(226, 232, 240, 0.54);
+
+  --ink: #f1f5f9;
+  --ink-muted: #94a3b8;
+
+  --radius-lg: 8px;
+  --radius-md: 6px;
+  --radius-sm: 4px;
+
+  --shadow-hard: 3px 3px 0 #02050c;
+  --shadow-hard-lg: 5px 5px 0 #02050c;
+  --shadow-hard-accent: 3px 3px 0 var(--accent);
+  --shadow-hard-gold: 3px 3px 0 var(--gold);
+
+  --font-display: 'Orbitron', 'Chakra Petch', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'Chakra Petch', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  width: 100vw;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: radial-gradient(1200px 640px at 50% -10%, #15263a 0%, #070d18 56%, #040710 100%);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+  display: none;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* Shared Arcade Geometric Buttons */
+.btn {
+  appearance: none;
+  border: 2px solid var(--border-dim);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-hard);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition:
+    transform 0.1s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.1s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.12s ease,
+    border-color 0.12s ease,
+    color 0.12s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  border-color: var(--border-strong);
+  box-shadow: 4px 4px 0 #02050c;
+}
+
+.btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #02050c;
+}
+
+.btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.btn-sm {
+  padding: 7px 12px;
+  font-size: 0.72rem;
+  border-radius: var(--radius-sm);
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: #ffffff;
+  color: #040710;
+  font-weight: 900;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #67d0fc;
+  border-color: #ffffff;
+  box-shadow: 5px 5px 0 #02050c;
+}
+
+.btn-secondary {
+  background: var(--surface-card);
+  border-color: var(--border-dim);
+  color: var(--ink);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-elevated);
+  border-color: var(--accent);
+}
+
+.btn-ghost {
+  background: var(--surface-inset);
+  border-color: rgba(148, 163, 184, 0.24);
+  color: var(--ink-muted);
+  box-shadow: 2px 2px 0 #02050c;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  color: var(--ink);
+  border-color: var(--border-strong);
+  background: var(--surface-card);
+}
+
+.btn-gold {
+  background: var(--gold);
+  border-color: #fef3c7;
+  color: #140b00;
+  font-weight: 900;
+}
+
+.btn-gold:hover:not(:disabled) {
+  background: #fcd34d;
+  border-color: #ffffff;
+  box-shadow: 5px 5px 0 #02050c;
+}
+
+.btn-danger {
+  background: #2b0d19;
+  border-color: var(--danger);
+  color: #fda4af;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: var(--danger);
+  border-color: #ffffff;
+  color: #040710;
+}
+
+/* Inline Keycap Badge */
+.kbd-chip,
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 3px;
+  border: 1px solid rgba(148, 163, 184, 0.38);
+  background: rgba(6, 11, 20, 0.85);
+  color: var(--ink-muted);
+  font-family: var(--font-display);
+  font-size: 0.58rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom, 18px));
+  transform: translate(-50%, 16px);
+  z-index: 100;
+  padding: 9px 18px;
+  border-radius: var(--radius-md);
+  background: var(--panel-strong);
+  border: 2px solid var(--accent);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-hard-accent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  max-width: min(90vw, 460px);
+  text-align: center;
+}
+
+.toast.active,
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Pac-Man Lite</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Orbitron:wght@600;800;900&display=swap" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/hud.css" />
+  <link rel="stylesheet" href="css/game.css" />
+  <link rel="stylesheet" href="css/screens.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- HOME SCREEN (100dvh, zero scroll) -->
+    <section id="screen-home" class="screen active" aria-label="Mode Select">
+      <header class="home-header">
+        <div class="home-brand-group">
+          <img class="home-emblem" src="assets/ui/emblem.svg" alt="Pac-Man Lite Emblem" />
+          <div class="home-brand">
+            <span class="world-kicker">NEON MAZE ARCADE</span>
+            <h1 class="home-title">PAC-MAN LITE</h1>
+          </div>
+        </div>
+        <div class="home-header-actions">
+          <button id="btn-home-mute" class="btn btn-secondary btn-sm btn-sound" type="button" aria-pressed="false">🔊 SOUND: ON</button>
+        </div>
+      </header>
+
+      <main class="home-stage">
+        <div class="mode-grid">
+          <!-- Classic Mode Card -->
+          <article id="card-classic" class="mode-card mode-classic is-selected" data-mode="classic">
+            <div class="mode-card-top">
+              <div class="mode-top-row">
+                <span class="mode-badge">ARCADE</span>
+                <span class="mode-key-hint">KEY 1</span>
+              </div>
+              <h2 class="mode-name">CLASSIC</h2>
+              <p class="mode-desc">Eat every dot, dodge the ghost, and grab power pellets to strike back.</p>
+            </div>
+
+            <div class="mode-card-visual">
+              <img class="mode-art" src="assets/ui/mode-classic.svg" alt="Classic Mode Preview" />
+              <div class="mode-specs">
+                <span class="mode-spec-pill">3 Lives</span>
+                <span class="mode-spec-pill">Standard Ghost</span>
+                <span class="mode-spec-pill">Full Fright</span>
+              </div>
+            </div>
+
+            <div class="mode-best-row">
+              <span class="mode-best-label">BEST SCORE</span>
+              <strong id="best-classic" class="mode-best-val">0</strong>
+            </div>
+
+            <div class="mode-actions">
+              <button id="btn-start-classic" class="btn btn-primary" type="button">PLAY CLASSIC ▶</button>
+            </div>
+          </article>
+
+          <!-- Chaser Rush Mode Card -->
+          <article id="card-plus" class="mode-card mode-plus" data-mode="plus">
+            <div class="mode-card-top">
+              <div class="mode-top-row">
+                <span class="mode-badge badge-plus">ARCADE+</span>
+                <span class="mode-key-hint">KEY 2</span>
+              </div>
+              <h2 class="mode-name">CHASER RUSH</h2>
+              <p class="mode-desc">Only 2 lives, faster chasing ghost near player speed, and shorter fright windows.</p>
+            </div>
+
+            <div class="mode-card-visual">
+              <img class="mode-art" src="assets/ui/mode-rush.svg" alt="Chaser Rush Mode Preview" />
+              <div class="mode-specs">
+                <span class="mode-spec-pill">2 Lives</span>
+                <span class="mode-spec-pill">Faster Ghost</span>
+                <span class="mode-spec-pill">Short Fright</span>
+              </div>
+            </div>
+
+            <div class="mode-best-row">
+              <span class="mode-best-label">BEST SCORE</span>
+              <strong id="best-plus" class="mode-best-val">0</strong>
+            </div>
+
+            <div class="mode-actions">
+              <button id="btn-start-plus" class="btn btn-rush" type="button">PLAY RUSH ▶</button>
+            </div>
+          </article>
+        </div>
+      </main>
+
+      <footer class="home-footer">
+        <p class="control-hint">ARROWS / WASD · CLICK OR HOLD MOUSE TO STEER · SWIPE · P PAUSE · R RESTART · M MUTE</p>
+        <span class="nav-hint">1 / 2 OR ◀ ▶ SELECT · ENTER START</span>
+      </footer>
+    </section>
+
+    <!-- GAMEPLAY VIEW (#screen-play, non-overlapping HUD + scaled maze canvas) -->
+    <section id="screen-play" class="screen" aria-label="Maze Gameplay">
+      <header id="hud-game" aria-label="Game HUD">
+        <div class="hud-stats">
+          <span id="hud-mode-pill" class="hud-pill">CLASSIC</span>
+          <div class="hud-stat">
+            <span class="hud-stat-label">SCORE</span>
+            <span id="hud-score" class="hud-stat-val">0</span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-stat-label">HIGH</span>
+            <span id="hud-high" class="hud-stat-val">0</span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-stat-label">LV</span>
+            <span id="hud-level" class="hud-stat-val">1</span>
+          </div>
+          <div class="hud-lives-box" aria-label="Lives">
+            <span class="hud-stat-label">LIVES</span>
+            <div id="hud-lives" class="lives"></div>
+          </div>
+        </div>
+
+        <div class="hud-actions">
+          <button id="btn-hud-mute" class="btn btn-hud btn-hud-icon btn-sound" type="button" title="Mute / Unmute (M)" aria-label="Toggle Sound">🔊</button>
+          <button id="btn-hud-restart" class="btn btn-hud" type="button" title="Restart (R)" aria-label="Restart">↻ <span class="hud-btn-text">RESTART</span></button>
+          <button id="btn-hud-pause" class="btn btn-hud" type="button" title="Pause (P / Esc)" aria-label="Pause">❚❚ <span class="hud-btn-text">PAUSE</span></button>
+          <button id="btn-hud-home" class="btn btn-hud" type="button" title="Home" aria-label="Home">⌂ <span class="hud-btn-text">HOME</span></button>
+        </div>
+      </header>
+
+      <div id="play-viewport" class="play-viewport">
+        <div id="maze-stage" class="maze-stage">
+          <canvas id="game"></canvas>
+        </div>
+        <p class="play-micro-hint">ARROWS / WASD · CLICK OR HOLD MOUSE TO STEER · SWIPE · P / ESC PAUSE · R RESTART · M MUTE</p>
+      </div>
+    </section>
+
+    <!-- PAUSE OVERLAY -->
+    <section id="screen-pause" class="screen screen-modal" aria-label="Paused">
+      <div class="modal-card modal-compact">
+        <span class="modal-kicker">MAZE SUSPENDED</span>
+        <h2 class="modal-title">PAUSED</h2>
+        <p id="pause-subtitle" class="modal-subtitle">CLASSIC · Level 1</p>
+        <div class="modal-stack">
+          <button id="btn-resume" class="btn btn-primary" type="button">RESUME ▶</button>
+          <button id="btn-restart" class="btn btn-secondary" type="button">RESTART (R)</button>
+          <button id="btn-pause-mute" class="btn btn-ghost btn-sound" type="button">SOUND: ON</button>
+          <button id="btn-pause-home" class="btn btn-ghost" type="button">HOME (H)</button>
+        </div>
+        <p class="modal-shortcut-note">SPACE / ENTER / P / ESC TO RESUME</p>
+      </div>
+    </section>
+
+    <!-- GAME OVER OVERLAY -->
+    <section id="screen-gameover" class="screen screen-modal" aria-label="Game Over">
+      <div id="gameover-card" class="modal-card">
+        <div class="modal-emblem-wrap">
+          <img id="gameover-emblem" class="modal-emblem" src="assets/ui/emblem.svg" alt="Game Over Emblem" />
+        </div>
+        <span id="gameover-kicker" class="modal-kicker kicker-danger">MAZE TERMINATED</span>
+        <h2 id="gameover-title" class="modal-title">GAME OVER</h2>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">SCORE</span>
+            <strong id="gameover-score" class="stat-val">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">BEST</span>
+            <strong id="gameover-best" class="stat-val">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">LEVEL</span>
+            <strong id="gameover-level" class="stat-val">1</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">MODE</span>
+            <strong id="gameover-mode" class="stat-val">CLASSIC</strong>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-gameover-retry" class="btn btn-primary" type="button">PLAY AGAIN ▶</button>
+          <button id="btn-gameover-home" class="btn btn-ghost" type="button">HOME (H)</button>
+        </div>
+        <p class="modal-shortcut-note">ENTER / SPACE / R TO RETRY · H HOME · M MUTE</p>
+      </div>
+    </section>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/config/modes.js"></script>
+  <script src="js/services/storage.js"></script>
+  <script src="js/services/audio.js"></script>
+  <script src="js/game/pacman.js"></script>
+  <script src="js/ui/screen-manager.js"></script>
+  <script src="js/ui/home-ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#0d1226"/>
+  <rect x="3" y="3" width="58" height="58" rx="12" fill="#131a33" stroke="#38bdf8" stroke-width="2.5"/>
+  <!-- 3x3 tactical mini tile grid with bottom-right empty gap -->
+  <rect x="11" y="11" width="12" height="12" rx="3" fill="#3b4a7d" stroke="#7dd3fc" stroke-width="1.4"/>
+  <rect x="26" y="11" width="12" height="12" rx="3" fill="#3b4a7d" stroke="#7dd3fc" stroke-width="1.4"/>
+  <rect x="41" y="11" width="12" height="12" rx="3" fill="#2a3760" stroke="#60a5fa" stroke-width="1.4"/>
+  <rect x="11" y="26" width="12" height="12" rx="3" fill="#3b4a7d" stroke="#7dd3fc" stroke-width="1.4"/>
+  <rect x="26" y="26" width="12" height="12" rx="3" fill="#7dd3fc"/>
+  <rect x="41" y="26" width="12" height="12" rx="3" fill="#818cf8"/>
+  <rect x="11" y="41" width="12" height="12" rx="3" fill="#2a3760" stroke="#60a5fa" stroke-width="1.4"/>
+  <rect x="26" y="41" width="12" height="12" rx="3" fill="#3b4a7d" stroke="#7dd3fc" stroke-width="1.4"/>
+  <!-- Empty gap slot -->
+  <rect x="41" y="41" width="12" height="12" rx="3" fill="#090e1c" stroke="#334155" stroke-width="1.4" stroke-dasharray="3 2"/>
+</svg>

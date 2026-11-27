@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 130" fill="none">
+  <polygon points="24,65 54,18 346,18 376,65 346,112 54,112" fill="#070b1e" stroke="#ffe14d" stroke-width="3.5"/>
+  <polygon points="40,65 64,28 336,28 360,65 336,102 64,102" fill="#0b1230" stroke="#3f6dff" stroke-width="2"/>
+  <polygon points="10,65 32,42 32,88" fill="#3f6dff"/>
+  <polygon points="390,65 368,42 368,88" fill="#3f6dff"/>
+  <!-- Power pellet stars left & right -->
+  <circle cx="100" cy="65" r="7" fill="#ffeccd"/>
+  <circle cx="100" cy="65" r="12" stroke="#ffd9a0" stroke-opacity="0.4" stroke-width="2"/>
+  <circle cx="300" cy="65" r="7" fill="#ffeccd"/>
+  <circle cx="300" cy="65" r="12" stroke="#ffd9a0" stroke-opacity="0.4" stroke-width="2"/>
+  <!-- Center crowned Pac-Man badge -->
+  <polygon points="200,34 210,46 222,38 218,52 182,52 178,38 190,46" fill="#ffe14d"/>
+  <path d="M200 72 L221 58 A23 23 0 1 0 221 86 Z" fill="#ffe14d"/>
+  <!-- Trail pellets -->
+  <circle cx="242" cy="72" r="3.5" fill="#ffd9a0"/>
+  <circle cx="262" cy="72" r="3.5" fill="#ffd9a0"/>
+</svg>

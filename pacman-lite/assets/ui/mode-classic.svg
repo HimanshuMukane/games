@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 80" fill="none">
+  <rect x="4" y="4" width="212" height="72" rx="8" fill="#050816" stroke="#1e357d" stroke-width="2"/>
+  <!-- Pac-Man -->
+  <path d="M46 40 L63 29 A19 19 0 1 0 63 51 Z" fill="#ffe14d"/>
+  <!-- Dots -->
+  <circle cx="84" cy="40" r="3" fill="#ffd9a0"/>
+  <circle cx="102" cy="40" r="3" fill="#ffd9a0"/>
+  <circle cx="122" cy="40" r="5.5" fill="#ffeccd"/>
+  <!-- Frightened Blue Ghost -->
+  <g transform="translate(166, 40)">
+    <path d="M-16 17 L-16 -2 A16 16 0 0 1 16 -2 L16 17 Q10.5 11 5.5 17 Q0 11 -5.5 17 Q-10.5 11 -16 17 Z" fill="#2836cc"/>
+    <circle cx="-5.5" cy="-3" r="2.3" fill="#ffffff"/>
+    <circle cx="5.5" cy="-3" r="2.3" fill="#ffffff"/>
+    <path d="M-9 6 L-4.5 3 L0 6 L4.5 3 L9 6" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

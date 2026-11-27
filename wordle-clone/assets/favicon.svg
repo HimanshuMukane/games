@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#0b1120"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" stroke="#313b5c" stroke-width="2"/>
+  <rect x="8" y="8" width="22" height="22" rx="5" fill="#4ecb71" stroke="#7fe3a0" stroke-width="1.5"/>
+  <rect x="34" y="8" width="22" height="22" rx="5" fill="#d9b73f" stroke="#f0d97a" stroke-width="1.5"/>
+  <rect x="8" y="34" width="22" height="22" rx="5" fill="#22263d" stroke="#3a4266" stroke-width="1.5"/>
+  <rect x="34" y="34" width="22" height="22" rx="5" fill="#4ecb71" stroke="#7fe3a0" stroke-width="1.5"/>
+  <text x="19" y="24" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="14" fill="#ffffff">W</text>
+  <text x="45" y="24" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="14" fill="#ffffff">O</text>
+  <text x="19" y="50" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="14" fill="#8b98b8">R</text>
+  <text x="45" y="50" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="14" fill="#ffffff">D</text>
+</svg>

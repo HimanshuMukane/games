@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#080d1d" />
+  <title>15 Sliding Puzzle</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Orbitron:wght@600;800;900&display=swap" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/hud.css" />
+  <link rel="stylesheet" href="css/game.css" />
+  <link rel="stylesheet" href="css/screens.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="bg-backdrop" aria-hidden="true"></div>
+
+    <!-- HOME SCREEN (100dvh, Zero Scroll) -->
+    <section id="screen-home" class="screen active" aria-label="Home Mode Select">
+      <header class="home-header">
+        <div class="home-brand">
+          <img class="home-emblem" src="assets/ui/emblem.svg" alt="" width="56" height="56" />
+          <div class="home-brand-text">
+            <span class="world-kicker">TACTICAL NUMBER MATRIX</span>
+            <h1 class="home-title">SLIDING PUZZLE</h1>
+          </div>
+        </div>
+
+        <button id="btn-home-mute" class="btn btn-ghost btn-sm" type="button" aria-label="Toggle Sound">
+          <span class="mute-icon" aria-hidden="true">🔊</span>
+          <span class="mute-text">SOUND ON</span>
+          <kbd class="btn-kbd">M</kbd>
+        </button>
+      </header>
+
+      <main class="home-stage">
+        <div class="size-bar">
+          <span class="size-bar-label">GRID SIZE</span>
+          <div class="size-pills" role="group" aria-label="Grid Size Selector">
+            <button class="size-pill" data-size="3" type="button">
+              <span class="size-val">3&times;3</span>
+              <span class="size-sub">8 Tiles</span>
+              <kbd class="btn-kbd">3</kbd>
+            </button>
+            <button class="size-pill is-active" data-size="4" type="button">
+              <span class="size-val">4&times;4</span>
+              <span class="size-sub">15 Tiles</span>
+              <kbd class="btn-kbd">4</kbd>
+            </button>
+            <button class="size-pill" data-size="5" type="button">
+              <span class="size-val">5&times;5</span>
+              <span class="size-sub">24 Tiles</span>
+              <kbd class="btn-kbd">5</kbd>
+            </button>
+          </div>
+        </div>
+
+        <div class="mode-grid">
+          <!-- Mode 1: Classic Slide -->
+          <article id="card-classic" class="mode-card mode-classic is-selected" data-mode="classic">
+            <div class="mode-card-top">
+              <div class="mode-badges-row">
+                <span class="mode-badge">LINE SHOVE · HINTS ON</span>
+                <span id="tag-classic" class="mode-select-tag">SELECTED [1]</span>
+              </div>
+              <h2 class="mode-name">CLASSIC SLIDE</h2>
+              <p class="mode-meta">Multi-Tile Row &amp; Column Shoves</p>
+            </div>
+
+            <div class="mode-card-visual">
+              <div class="diagram-row" aria-hidden="true">
+                <span class="mini-tile">1</span>
+                <span class="mini-tile mini-tile-active">2</span>
+                <span class="mini-tile mini-tile-active">3</span>
+                <span class="mini-arrow">→</span>
+                <span class="mini-gap"></span>
+              </div>
+              <p class="mode-desc">Slide any tile aligned with the empty gap to shove the whole line at once. Movable-tile hints enabled.</p>
+            </div>
+
+            <div class="mode-best-row">
+              <span class="best-label">BEST (<span data-best-size="classic">4&times;4</span>)</span>
+              <strong id="best-classic" class="best-val">—</strong>
+            </div>
+
+            <div class="mode-actions">
+              <button id="btn-start-classic" class="btn btn-primary" type="button">PLAY CLASSIC ▶</button>
+            </div>
+          </article>
+
+          <!-- Mode 2: Single-Step Slide -->
+          <article id="card-single" class="mode-card mode-single" data-mode="single">
+            <div class="mode-card-top">
+              <div class="mode-badges-row">
+                <span class="mode-badge badge-single">ADJACENT ONLY · NO HINTS</span>
+                <span id="tag-single" class="mode-select-tag">SELECT [2]</span>
+              </div>
+              <h2 class="mode-name">SINGLE-STEP SLIDE</h2>
+              <p class="mode-meta">Classic Adjacent Rules · Random-Walk Scramble</p>
+            </div>
+
+            <div class="mode-card-visual">
+              <div class="diagram-row" aria-hidden="true">
+                <span class="mini-tile">4</span>
+                <span class="mini-tile mini-tile-locked">5</span>
+                <span class="mini-tile mini-tile-violet">6</span>
+                <span class="mini-arrow mini-arrow-violet">→</span>
+                <span class="mini-gap mini-gap-violet"></span>
+              </div>
+              <p class="mode-desc">No multi-tile shoves. Only adjacent tiles can move into the gap. Random-walk scramble with hints disabled.</p>
+            </div>
+
+            <div class="mode-best-row">
+              <span class="best-label">BEST (<span data-best-size="single">4&times;4</span>)</span>
+              <strong id="best-single" class="best-val">—</strong>
+            </div>
+
+            <div class="mode-actions">
+              <button id="btn-start-single" class="btn btn-primary btn-violet" type="button">PLAY SINGLE-STEP ▶</button>
+            </div>
+          </article>
+        </div>
+      </main>
+
+      <footer class="home-footer">
+        <p class="control-hint">
+          <strong>1 / 2</strong> OR <strong>← / →</strong> MODE ·
+          <strong>3 / 4 / 5</strong> GRID SIZE ·
+          <strong>ENTER / SPACE</strong> PLAY ·
+          <strong>ARROWS / WASD</strong> OR <strong>CLICK / DRAG</strong> IN-GAME
+        </p>
+      </footer>
+    </section>
+
+    <!-- GAMEPLAY SCREEN -->
+    <section id="screen-game" class="screen" aria-label="Puzzle Gameplay">
+      <header id="hud-game" class="hud" aria-label="Gameplay HUD">
+        <div class="hud-left">
+          <button id="btn-hud-home" class="btn btn-ghost btn-sm" type="button" title="Back to Mode Select">◀ HOME</button>
+          <span id="hud-mode-badge" class="hud-pill hud-mode">CLASSIC SLIDE</span>
+          <div class="hud-sizes" role="group" aria-label="Grid Size Switcher">
+            <button class="hud-size-btn" data-size="3" type="button" title="3x3 Grid (Key 3)">3&times;3</button>
+            <button class="hud-size-btn is-active" data-size="4" type="button" title="4x4 Grid (Key 4)">4&times;4</button>
+            <button class="hud-size-btn" data-size="5" type="button" title="5x5 Grid (Key 5)">5&times;5</button>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div class="hud-stat">
+            <span class="hud-stat-label">MOVES</span>
+            <span id="hud-moves" class="hud-stat-val">0</span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-stat-label">TIME</span>
+            <span id="hud-time" class="hud-stat-val">0:00</span>
+          </div>
+          <div class="hud-stat hud-stat-best">
+            <span class="hud-stat-label">BEST</span>
+            <span id="hud-best" class="hud-stat-val">—</span>
+          </div>
+          <div class="hud-stat hud-stat-locked">
+            <span class="hud-stat-label">IN PLACE</span>
+            <span id="hud-locked" class="hud-stat-val">0/15</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-hint" class="btn btn-secondary btn-sm" type="button" title="Highlight movable tiles (H)">
+            HINT <kbd class="btn-kbd">H</kbd>
+          </button>
+          <button id="btn-shuffle" class="btn btn-secondary btn-sm" type="button" title="Shuffle new puzzle (R)">
+            SHUFFLE <kbd class="btn-kbd">R</kbd>
+          </button>
+          <button id="btn-hud-mute" class="btn btn-hud-icon" type="button" title="Toggle Sound (M)" aria-label="Toggle Sound">🔊</button>
+          <button id="btn-pause" class="btn btn-hud-icon" type="button" title="Pause (P / Esc)" aria-label="Pause Game">❚❚</button>
+        </div>
+      </header>
+
+      <main id="board-stage">
+        <div id="board" role="application" aria-label="Sliding puzzle board">
+          <div id="board-slots" class="board-slots" aria-hidden="true"></div>
+          <div id="board-tiles" class="board-tiles"></div>
+        </div>
+      </main>
+
+      <footer class="play-footer">
+        <p id="play-hint-text" class="play-hint">
+          ARROWS / WASD TO SLIDE · CLICK OR DRAG MOVABLE TILES TOWARD GAP · H HINT · R SHUFFLE · P PAUSE
+        </p>
+      </footer>
+    </section>
+
+    <!-- PAUSE MODAL -->
+    <section id="screen-pause" class="screen screen-modal" aria-label="Game Paused">
+      <div class="modal-card modal-compact">
+        <span id="pause-mode-kicker" class="modal-kicker">CLASSIC SLIDE · 4&times;4</span>
+        <h2 class="modal-title">PAUSED</h2>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">MOVES</span>
+            <strong id="pause-moves" class="stat-val">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">TIME</span>
+            <strong id="pause-time" class="stat-val">0:00</strong>
+          </div>
+        </div>
+
+        <div class="modal-stack">
+          <button id="btn-resume" class="btn btn-primary" type="button">RESUME ▶</button>
+          <button id="btn-pause-restart" class="btn btn-secondary" type="button">SHUFFLE / RESTART</button>
+          <button id="btn-pause-mute" class="btn btn-ghost" type="button">SOUND: ON</button>
+          <button id="btn-pause-home" class="btn btn-ghost" type="button">MODE SELECT (HOME)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VICTORY MODAL -->
+    <section id="screen-victory" class="screen screen-modal" aria-label="Puzzle Solved">
+      <div class="victory-svg-layout">
+        <div class="victory-svg-banner">
+          <img src="assets/ui/victory.svg" alt="Puzzle Solved Emblem" />
+        </div>
+
+        <span id="victory-kicker" class="modal-kicker kicker-emerald">CLASSIC SLIDE · 4&times;4</span>
+        <h2 id="victory-title" class="modal-title">SOLVED!</h2>
+        <p id="victory-subtitle" class="modal-subtitle">Every tile locked into sequence.</p>
+
+        <div id="victory-record-badge" class="record-badge hidden">★ NEW BEST RECORD! ★</div>
+
+        <div class="stats-grid victory-stats">
+          <div class="stat-box">
+            <span class="stat-label">MOVES</span>
+            <strong id="victory-moves" class="stat-val">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">TIME</span>
+            <strong id="victory-time" class="stat-val">0:00</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">BEST MOVES</span>
+            <strong id="victory-best-moves" class="stat-val">—</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">BEST TIME</span>
+            <strong id="victory-best-time" class="stat-val">—</strong>
+          </div>
+        </div>
+
+        <div class="modal-actions modal-actions-split victory-actions">
+          <button id="btn-victory-home" class="btn btn-ghost" type="button">HOME</button>
+          <button id="btn-victory-again" class="btn btn-primary" type="button">PLAY AGAIN ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/config/modes.js"></script>
+  <script src="js/services/storage.js"></script>
+  <script src="js/services/audio.js"></script>
+  <script src="js/game/sliding-puzzle.js"></script>
+  <script src="js/ui/screen-manager.js"></script>
+  <script src="js/ui/home-ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

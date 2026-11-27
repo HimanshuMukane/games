@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 180" fill="none">
+  <polygon points="36,90 72,26 408,26 444,90 408,154 72,154" fill="#081020" stroke="#fbbf24" stroke-width="4"/>
+  <polygon points="54,90 82,40 398,40 426,90 398,140 82,140" fill="#0d172c" stroke="#22d3ee" stroke-width="2"/>
+  <polygon points="16,90 44,60 44,120" fill="#22d3ee"/>
+  <polygon points="464,90 436,60 436,120" fill="#22d3ee"/>
+  <polygon points="240,12 256,34 224,34" fill="#fbbf24"/>
+  <polygon points="240,168 256,146 224,146" fill="#fbbf24"/>
+  <!-- Left & Right Wing Bars -->
+  <polygon points="104,74 166,74 150,90 166,106 104,106 120,90" fill="#22d3ee"/>
+  <polygon points="376,74 314,74 330,90 314,106 376,106 360,90" fill="#22d3ee"/>
+  <!-- Center Target Lock Hex -->
+  <polygon points="240,46 278,68 278,112 240,134 202,112 202,68" fill="#052e2b" stroke="#22c55e" stroke-width="3.5"/>
+  <circle cx="240" cy="90" r="24" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <path d="M227 91L236 100L255 79" stroke="#22c55e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

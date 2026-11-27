@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect x="6" y="6" width="108" height="108" rx="16" fill="#090e1c" stroke="#2c5d92" stroke-width="2.5"/>
+  <rect x="14" y="14" width="92" height="92" rx="10" fill="#0d1424" stroke="#1c2a4a" stroke-width="1.5"/>
+  <!-- Orthogonal Energy Links -->
+  <line x1="60" y1="24" x2="60" y2="96" stroke="#3fd9ff" stroke-opacity="0.45" stroke-width="2.5" stroke-dasharray="4 4"/>
+  <line x1="24" y1="60" x2="96" y2="60" stroke="#3fd9ff" stroke-opacity="0.45" stroke-width="2.5" stroke-dasharray="4 4"/>
+  <!-- Shockwave Ring -->
+  <circle cx="60" cy="60" r="34" stroke="#3fd9ff" stroke-opacity="0.55" stroke-width="2"/>
+  <circle cx="60" cy="60" r="22" stroke="#ff5a6e" stroke-opacity="0.7" stroke-width="2" stroke-dasharray="6 4"/>
+  <!-- Satellite Orbs -->
+  <circle cx="60" cy="24" r="8" fill="#3fd9ff" stroke="#bff4ff" stroke-width="2"/>
+  <circle cx="96" cy="60" r="8" fill="#ffb84d" stroke="#ffe9c4" stroke-width="2"/>
+  <circle cx="60" cy="96" r="8" fill="#3fd9ff" stroke="#bff4ff" stroke-width="2"/>
+  <circle cx="24" cy="60" r="8" fill="#ffb84d" stroke="#ffe9c4" stroke-width="2"/>
+  <!-- Core Critical Orb -->
+  <circle cx="60" cy="60" r="14" fill="#ff5a6e" stroke="#ffd2d8" stroke-width="2.5"/>
+  <circle cx="55.5" cy="55.5" r="4" fill="#ffffff" fill-opacity="0.85"/>
+</svg>

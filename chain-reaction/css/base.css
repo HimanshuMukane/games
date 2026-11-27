@@ -1,0 +1,263 @@
+/* ==========================================================================
+   Chain Reaction — Base Reset, Dark Plasma Palette & Shared Arcade Controls
+   ========================================================================== */
+
+:root {
+  --bg: #070b16;
+  --bg-radial: #101a33;
+  --panel: rgba(13, 20, 36, 0.92);
+  --panel-solid: #0d1424;
+  --surface-inset: #060a15;
+  --surface-cell: #0e1830;
+  --surface-cell-hover: #16264d;
+  --line: #1c2a4a;
+  --line-strong: #2c5d92;
+  --border-dim: rgba(63, 217, 255, 0.24);
+  --border-strong: rgba(207, 227, 255, 0.56);
+
+  --cool: #3fd9ff;
+  --cool-soft: rgba(63, 217, 255, 0.14);
+  --warm: #ffb84d;
+  --warm-soft: rgba(255, 184, 77, 0.16);
+  --hot: #ff5a6e;
+  --hot-soft: rgba(255, 90, 110, 0.18);
+  --emerald: #34d399;
+
+  --txt: #e6f2ff;
+  --txt-muted: #788db8;
+
+  --radius-lg: 10px;
+  --radius-md: 7px;
+  --radius-sm: 5px;
+
+  --shadow-hard: 3px 3px 0 #02050d;
+  --shadow-hard-lg: 5px 5px 0 #02050d;
+  --shadow-cool: 3px 3px 0 rgba(63, 217, 255, 0.85);
+  --shadow-warm: 3px 3px 0 rgba(255, 184, 77, 0.85);
+
+  --font-display: 'Orbitron', 'Chakra Petch', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'Chakra Petch', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100vw;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  color: var(--txt);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  background: radial-gradient(1200px 820px at 50% -10%, var(--bg-radial) 0%, var(--bg) 62%);
+}
+
+/* Ambient Plasma Aurora Backdrop */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 48% at 18% 22%, rgba(63, 217, 255, 0.11), transparent 70%),
+    radial-gradient(44% 52% at 82% 24%, rgba(255, 90, 110, 0.09), transparent 70%),
+    radial-gradient(50% 54% at 50% 86%, rgba(255, 184, 77, 0.08), transparent 70%);
+  animation: auroraDrift 22s ease-in-out infinite alternate;
+}
+
+@keyframes auroraDrift {
+  from { transform: rotate(-2deg) scale(1); }
+  to { transform: rotate(2deg) scale(1.07); }
+}
+
+#app {
+  position: relative;
+  z-index: 1;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* Screen Stack */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: none;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* Shared Arcade Geometric Buttons */
+.btn {
+  appearance: none;
+  border: 2px solid var(--border-dim);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 0.07em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--txt);
+  background: var(--panel-solid);
+  box-shadow: var(--shadow-hard);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition:
+    transform 0.1s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.1s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.12s ease,
+    border-color 0.12s ease,
+    color 0.12s ease,
+    filter 0.12s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  border-color: var(--border-strong);
+  box-shadow: 4px 4px 0 #02050d;
+}
+
+.btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #02050d;
+}
+
+.btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.btn-sm {
+  padding: 7px 12px;
+  font-size: 0.72rem;
+  border-radius: var(--radius-sm);
+}
+
+.btn-primary {
+  background: var(--cool);
+  border-color: #ffffff;
+  color: #040916;
+  font-weight: 900;
+  box-shadow: 3px 3px 0 #02050d;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #6ee4ff;
+  border-color: #ffffff;
+  box-shadow: 5px 5px 0 #02050d;
+}
+
+.btn-warm {
+  background: var(--warm);
+  border-color: #fff3d6;
+  color: #180c00;
+  font-weight: 900;
+  box-shadow: 3px 3px 0 #02050d;
+}
+
+.btn-warm:hover:not(:disabled) {
+  background: #ffc870;
+  border-color: #ffffff;
+  box-shadow: 5px 5px 0 #02050d;
+}
+
+.btn-secondary {
+  background: #111c36;
+  border-color: var(--line-strong);
+  color: var(--txt);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #17274a;
+  border-color: var(--cool);
+}
+
+.btn-ghost {
+  background: var(--surface-inset);
+  border-color: rgba(120, 141, 184, 0.28);
+  color: var(--txt-muted);
+  box-shadow: 2px 2px 0 #02050d;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  color: var(--txt);
+  border-color: var(--border-strong);
+  background: var(--panel-solid);
+}
+
+.btn-danger {
+  background: #2b0d19;
+  border-color: var(--hot);
+  color: #ffc2ca;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: var(--hot);
+  border-color: #ffffff;
+  color: #070b16;
+}
+
+.btn-mute.is-muted {
+  border-color: rgba(255, 90, 110, 0.55);
+  color: #ff9aa8;
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom, 18px));
+  transform: translate(-50%, 16px);
+  z-index: 100;
+  padding: 9px 18px;
+  border-radius: var(--radius-md);
+  background: var(--panel-solid);
+  border: 2px solid var(--cool);
+  color: var(--txt);
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-cool);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  max-width: min(90vw, 420px);
+  text-align: center;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

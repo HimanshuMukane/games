@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 150" fill="none">
+  <polygon points="34,75 66,22 394,22 426,75 394,128 66,128" fill="#090e1c" stroke="#29c7ff" stroke-width="3.5"/>
+  <polygon points="50,75 76,34 384,34 410,75 384,116 76,116" fill="#0d1528" stroke="#7cffb2" stroke-width="2"/>
+  <!-- Side chevrons -->
+  <polygon points="14,75 38,52 38,98" fill="#ff5d8f"/>
+  <polygon points="446,75 422,52 422,98" fill="#ffd166"/>
+  <!-- Center 4-lane dance star crest -->
+  <polygon points="230,28 242,56 272,56 248,74 257,104 230,86 203,104 212,74 188,56 218,56" fill="#ffd166" stroke="#ffffff" stroke-width="1.5"/>
+  <!-- Flanking directional step arrows -->
+  <polygon points="94,75 114,57 114,68 136,68 136,82 114,82 114,93" fill="#ff5d8f"/>
+  <polygon points="154,96 139,80 148,80 148,54 160,54 160,80 169,80" fill="#29c7ff"/>
+  <polygon points="306,54 321,70 312,70 312,96 300,96 300,70 291,70" fill="#7cffb2"/>
+  <polygon points="366,75 346,93 346,82 324,82 324,68 346,68 346,57" fill="#ffd166"/>
+</svg>

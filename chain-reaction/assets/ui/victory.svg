@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 150" fill="none">
+  <polygon points="36,75 68,20 352,20 384,75 352,130 68,130" fill="#090e1c" stroke="#3fd9ff" stroke-width="3"/>
+  <polygon points="52,75 78,32 342,32 368,75 342,118 78,118" fill="#0e1830" stroke="#27457a" stroke-width="2"/>
+  <polygon points="14,75 40,50 40,100" fill="#3fd9ff"/>
+  <polygon points="406,75 380,50 380,100" fill="#3fd9ff"/>
+  <polygon points="210,8 226,28 194,28" fill="#ffb84d"/>
+  <polygon points="210,142 226,122 194,122" fill="#ffb84d"/>
+  <!-- Cascade Energy Beams -->
+  <line x1="94" y1="75" x2="326" y2="75" stroke="#3fd9ff" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="6 4"/>
+  <circle cx="118" cy="75" r="10" fill="#3fd9ff" stroke="#bff4ff" stroke-width="2"/>
+  <circle cx="158" cy="75" r="12" fill="#ffb84d" stroke="#ffe9c4" stroke-width="2"/>
+  <circle cx="262" cy="75" r="12" fill="#ffb84d" stroke="#ffe9c4" stroke-width="2"/>
+  <circle cx="302" cy="75" r="10" fill="#3fd9ff" stroke="#bff4ff" stroke-width="2"/>
+  <!-- Nova Core -->
+  <circle cx="210" cy="75" r="28" stroke="#ff5a6e" stroke-opacity="0.65" stroke-width="2"/>
+  <circle cx="210" cy="75" r="20" fill="#ff5a6e" stroke="#ffd2d8" stroke-width="2.5"/>
+  <polygon points="210,59 215,70 227,70 218,77 221,89 210,82 199,89 202,77 193,70 205,70" fill="#ffffff"/>
+</svg>

@@ -1,0 +1,584 @@
+/* ==========================================================================
+   Guess Number — Gameplay Stage (#screen-play, Fullscreen 100dvh, Zero Scroll)
+   ========================================================================== */
+
+#screen-play.active {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.game-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(8px, 1.5dvh, 16px) clamp(12px, 2.2vw, 28px) max(10px, env(safe-area-inset-bottom, 10px));
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  gap: clamp(8px, 1.3dvh, 14px);
+}
+
+/* 1. Top Command Row: Guess Entry Box + Thermal Readout Card */
+.command-row {
+  display: grid;
+  grid-template-columns: minmax(250px, 340px) minmax(0, 1fr);
+  gap: clamp(10px, 1.6vw, 16px);
+  align-items: stretch;
+  min-height: 0;
+}
+
+.panel-card {
+  background: var(--panel);
+  border: 2px solid var(--border-dim);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-hard);
+  padding: clamp(10px, 1.4dvh, 14px) clamp(12px, 1.6vw, 18px);
+}
+
+/* Entry Card */
+.entry-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  border-color: rgba(34, 211, 238, 0.42);
+}
+
+.entry-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.section-kicker {
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.entry-wheel-hint {
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.entry-controls {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.btn-step-guess {
+  width: 38px;
+  padding: 0;
+  font-size: 1.05rem;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+#guessInput {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  background: var(--surface-inset);
+  border: 2px solid var(--border-dim);
+  border-radius: var(--radius-md);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-align: center;
+  padding: 6px 8px;
+  outline: none;
+  box-shadow: inset 2px 2px 0 rgba(2, 4, 10, 0.75);
+  transition: border-color 0.14s ease, color 0.14s ease;
+}
+
+#guessInput::placeholder {
+  color: rgba(148, 163, 184, 0.42);
+}
+
+#guessInput:focus {
+  border-color: var(--amber);
+}
+
+#guessInput.is-autofilled {
+  color: var(--amber);
+  border-color: rgba(251, 191, 36, 0.6);
+}
+
+.entry-actions {
+  display: flex;
+  align-items: stretch;
+  gap: 7px;
+}
+
+#guessBtn {
+  flex: 1 1 auto;
+  padding: 9px 12px;
+}
+
+#midBtn {
+  padding: 9px 10px;
+  font-size: 0.72rem;
+}
+
+/* Scanner action bar inside Blind Search */
+.scanner-row {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.scanner-row.is-visible {
+  display: flex;
+}
+
+#scanBtn {
+  flex: 0 0 auto;
+  padding: 7px 11px;
+  font-size: 0.68rem;
+}
+
+.scanner-status {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 6px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-inset);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  font-family: var(--font-display);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.scanner-status.is-locked {
+  border-color: var(--amber);
+  background: rgba(251, 191, 36, 0.12);
+  color: var(--amber);
+}
+
+/* Feedback & Thermal Meter Card */
+.feedback-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.feedback-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hint-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.hint-main {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.9vw, 1.38rem);
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+  line-height: 1.15;
+}
+
+.hint-sub {
+  font-size: clamp(0.76rem, 1.05vw, 0.9rem);
+  font-weight: 600;
+  color: var(--ink-muted);
+  line-height: 1.25;
+}
+
+.hint-sub strong {
+  color: var(--accent);
+}
+
+.hint-sub.is-blind strong {
+  color: var(--amber);
+}
+
+.tier-badge {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-inset);
+  border: 2px solid var(--border-dim);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  box-shadow: 2px 2px 0 #02040a;
+}
+
+.tier-badge.tier-exact    { background: var(--tier-exact); border-color: #86efac; color: #ffffff; }
+.tier-badge.tier-boiling  { background: var(--tier-boiling); border-color: #fca5a5; color: #ffffff; }
+.tier-badge.tier-veryhot  { background: var(--tier-veryhot); border-color: #fdba74; color: #ffffff; }
+.tier-badge.tier-hot      { background: var(--tier-hot); border-color: #fde68a; color: #ffffff; }
+.tier-badge.tier-warm     { background: var(--tier-warm); border-color: #fef08a; color: #ffffff; }
+.tier-badge.tier-cool     { background: var(--tier-cool); border-color: #7dd3fc; color: #ffffff; }
+.tier-badge.tier-cold     { background: var(--tier-cold); border-color: #93c5fd; color: #ffffff; }
+.tier-badge.tier-freezing { background: var(--tier-freezing); border-color: #a5b4fc; color: #ffffff; }
+
+/* Spacious Temperature Meter */
+.temp-meter-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.temp-meter-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.temp-pct {
+  color: var(--ink);
+}
+
+.tempbar {
+  position: relative;
+  width: 100%;
+  height: clamp(14px, 2dvh, 18px);
+  background: var(--surface-inset);
+  border: 2px solid var(--border-dim);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: inset 2px 2px 0 rgba(2, 4, 10, 0.8);
+}
+
+.tempbar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #4338ca 0%, #3b82f6 22%, #22d3ee 44%, #eab308 66%, #f97316 84%, #ef4444 100%);
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
+}
+
+.tempbar-ticks {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  pointer-events: none;
+}
+
+.tempbar-ticks span {
+  border-right: 1px solid rgba(4, 7, 20, 0.45);
+}
+
+.tempbar-ticks span:last-child {
+  border-right: none;
+}
+
+/* 2. Interactive Range Bar */
+.range-bar-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 14px;
+}
+
+.range-bar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.range-bar-title {
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.range-bar-span {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.range-bar-span.is-blind {
+  color: var(--amber);
+}
+
+.range-track {
+  display: grid;
+  grid-template-columns: repeat(100, minmax(0, 1fr));
+  gap: 1px;
+  height: 12px;
+  padding: 2px;
+  background: var(--surface-inset);
+  border: 1px solid var(--border-dim);
+  border-radius: var(--radius-sm);
+}
+
+.range-seg {
+  height: 100%;
+  background: rgba(56, 189, 248, 0.35);
+  border-radius: 1px;
+  transition: background-color 0.16s ease, opacity 0.16s ease;
+}
+
+.range-seg.is-eliminated {
+  background: rgba(148, 163, 184, 0.08);
+}
+
+.range-seg.is-scan-bucket {
+  background: rgba(251, 191, 36, 0.62);
+}
+
+.range-seg.is-guessed {
+  background: #ffffff;
+}
+
+.range-seg.is-exact {
+  background: var(--emerald);
+}
+
+/* 3. Interactive 1–100 Clickable Board */
+.board-card {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: clamp(8px, 1.3dvh, 14px);
+}
+
+.number-grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  grid-template-rows: repeat(10, minmax(0, 1fr));
+  gap: clamp(3px, 0.55dvh, 6px);
+}
+
+.tile-btn {
+  appearance: none;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: var(--surface-card);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(0.68rem, 1.35dvh, 0.96rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.08s ease,
+    border-color 0.12s ease,
+    background-color 0.12s ease,
+    color 0.12s ease,
+    opacity 0.16s ease;
+}
+
+.tile-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+  background: rgba(34, 211, 238, 0.18);
+  color: #ffffff;
+  z-index: 2;
+}
+
+.tile-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.tile-btn.is-midpoint:not(:disabled) {
+  border-color: rgba(251, 191, 36, 0.65);
+  box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.35);
+}
+
+.tile-btn.is-scan-bucket:not(:disabled) {
+  border-color: var(--amber);
+  background: rgba(251, 191, 36, 0.14);
+  color: #fef3c7;
+}
+
+.tile-btn.is-scan-bucket:hover:not(:disabled) {
+  background: rgba(251, 191, 36, 0.28);
+  border-color: #ffffff;
+}
+
+.tile-btn.is-eliminated {
+  background: rgba(6, 10, 22, 0.55);
+  border-color: rgba(148, 163, 184, 0.08);
+  color: rgba(148, 163, 184, 0.24);
+  cursor: not-allowed;
+}
+
+.tile-btn.is-guessed {
+  color: #ffffff;
+  font-weight: 900;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.tile-btn.tier-exact    { background: var(--tier-exact); border-color: #86efac; box-shadow: 0 0 10px rgba(34, 197, 94, 0.55); }
+.tile-btn.tier-boiling  { background: var(--tier-boiling); border-color: #fca5a5; }
+.tile-btn.tier-veryhot  { background: var(--tier-veryhot); border-color: #fdba74; }
+.tile-btn.tier-hot      { background: var(--tier-hot); border-color: #fde68a; }
+.tile-btn.tier-warm     { background: var(--tier-warm); border-color: #fef08a; }
+.tile-btn.tier-cool     { background: var(--tier-cool); border-color: #7dd3fc; }
+.tile-btn.tier-cold     { background: var(--tier-cold); border-color: #93c5fd; }
+.tile-btn.tier-freezing { background: var(--tier-freezing); border-color: #a5b4fc; }
+
+/* 4. Guess History Chips Bar */
+.history-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px;
+  min-height: 48px;
+}
+
+.history-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.history-empty {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 900;
+  color: #ffffff;
+  animation: chipPop 0.15s ease-out;
+  box-shadow: 2px 2px 0 #02040a;
+}
+
+.chip small {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  opacity: 0.92;
+}
+
+.chip.boiling  { background: var(--tier-boiling); }
+.chip.veryhot  { background: var(--tier-veryhot); }
+.chip.hot      { background: var(--tier-hot); }
+.chip.warm     { background: var(--tier-warm); }
+.chip.cool     { background: var(--tier-cool); }
+.chip.cold     { background: var(--tier-cold); }
+.chip.freezing { background: var(--tier-freezing); }
+.chip.exact    { background: var(--tier-exact); }
+
+.kbd-legend {
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (max-width: 920px) {
+  .kbd-legend {
+    display: none;
+  }
+}
+
+@media (max-width: 740px) {
+  .command-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .entry-card {
+    gap: 6px;
+  }
+
+  .entry-wheel-hint {
+    display: none;
+  }
+
+  .feedback-card {
+    gap: 6px;
+  }
+
+  .range-bar-card {
+    display: none;
+  }
+}
+
+@media (max-height: 640px) {
+  .game-stage {
+    gap: 6px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  .panel-card {
+    padding: 7px 10px;
+  }
+
+  .range-bar-card {
+    display: none;
+  }
+
+  .history-card {
+    min-height: 40px;
+    padding: 6px 10px;
+  }
+}

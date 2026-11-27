@@ -1,0 +1,196 @@
+/* ==========================================================================
+   Pac-Man Lite — In-Game Top HUD (#hud-game, non-overlapping)
+   ========================================================================== */
+
+#hud-game {
+  flex: 0 0 auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: max(8px, env(safe-area-inset-top, 8px)) clamp(10px, 2.2vw, 24px) 8px;
+  background: rgba(6, 9, 22, 0.94);
+  border-bottom: 2px solid var(--border-dim);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+  z-index: 15;
+}
+
+.hud-stats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.hud-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-card);
+  border: 2px solid var(--border-dim);
+  box-shadow: 2px 2px 0 #020308;
+  line-height: 28px;
+}
+
+.hud-stat-label {
+  font-family: var(--font-display);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.hud-stat-val {
+  font-family: var(--font-display);
+  font-size: clamp(0.78rem, 1.1vw, 0.9rem);
+  font-weight: 800;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 9px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-inset);
+  border: 2px solid var(--pac-yellow);
+  box-shadow: 2px 2px 0 #020308;
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pac-yellow);
+}
+
+.hud-pill.is-plus {
+  border-color: var(--danger);
+  color: #ff8e99;
+}
+
+.hud-lives-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-card);
+  border: 2px solid var(--border-dim);
+  box-shadow: 2px 2px 0 #020308;
+}
+
+.lives {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 14px;
+}
+
+.life {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: conic-gradient(from 25deg, var(--pac-yellow) 0 300deg, transparent 300deg);
+  filter: drop-shadow(0 0 4px rgba(255, 225, 77, 0.55));
+}
+
+.hud-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.btn-hud {
+  height: 32px;
+  padding: 0 10px;
+  font-size: 0.68rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-card);
+  border: 2px solid var(--border-dim);
+  box-shadow: 2px 2px 0 #020308;
+}
+
+.btn-hud:hover:not(:disabled) {
+  border-color: var(--pac-yellow);
+  color: var(--pac-yellow);
+}
+
+.btn-hud-icon {
+  min-width: 34px;
+  padding: 0 8px;
+}
+
+@media (max-width: 720px) {
+  #hud-game {
+    padding: max(6px, env(safe-area-inset-top, 6px)) 8px 6px;
+    gap: 4px;
+  }
+
+  .hud-stats {
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+
+  .hud-stat,
+  .hud-lives-box,
+  .hud-pill,
+  .btn-hud {
+    height: 28px;
+    line-height: 24px;
+  }
+
+  .hud-stat,
+  .hud-lives-box {
+    padding: 0 6px;
+    gap: 4px;
+  }
+
+  .hud-pill {
+    display: none;
+  }
+
+  .hud-stat-label {
+    font-size: 0.5rem;
+  }
+
+  .hud-stat-val {
+    font-size: 0.68rem;
+  }
+
+  .hud-lives-box .hud-stat-label {
+    display: none;
+  }
+
+  .lives {
+    gap: 3px;
+  }
+
+  .life {
+    width: 9px;
+    height: 9px;
+  }
+
+  .hud-actions {
+    gap: 4px;
+  }
+
+  .btn-hud .hud-btn-text {
+    display: none;
+  }
+
+  .btn-hud {
+    min-width: 28px;
+    padding: 0 6px;
+  }
+}

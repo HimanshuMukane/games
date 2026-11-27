@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 150" fill="none">
+  <polygon points="36,75 68,20 352,20 384,75 352,130 68,130" fill="#09111e" stroke="#fb7185" stroke-width="3.5"/>
+  <polygon points="50,75 76,32 344,32 370,75 344,118 76,118" fill="#120c18" stroke="#94a3b8" stroke-width="1.8" stroke-opacity="0.45"/>
+  <polygon points="16,75 40,50 40,100" fill="#fb7185"/>
+  <polygon points="404,75 380,50 380,100" fill="#fb7185"/>
+  <!-- Breached Bastion Emblem -->
+  <path d="M180 98V66l-6-7V46h12v7h8v-7h32v7h8v-7h12v13l-6 7v32h-60z" fill="#1b1222" stroke="#fb7185" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M202 48l11 18-8 12 10 20" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="118,64 146,75 118,86" fill="#fb7185" fill-opacity="0.75"/>
+  <polygon points="302,64 274,75 302,86" fill="#fb7185" fill-opacity="0.75"/>
+</svg>

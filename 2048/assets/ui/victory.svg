@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 180" fill="none">
+  <!-- Outer Golden Hex Crest -->
+  <polygon points="48,90 84,26 396,26 432,90 396,154 84,154" fill="#18120f" stroke="#ffd166" stroke-width="4"/>
+  <polygon points="64,90 92,40 388,40 416,90 388,140 92,140" fill="#221914" stroke="#ff9a5a" stroke-width="2"/>
+  <!-- Side Chevron Wings -->
+  <polygon points="18,90 46,60 46,120" fill="#ff9a5a"/>
+  <polygon points="462,90 434,60 434,120" fill="#ff9a5a"/>
+  <polygon points="104,74 158,74 142,90 158,106 104,106 120,90" fill="#ff9a5a"/>
+  <polygon points="376,74 322,74 338,90 322,106 376,106 360,90" fill="#ff9a5a"/>
+  <!-- Top & Bottom Crown Pips -->
+  <polygon points="240,10 258,34 222,34" fill="#ffd166"/>
+  <polygon points="240,170 258,146 222,146" fill="#ffd166"/>
+  <!-- Center Glowing Crown Tile -->
+  <rect x="192" y="48" width="96" height="84" rx="10" fill="#ffd166" stroke="#fff6d6" stroke-width="3"/>
+  <rect x="200" y="56" width="80" height="68" rx="6" fill="#f5b832"/>
+  <polygon points="216,78 224,64 234,74 240,60 246,74 256,64 264,78" fill="#2b1b00"/>
+  <text x="240" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="25" letter-spacing="1" fill="#2b1b00">2048</text>
+</svg>

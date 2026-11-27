@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#090e1c"/>
+  <rect x="3" y="3" width="58" height="58" rx="11" stroke="#38bdf8" stroke-width="2.5" stroke-opacity="0.75"/>
+  <!-- Geometric 4-color Stroop diamond -->
+  <polygon points="32,10 52,32 32,32" fill="#f87171"/>
+  <polygon points="52,32 32,54 32,32" fill="#4ade80"/>
+  <polygon points="32,54 12,32 32,32" fill="#60a5fa"/>
+  <polygon points="12,32 32,10 32,32" fill="#fde047"/>
+  <!-- Center indigo diamond core -->
+  <polygon points="32,21 43,32 32,43 21,32" fill="#090e1c" stroke="#c084fc" stroke-width="2.5"/>
+  <circle cx="32" cy="32" r="4" fill="#f8fafc"/>
+</svg>

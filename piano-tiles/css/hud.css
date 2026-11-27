@@ -1,0 +1,162 @@
+/* ==========================================================================
+   Piano Tiles — In-Game Top HUD (#hud-game)
+   ========================================================================== */
+
+#hud-game {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: max(8px, env(safe-area-inset-top, 8px)) clamp(12px, 2.4vw, 26px) 6px;
+  flex-shrink: 0;
+  z-index: 15;
+}
+
+.hud-left,
+.hud-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.hud-center {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.hud-score {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3.2vw, 1.95rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: #f4f6ff;
+  text-shadow: 0 0 18px rgba(89, 216, 255, 0.52), 2px 2px 0 #02040a;
+  transition: transform 0.08s ease;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-score.bump {
+  transform: scale(1.16);
+}
+
+.hud-combo-badge {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--accent-2);
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  opacity: 0;
+  transform: translateY(2px);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+
+.hud-combo-badge.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hud-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  border: 2px solid var(--border-dim);
+  box-shadow: 2px 2px 0 #02040a;
+  line-height: 28px;
+}
+
+.hud-stat-label {
+  font-family: var(--font-display);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.hud-stat-val {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.hud-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 9px;
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  border: 2px solid var(--accent);
+  box-shadow: 2px 2px 0 #02040a;
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.hud-pill.is-offbeat {
+  border-color: var(--accent-2);
+  color: var(--accent-2);
+}
+
+.btn-hud-icon {
+  height: 32px;
+  min-width: 34px;
+  padding: 0 9px;
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  border: 2px solid var(--border-dim);
+  box-shadow: 2px 2px 0 #02040a;
+  font-size: 0.72rem;
+  line-height: 1;
+}
+
+.btn-hud-icon:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  #hud-game {
+    padding: max(6px, env(safe-area-inset-top, 6px)) 10px 4px;
+  }
+
+  .hud-pill {
+    display: none;
+  }
+
+  .hud-stat {
+    height: 28px;
+    padding: 0 7px;
+    line-height: 24px;
+  }
+
+  .btn-hud-icon {
+    height: 28px;
+    min-width: 30px;
+    padding: 0 7px;
+    font-size: 0.66rem;
+  }
+
+  .hud-combo-badge {
+    display: none;
+  }
+}

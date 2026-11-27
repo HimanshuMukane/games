@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Tower Defense — Bastion Command</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/base.css?v=2" />
+  <link rel="stylesheet" href="css/home.css?v=2" />
+  <link rel="stylesheet" href="css/hud.css?v=2" />
+  <link rel="stylesheet" href="css/game.css?v=2" />
+  <link rel="stylesheet" href="css/screens.css?v=2" />
+</head>
+<body>
+  <div id="app">
+    <!-- HOME SCREEN (100vw x 100dvh, zero scroll) -->
+    <section id="screen-home" class="screen active" aria-label="Mode Select">
+      <header class="home-header">
+        <div class="home-brand">
+          <img class="home-emblem" src="assets/ui/emblem.svg" alt="Bastion Emblem" />
+          <div class="home-brand-text">
+            <span class="world-kicker">BASTION COMMAND · 24×16 SECTOR</span>
+            <h1 class="home-title">TOWER DEFENSE</h1>
+          </div>
+        </div>
+
+        <button id="btn-home-mute" class="btn btn-secondary btn-sm mute-pill" type="button" aria-pressed="false">
+          <span class="mute-dot" aria-hidden="true"></span>
+          <span id="home-mute-label">SFX: ON</span>
+          <kbd class="kbd-chip">M</kbd>
+        </button>
+      </header>
+
+      <main class="home-stage">
+        <div class="mode-grid" role="radiogroup" aria-label="Defense Modes">
+          <!-- Mode 1: Classic Defense -->
+          <article id="card-classic" class="mode-card mode-classic is-selected" data-mode="classic" tabindex="0">
+            <div class="mode-card-top">
+              <div class="mode-badge-row">
+                <span class="mode-badge">STANDARD · 20 WAVES</span>
+                <kbd class="kbd-chip">1</kbd>
+              </div>
+              <h2 class="mode-name">CLASSIC DEFENSE</h2>
+              <p class="mode-meta">BEST: <strong id="home-best-classic">0 PTS · WAVE 0/20</strong></p>
+            </div>
+
+            <div class="mode-card-visual">
+              <img class="mode-svg" src="assets/ui/mode-classic.svg" alt="" aria-hidden="true" />
+              <span class="mode-subtext">TACTICAL BASTION CAMPAIGN</span>
+              <p class="mode-desc">Hold the winding road against 20 escalating waves of Grunts, Runners, Tanks &amp; the Wave 20 Boss.</p>
+            </div>
+
+            <div class="mode-actions">
+              <button id="btn-start-classic" class="btn btn-primary" type="button">DEPLOY CLASSIC ▶</button>
+            </div>
+          </article>
+
+          <!-- Mode 2: Siege Mode -->
+          <article id="card-siege" class="mode-card mode-siege" data-mode="siege" tabindex="0">
+            <div class="mode-card-top">
+              <div class="mode-badge-row">
+                <span class="mode-badge badge-siege">SIEGE · REINFORCED</span>
+                <kbd class="kbd-chip">2</kbd>
+              </div>
+              <h2 class="mode-name">SIEGE MODE</h2>
+              <p class="mode-meta">BEST: <strong id="home-best-siege">0 PTS · WAVE 0/20</strong></p>
+            </div>
+
+            <div class="mode-card-visual">
+              <img class="mode-svg" src="assets/ui/mode-siege.svg" alt="" aria-hidden="true" />
+              <span class="mode-subtext">DENSER MULTI-WAVE ASSAULTS</span>
+              <p class="mode-desc">Adds 2 heavy extra reinforcements every 4th wave for relentless pressure and higher scoring potential.</p>
+            </div>
+
+            <div class="mode-actions">
+              <button id="btn-start-siege" class="btn btn-gold" type="button">DEPLOY SIEGE ▶</button>
+            </div>
+          </article>
+        </div>
+      </main>
+
+      <footer class="home-footer">
+        <div class="control-hints">
+          <p class="control-hint">
+            <span class="hint-tag">HOME</span> 1 / 2 OR ARROWS TO SELECT · ENTER / SPACE TO DEPLOY · M MUTE
+          </p>
+          <p class="control-hint control-hint-sub">
+            <span class="hint-tag">FIELD</span> CLICK BUILD · DBL-CLICK UPGRADE · WHEEL CYCLE · R-CLICK CLEAR · WASD/ARROWS + SPACE · U UPGRADE · X SELL · N WAVE · F SPEED
+          </p>
+        </div>
+      </footer>
+    </section>
+
+    <!-- GAMEPLAY SCREEN (3-row grid: Top HUD / Full-fit Stage / Bottom Build Dock) -->
+    <section id="screen-game" class="screen" aria-label="Battlefield">
+      <header id="hud-game" class="hud" aria-label="Tactical HUD">
+        <div class="hud-left">
+          <span id="hud-mode-tag" class="hud-pill hud-mode">CLASSIC</span>
+          <div class="hud-stat hud-stat-gold" title="Gold">
+            <i class="ico gold" aria-hidden="true"></i>
+            <b id="hud-gold">180</b>
+            <small>GOLD</small>
+          </div>
+          <div class="hud-stat hud-stat-lives" title="Keep Lives">
+            <i class="ico heart" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="13" height="13">
+                <path d="M8 14.5C4 11.5 1.2 8.7 1.2 5.8 1.2 3.7 2.9 2 5 2c1.2 0 2.3.6 3 1.6C8.7 2.6 9.8 2 11 2c2.1 0 3.8 1.7 3.8 3.8 0 2.9-2.8 5.7-6.8 8.7z" fill="currentColor" />
+              </svg>
+            </i>
+            <b id="hud-lives">20</b>
+            <small>LIVES</small>
+          </div>
+          <div class="hud-stat hud-stat-wave" title="Current Wave">
+            <i class="ico wave" aria-hidden="true"></i>
+            <b id="hud-wave">0</b>
+            <small>/ 20</small>
+          </div>
+          <div class="hud-stat hud-stat-score" title="Score">
+            <i class="ico star" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="13" height="13">
+                <path d="M8 1.4l2 4.1 4.5.6-3.3 3.2.8 4.5L8 11.6l-4 2.2.8-4.5L1.5 6.1l4.5-.6z" fill="currentColor" />
+              </svg>
+            </i>
+            <b id="hud-score">0</b>
+            <small>SCORE</small>
+          </div>
+        </div>
+
+        <div id="hud-status" class="hud-status" aria-live="polite">Pick a tower, then click grass beside the path.</div>
+
+        <div class="hud-right">
+          <button id="btn-speed" class="btn btn-hud" type="button" title="Cycle Simulation Speed (F)">1× <kbd>F</kbd></button>
+          <button id="btn-mute" class="btn btn-hud" type="button" title="Toggle Sound (M)" aria-pressed="false">SFX <kbd>M</kbd></button>
+          <button id="btn-pause" class="btn btn-hud" type="button" title="Pause Game (P)">❚❚ <kbd>P</kbd></button>
+          <button id="btn-restart" class="btn btn-hud" type="button" title="Restart Run (R)">↺ <kbd>R</kbd></button>
+          <button id="btn-hud-home" class="btn btn-hud btn-hud-ghost" type="button" title="Return to Mode Select">HOME</button>
+        </div>
+      </header>
+
+      <main id="stage-wrap" class="stage-wrap">
+        <div id="stage" class="stage">
+          <canvas id="game" width="960" height="640"></canvas>
+
+          <!-- Contextual Tower Inspector Popover (clamped beside selected tower) -->
+          <div id="tinfo" class="tinfo" role="dialog" aria-label="Selected Tower" hidden>
+            <div class="tinfo-head">
+              <div class="tinfo-title-group">
+                <span id="ti-name" class="tinfo-name">Archer</span>
+                <span id="ti-lv" class="lv">Lv 1</span>
+              </div>
+              <button id="ti-close" class="tinfo-close" type="button" aria-label="Close Inspector" title="Close (Esc)">×</button>
+            </div>
+
+            <div class="ti-rows">
+              <div><span>DMG</span><b id="ti-dmg">10.0</b></div>
+              <div><span>RANGE</span><b id="ti-range">118</b></div>
+              <div><span>RATE</span><b id="ti-rate">2.2/s</b></div>
+              <div id="ti-special-row" hidden><span id="ti-special-label">SPLASH</span><b id="ti-special-val">52</b></div>
+            </div>
+
+            <div class="ti-btns">
+              <button id="ti-up" class="btn btn-sm btn-primary" type="button">Upgrade · 40g [U]</button>
+              <button id="ti-sell" class="btn btn-sm btn-danger" type="button">Sell · +30g [X]</button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer id="build-bar" class="build-bar" aria-label="Tower Build Dock">
+        <div id="tower-cards" class="tower-cards">
+          <button class="tcard" type="button" data-type="arrow" title="Archer (1) — Fast single target">
+            <span class="tcard-key">1</span>
+            <canvas width="72" height="72" aria-hidden="true"></canvas>
+            <span class="tcard-meta">
+              <span class="tcard-name">Archer</span>
+              <span class="tcard-sub">Fast · <strong class="tcard-cost">50g</strong></span>
+            </span>
+          </button>
+
+          <button class="tcard" type="button" data-type="cannon" title="Mortar (2) — Splash damage">
+            <span class="tcard-key">2</span>
+            <canvas width="72" height="72" aria-hidden="true"></canvas>
+            <span class="tcard-meta">
+              <span class="tcard-name">Mortar</span>
+              <span class="tcard-sub">Splash · <strong class="tcard-cost">95g</strong></span>
+            </span>
+          </button>
+
+          <button class="tcard" type="button" data-type="frost" title="Frost (3) — Slows enemies">
+            <span class="tcard-key">3</span>
+            <canvas width="72" height="72" aria-hidden="true"></canvas>
+            <span class="tcard-meta">
+              <span class="tcard-name">Frost</span>
+              <span class="tcard-sub">Slow · <strong class="tcard-cost">75g</strong></span>
+            </span>
+          </button>
+        </div>
+
+        <p class="build-tips">R-Click clear · Wheel cycle · Dbl-click upgrade · Shift+R-click sell</p>
+
+        <div class="wave-dock">
+          <button id="btn-wave" class="btn btn-primary btn-wave" type="button">SEND WAVE 1 [N]</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- PAUSE OVERLAY -->
+    <section id="screen-pause" class="screen screen-modal" aria-label="Game Paused">
+      <div class="modal-card modal-compact">
+        <span class="modal-kicker">DEFENSE SUSPENDED</span>
+        <h2 class="modal-title">PAUSED</h2>
+        <p id="pause-mode-label" class="modal-subtitle">CLASSIC DEFENSE · WAVE 0 / 20</p>
+        <div class="modal-stack">
+          <button id="btn-resume" class="btn btn-primary" type="button">RESUME [P]</button>
+          <button id="btn-pause-restart" class="btn btn-secondary" type="button">RESTART [R]</button>
+          <button id="btn-pause-mute" class="btn btn-ghost" type="button">SFX: ON [M]</button>
+          <button id="btn-pause-home" class="btn btn-ghost" type="button">MODE SELECT</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- END OVERLAY (Victory / Game Over) -->
+    <section id="screen-end" class="screen screen-modal" aria-label="Battle Summary">
+      <div id="end-modal-card" class="modal-card modal-end">
+        <div class="end-svg-banner">
+          <img id="end-art-img" src="assets/ui/victory.svg" alt="Battle Outcome Emblem" />
+        </div>
+
+        <span id="end-kicker" class="modal-kicker">ALL 20 WAVES CLEARED</span>
+        <h2 id="end-title" class="modal-title">VICTORY!</h2>
+        <p id="end-subtitle" class="modal-subtitle">Your bastion held the line.</p>
+
+        <div id="end-record-pill" class="record-pill" hidden>★ NEW BEST RECORD!</div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">SCORE</span>
+            <strong id="end-score" class="stat-val">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">BEST SCORE</span>
+            <strong id="end-best" class="stat-val">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">WAVE</span>
+            <strong id="end-wave" class="stat-val">0 / 20</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">LIVES LEFT</span>
+            <strong id="end-lives" class="stat-val">20</strong>
+          </div>
+        </div>
+
+        <div class="modal-actions modal-actions-split">
+          <button id="btn-end-home" class="btn btn-ghost" type="button">MODE SELECT [ESC]</button>
+          <button id="btn-end-replay" class="btn btn-primary" type="button">PLAY AGAIN ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/config/modes.js?v=2"></script>
+  <script src="js/services/storage.js?v=2"></script>
+  <script src="js/services/audio.js?v=2"></script>
+  <script src="js/ui/screen-manager.js?v=2"></script>
+  <script src="js/ui/home-ui.js?v=2"></script>
+  <script src="js/game/tower-defense.js?v=2"></script>
+  <script src="js/app.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <polygon points="60,6 106,32 106,88 60,114 14,88 14,32" fill="#081020" stroke="#22d3ee" stroke-width="3"/>
+  <polygon points="60,16 97,37 97,83 60,104 23,83 23,37" fill="#0d182e" stroke="#1e3a5f" stroke-width="2"/>
+  <circle cx="60" cy="60" r="28" stroke="#38bdf8" stroke-width="2" stroke-dasharray="8 5"/>
+  <circle cx="60" cy="60" r="18" stroke="#fbbf24" stroke-width="2.5"/>
+  <path d="M60 22V34M60 86V98M22 60H34M86 60H98" stroke="#22d3ee" stroke-width="3" stroke-linecap="square"/>
+  <rect x="46" y="46" width="28" height="28" rx="4" fill="#060914" stroke="#fbbf24" stroke-width="2"/>
+  <text x="60" y="67" text-anchor="middle" fill="#fbbf24" font-family="Orbitron, Segoe UI, sans-serif" font-weight="900" font-size="22">#</text>
+</svg>

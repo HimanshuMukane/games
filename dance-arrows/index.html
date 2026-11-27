@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#070a12" />
+  <title>Dance Arrows</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Orbitron:wght@600;800;900&display=swap" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/hud.css" />
+  <link rel="stylesheet" href="css/game.css" />
+  <link rel="stylesheet" href="css/screens.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- HOME SCREEN (100vw x 100dvh, zero scroll) -->
+    <section id="screen-home" class="screen active" aria-label="Home">
+      <div class="home-bg" aria-hidden="true"></div>
+
+      <header class="home-header">
+        <div class="home-brand">
+          <img class="brand-emblem" src="assets/ui/emblem.svg" alt="" />
+          <div class="brand-text">
+            <span class="world-kicker">140 BPM · 4-LANE SYNTH RHYTHM</span>
+            <h1 class="home-title">DANCE ARROWS</h1>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <div class="arrows-deco" aria-hidden="true">
+            <span>&larr;</span><span>&darr;</span><span>&uarr;</span><span>&rarr;</span>
+          </div>
+          <button id="btn-home-mute" class="btn btn-ghost btn-sm btn-mute" type="button" aria-label="Toggle Sound">
+            <span class="mute-icon" aria-hidden="true">🔊</span>
+            <span id="home-mute-label">SOUND ON</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="home-stage">
+        <div class="mode-grid">
+          <!-- Mode Card 1: CLASSIC -->
+          <article id="card-classic" class="mode-card mode-classic is-selected" data-mode="classic">
+            <div class="mode-card-top">
+              <div class="mode-card-head">
+                <span class="mode-badge">STANDARD</span>
+                <span class="selected-pill">SELECTED</span>
+              </div>
+              <h2 class="mode-name">CLASSIC</h2>
+              <p class="mode-meta">Standard 4-lane synth step charts · Classic timing windows</p>
+            </div>
+
+            <div class="mode-card-visual">
+              <div class="visual-lanes" aria-hidden="true">
+                <span class="lane-chip lane-0">&larr;</span>
+                <span class="lane-chip lane-1">&darr;</span>
+                <span class="lane-chip lane-2">&uarr;</span>
+                <span class="lane-chip lane-3">&rarr;</span>
+              </div>
+              <span class="visual-window">PERFECT &plusmn;55ms &middot; FREEZE HOLDS</span>
+              <div class="record-strip">
+                <span class="record-label">BEST RECORD</span>
+                <div class="record-vals">
+                  <strong id="classic-best-score" class="record-score">——</strong>
+                  <span id="classic-best-grade" class="grade-chip" data-grade="-">—</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="diff-block">
+              <div class="diff-picker" role="group" aria-label="Classic Difficulty">
+                <button class="diff-btn" type="button" data-mode="classic" data-diff="easy">EASY</button>
+                <button class="diff-btn on" type="button" data-mode="classic" data-diff="normal">NORMAL</button>
+                <button class="diff-btn" type="button" data-mode="classic" data-diff="hard">HARD</button>
+              </div>
+              <p id="classic-diff-desc" class="diff-desc">eighth notes &middot; jumps &middot; freeze holds</p>
+            </div>
+
+            <div class="mode-actions">
+              <button id="btn-start-classic" class="btn btn-primary btn-start" type="button" data-mode="classic">START ▶</button>
+            </div>
+          </article>
+
+          <!-- Mode Card 2: MIRROR STEPS -->
+          <article id="card-mirror" class="mode-card mode-mirror" data-mode="mirror">
+            <div class="mode-card-top">
+              <div class="mode-card-head">
+                <span class="mode-badge badge-mirror">ARCADE +</span>
+                <span class="selected-pill">SELECTED</span>
+              </div>
+              <h2 class="mode-name">MIRROR STEPS</h2>
+              <p class="mode-meta">Mirrored left-to-right patterns · Tighter timing windows</p>
+            </div>
+
+            <div class="mode-card-visual">
+              <div class="visual-lanes visual-lanes-mirror" aria-hidden="true">
+                <span class="lane-chip lane-3">&rarr;</span>
+                <span class="lane-chip lane-2">&uarr;</span>
+                <span class="lane-chip lane-1">&darr;</span>
+                <span class="lane-chip lane-0">&larr;</span>
+              </div>
+              <span class="visual-window">PERFECT &plusmn;38ms &middot; MIRRORED</span>
+              <div class="record-strip">
+                <span class="record-label">BEST RECORD</span>
+                <div class="record-vals">
+                  <strong id="mirror-best-score" class="record-score">——</strong>
+                  <span id="mirror-best-grade" class="grade-chip" data-grade="-">—</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="diff-block">
+              <div class="diff-picker" role="group" aria-label="Mirror Steps Difficulty">
+                <button class="diff-btn" type="button" data-mode="mirror" data-diff="easy">EASY</button>
+                <button class="diff-btn on" type="button" data-mode="mirror" data-diff="normal">NORMAL</button>
+                <button class="diff-btn" type="button" data-mode="mirror" data-diff="hard">HARD</button>
+              </div>
+              <p id="mirror-diff-desc" class="diff-desc">eighth notes &middot; jumps &middot; freeze holds</p>
+            </div>
+
+            <div class="mode-actions">
+              <button id="btn-start-mirror" class="btn btn-primary btn-start-mirror" type="button" data-mode="mirror">START ▶</button>
+            </div>
+          </article>
+        </div>
+      </main>
+
+      <footer class="home-footer">
+        <p class="control-hint">[←/→] OR [1/2] MODE · [↑/↓] or [E/N/H] DIFF · [M] MUTE · [ENTER/SPACE] START · LANES: ARROWS / DFJK / WASD</p>
+
+        <div class="footer-badge">27 BARS · SYNTH ARCADE</div>
+      </footer>
+    </section>
+
+    <!-- GAMEPLAY SCREEN (Full viewport, zero overlap) -->
+    <section id="screen-game" class="screen" aria-label="Gameplay">
+      <header id="hud-game" class="hud" aria-label="Gameplay HUD">
+        <div class="hud-left">
+          <div class="hud-stat">
+            <span class="hud-stat-label">SCORE</span>
+            <b id="hud-score" class="hud-stat-val">000000</b>
+          </div>
+          <div class="hud-stat hud-stat-combo">
+            <span class="hud-stat-label">COMBO</span>
+            <b id="hud-combo" class="hud-stat-val">0</b>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-stat-label">ACC</span>
+            <b id="hud-acc" class="hud-stat-val">100.0%</b>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <span id="hud-mode-tag" class="hud-pill">CLASSIC · NORMAL</span>
+          <div class="hud-meters">
+            <div class="meter-box" aria-label="Dance Energy Gauge">
+              <div class="meter-head">
+                <span class="meter-label">ENERGY</span>
+                <span id="hud-energy-val" class="meter-val">70%</span>
+              </div>
+              <div class="meter-track">
+                <div id="hud-energy-fill" class="meter-fill meter-energy"></div>
+              </div>
+            </div>
+            <div class="meter-box" aria-label="Song Progress">
+              <div class="meter-head">
+                <span class="meter-label">TRACK</span>
+                <span id="hud-progress-val" class="meter-val">0%</span>
+              </div>
+              <div class="meter-track">
+                <div id="hud-progress-fill" class="meter-fill meter-progress"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-right">
+                    <button id="btn-hud-mute" class="btn btn-hud-icon" type="button" title="Toggle Sound (M)" aria-label="Toggle Mute">🔊</button>
+          <button id="btn-hud-pause" class="btn btn-hud-pause" type="button" title="Pause (P / Esc)" aria-label="Pause Game">❚❚</button>
+        </div>
+      </header>
+
+      <main id="stage-wrap" class="stage-wrap">
+        <canvas id="cv" aria-label="Dance Arrows playfield"></canvas>
+        <div id="judgment" aria-live="polite"></div>
+        <div id="comboBig" aria-hidden="true"><b id="comboBigN">0</b><span>COMBO</span></div>
+      </main>
+
+      <footer id="receptor-pads-bar" class="receptor-pads-bar">
+        <div id="receptor-pads" class="receptor-pads" role="group" aria-label="Dance Lane Touch Pads">
+          <div class="receptor-pad" data-lane="0" role="button" aria-label="Left Lane">
+            <span class="pad-arrow">&larr;</span>
+            <span class="pad-key" data-pad-key="0">&larr; / D</span>
+          </div>
+          <div class="receptor-pad" data-lane="1" role="button" aria-label="Down Lane">
+            <span class="pad-arrow">&darr;</span>
+            <span class="pad-key" data-pad-key="1">&darr; / F</span>
+          </div>
+          <div class="receptor-pad" data-lane="2" role="button" aria-label="Up Lane">
+            <span class="pad-arrow">&uarr;</span>
+            <span class="pad-key" data-pad-key="2">&uarr; / J</span>
+          </div>
+          <div class="receptor-pad" data-lane="3" role="button" aria-label="Right Lane">
+            <span class="pad-arrow">&rarr;</span>
+            <span class="pad-key" data-pad-key="3">&rarr; / K</span>
+          </div>
+        </div>
+      </footer>
+    </section>
+
+    <!-- PAUSE OVERLAY -->
+    <section id="screen-pause" class="screen screen-modal" aria-label="Paused">
+      <div class="modal-card modal-compact">
+        <span class="modal-kicker">RHYTHM SUSPENDED</span>
+        <h2 class="modal-title">PAUSED</h2>
+        <p id="pause-subtitle" class="modal-subtitle">CLASSIC · NORMAL</p>
+        <div class="modal-stack">
+          <button id="btn-resume" class="btn btn-primary" type="button">RESUME</button>
+          <button id="btn-pause-restart" class="btn btn-secondary" type="button">RESTART</button>
+          <div class="modal-row-2">
+                        <button id="btn-pause-mute" class="btn btn-ghost btn-sm" type="button">SOUND: ON</button>
+          </div>
+          <button id="btn-pause-home" class="btn btn-ghost" type="button">HOME</button>
+        </div>
+        <p class="modal-hint">[ESC / P] RESUME · [R] RESTART · [Q] HOME · [M] MUTE</p>
+      </div>
+    </section>
+
+    <!-- RESULTS OVERLAY (CLEARED / FAILED) -->
+    <section id="screen-done" class="screen screen-modal" aria-label="Results">
+      <div id="done-modal-card" class="modal-card modal-results">
+        <div id="done-svg-banner" class="victory-svg-banner">
+          <img src="assets/ui/victory.svg" alt="Stage Clear Emblem" />
+        </div>
+        <span id="result-tag" class="result-tag">CLEARED</span>
+        <span id="done-mode-tag" class="done-mode-tag">CLASSIC · NORMAL</span>
+        <div id="grade" data-grade="S">S</div>
+        <div id="new-record-badge" class="new-record-badge hidden">★ NEW RECORD ★</div>
+        <div id="stats" class="stats-grid"></div>
+        <div class="modal-actions modal-actions-split">
+          <button id="btn-done-home" class="btn btn-ghost" type="button">HOME</button>
+          <button id="btn-retry" class="btn btn-primary" type="button">RETRY ▶</button>
+        </div>
+        <p class="modal-hint">[ENTER / SPACE / R] RETRY · [ESC] HOME · [M] MUTE</p>
+      </div>
+    </section>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/config/modes.js"></script>
+  <script src="js/services/storage.js"></script>
+  <script src="js/services/audio.js"></script>
+  <script src="js/game/dance-arrows.js"></script>
+  <script src="js/ui/screen-manager.js"></script>
+  <script src="js/ui/home-ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

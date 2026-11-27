@@ -1,0 +1,504 @@
+/* ==========================================================================
+   Sudoku — Gameplay Stage, 9x9 Grid & Ergonomic Control Deck
+   ========================================================================== */
+
+#screen-game.active {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.game-main {
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: auto minmax(244px, 294px);
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2.8vw, 34px);
+  padding: clamp(8px, 1.8dvh, 20px) clamp(12px, 2.4vw, 28px);
+}
+
+/* Board Column */
+.board-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(6px, 1dvh, 10px);
+  min-width: 0;
+  min-height: 0;
+}
+
+.board-status {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 22px;
+  padding: 0 2px;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.status-progress {
+  font-family: var(--font-display);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.status-msg {
+  color: var(--user);
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.status-msg.err {
+  color: var(--bad);
+}
+
+.status-msg.ok {
+  color: var(--good);
+}
+
+.board-shell {
+  position: relative;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-hard-lg);
+}
+
+/* 9x9 Board sized strictly inside viewport */
+.sudoku-board {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  grid-template-rows: repeat(9, 1fr);
+  width: min(calc(100dvh - 118px), calc(100vw - 348px), 590px);
+  aspect-ratio: 1;
+  background: var(--board-bg);
+  border: 3px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  container-type: inline-size;
+  transition: filter 0.16s ease;
+}
+
+.board-shell.is-paused .sudoku-board {
+  filter: blur(10px) brightness(0.45);
+  pointer-events: none;
+}
+
+.board-pause-veil {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-lg);
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  color: #ffffff;
+  background: rgba(8, 11, 20, 0.55);
+  pointer-events: none;
+}
+
+.board-shell.is-paused .board-pause-veil {
+  display: flex;
+}
+
+.cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  transition: background-color 0.08s ease;
+}
+
+.cell:hover:not(.sel) {
+  background: rgba(148, 163, 184, 0.08);
+}
+
+.cell.c3 {
+  border-right: 2.5px solid var(--line-strong);
+}
+
+.cell.c8 {
+  border-right: none;
+}
+
+.cell.r3 {
+  border-bottom: 2.5px solid var(--line-strong);
+}
+
+.cell.r8 {
+  border-bottom: none;
+}
+
+.cell .v {
+  font-family: var(--font-display);
+  font-size: clamp(15px, 4.2vw, 28px);
+  font-size: clamp(14px, 5.6cqw, 30px);
+  font-weight: 700;
+  color: var(--user);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.cell.given .v {
+  color: var(--given);
+  font-weight: 900;
+}
+
+.cell.related {
+  background: var(--rel);
+}
+
+.cell.same {
+  background: var(--same);
+}
+
+.cell.sel {
+  background: var(--sel);
+  box-shadow: inset 0 0 0 2px var(--accent-bright);
+}
+
+.cell.conflict .v {
+  color: var(--bad);
+}
+
+.cell.flash {
+  animation: cellFlash 0.45s ease 2;
+}
+
+@keyframes cellFlash {
+  50% {
+    background: rgba(255, 107, 107, 0.42);
+  }
+}
+
+.cell.hint {
+  animation: cellHint 0.85s ease 1;
+}
+
+@keyframes cellHint {
+  0% {
+    background: rgba(111, 227, 160, 0.42);
+  }
+  100% {
+    background: transparent;
+  }
+}
+
+/* 3x3 Pencil Notes inside each cell */
+.notes {
+  position: absolute;
+  inset: 2px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  pointer-events: none;
+}
+
+.notes span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-size: clamp(7px, 1.9vw, 10px);
+  font-size: clamp(7px, 2cqw, 11px);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink-muted);
+}
+
+.notes span.is-locked-match {
+  color: var(--user);
+  font-weight: 800;
+}
+
+/* Side Control Deck (Desktop & Landscape) */
+.control-deck {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.5dvh, 14px);
+  padding: clamp(12px, 1.8dvh, 18px);
+  background: var(--panel);
+  border: 2px solid var(--border-dim);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-hard);
+  width: 100%;
+}
+
+.deck-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.deck-title {
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+}
+
+.btn-lock-pill {
+  appearance: none;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border-dim);
+  background: var(--surface-inset);
+  color: var(--ink-muted);
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+}
+
+.btn-lock-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+.btn-lock-pill.is-locked {
+  background: var(--accent-soft);
+  border-color: var(--accent-bright);
+  color: #ffffff;
+}
+
+/* 3x3 Number Pad on Desktop */
+.number-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.pad-btn {
+  appearance: none;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: clamp(46px, 6.4dvh, 62px);
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  border: 2px solid var(--border-dim);
+  box-shadow: 2px 2px 0 #02040a;
+  color: var(--user);
+  cursor: pointer;
+  transition: transform 0.08s ease, border-color 0.12s ease, background-color 0.12s ease, opacity 0.14s ease;
+}
+
+.pad-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--surface-elevated);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 #02040a;
+}
+
+.pad-btn:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #02040a;
+}
+
+.pad-digit {
+  font-family: var(--font-display);
+  font-size: clamp(1.08rem, 2dvh, 1.38rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.pad-left {
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  line-height: 1;
+}
+
+/* Digit Lock Active Button */
+.pad-btn.is-locked {
+  background: var(--accent);
+  border-color: #ffffff;
+  color: #050a14;
+  box-shadow: 3px 3px 0 #02040a;
+}
+
+.pad-btn.is-locked .pad-left {
+  color: #081226;
+}
+
+/* Completed 9/9 Digits Dimmed */
+.pad-btn.is-complete {
+  opacity: 0.34;
+  background: var(--surface-inset);
+  border-color: var(--border-subtle);
+  color: var(--good);
+  box-shadow: none;
+}
+
+.pad-btn.is-complete .pad-left {
+  color: var(--good);
+}
+
+/* 2x2 Action Tools */
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.btn-tool {
+  padding: 10px 8px;
+  font-size: 0.66rem;
+  letter-spacing: 0.05em;
+  gap: 5px;
+  border-radius: var(--radius-md);
+}
+
+.tool-ico {
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.btn-tool.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent-bright);
+  color: #ffffff;
+}
+
+.btn-tool-accent {
+  border-color: rgba(111, 227, 160, 0.45);
+  color: var(--good);
+}
+
+.btn-tool-accent:hover:not(:disabled) {
+  border-color: var(--good);
+}
+
+.deck-hint {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+/* Portrait / Narrow Screens (vertical stack, zero scroll) */
+@media (max-width: 819px) and (min-height: 541px) {
+  .game-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(8px, 1.4dvh, 14px);
+    padding: 8px 10px max(10px, env(safe-area-inset-bottom, 10px));
+  }
+
+  .sudoku-board {
+    width: min(calc(100vw - 22px), calc(100dvh - 228px), 510px);
+  }
+
+  .control-deck {
+    width: min(calc(100vw - 22px), 510px);
+    padding: 9px 10px;
+    gap: 8px;
+  }
+
+  .number-pad {
+    grid-template-columns: repeat(9, 1fr);
+    gap: 4px;
+  }
+
+  .pad-btn {
+    height: clamp(38px, 6dvh, 48px);
+    border-radius: var(--radius-sm);
+  }
+
+  .pad-digit {
+    font-size: clamp(0.95rem, 3.6vw, 1.18rem);
+  }
+
+  .pad-left {
+    font-size: 0.54rem;
+  }
+
+  .tool-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+  }
+
+  .btn-tool {
+    padding: 8px 4px;
+    font-size: 0.58rem;
+    gap: 3px;
+  }
+
+  .tool-ico {
+    display: none;
+  }
+
+  .deck-hint {
+    display: none;
+  }
+}
+
+/* Very Short Landscape Screens (e.g. mobile landscape 667x375) */
+@media (max-height: 540px) {
+  .game-main {
+    grid-template-columns: auto minmax(205px, 236px);
+    gap: 12px;
+    padding: 6px 12px;
+  }
+
+  .board-status {
+    min-height: 16px;
+    font-size: 0.66rem;
+  }
+
+  .sudoku-board {
+    width: min(calc(100dvh - 80px), calc(100vw - 275px));
+    border-width: 2px;
+  }
+
+  .control-deck {
+    padding: 8px;
+    gap: 6px;
+  }
+
+  .pad-btn {
+    height: 36px;
+  }
+
+  .pad-left,
+  .deck-hint {
+    display: none;
+  }
+
+  .btn-tool {
+    padding: 7px 5px;
+    font-size: 0.58rem;
+  }
+}

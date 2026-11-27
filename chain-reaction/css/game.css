@@ -1,0 +1,350 @@
+/* ==========================================================================
+   Chain Reaction — Gameplay Viewport, Responsive Square Grid, Orbs & FX
+   ========================================================================== */
+
+#screen-game.active {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  padding: max(10px, env(safe-area-inset-top, 10px)) clamp(10px, 2.2vw, 24px) max(10px, env(safe-area-inset-bottom, 10px));
+  gap: clamp(8px, 1.4dvh, 14px);
+}
+
+.board-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#board {
+  position: relative;
+  display: grid;
+  gap: clamp(4px, 0.75vmin, 7px);
+  width: min(100%, 66dvh);
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 1;
+  padding: clamp(6px, 1vmin, 10px);
+  border-radius: 14px;
+  background: rgba(7, 11, 22, 0.76);
+  border: 2px solid var(--line);
+  box-shadow: 0 0 36px rgba(63, 217, 255, 0.12), inset 0 0 24px rgba(2, 6, 18, 0.85);
+}
+
+#board.is-chambers {
+  border-color: rgba(255, 184, 77, 0.34);
+  box-shadow: 0 0 36px rgba(255, 184, 77, 0.1), inset 0 0 24px rgba(2, 6, 18, 0.85);
+}
+
+#board.shaking {
+  animation: boardShake 0.3s ease;
+}
+
+@keyframes boardShake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-4px, 2px); }
+  40% { transform: translate(4px, -3px); }
+  60% { transform: translate(-3px, -2px); }
+  80% { transform: translate(3px, 2px); }
+}
+
+/* Cells */
+.cell {
+  position: relative;
+  aspect-ratio: 1;
+  background: var(--surface-cell);
+  border: 1.5px solid #21345c;
+  border-radius: 12%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.12s ease, transform 0.12s ease, border-color 0.18s ease, box-shadow 0.14s ease;
+}
+
+.cell:hover:not(.blocked) {
+  background: var(--surface-cell-hover);
+}
+
+.cell.blocked {
+  background: #05080f;
+  border-color: #131c31;
+  cursor: not-allowed;
+}
+
+.cell.blocked::after {
+  content: "";
+  width: 26%;
+  height: 26%;
+  border-radius: 4px;
+  background: #131c31;
+  border: 1px solid #1d2b4c;
+  transform: rotate(45deg);
+}
+
+.cell.warm {
+  border-color: rgba(255, 184, 77, 0.45);
+}
+
+.cell.hot {
+  border-color: rgba(255, 90, 110, 0.72);
+  box-shadow: inset 0 0 12px rgba(255, 90, 110, 0.16);
+}
+
+.cell.boom {
+  background: #eaf7ff;
+  border-color: #ffffff;
+  box-shadow: 0 0 26px #ffffff;
+  transform: scale(1.07);
+  z-index: 3;
+}
+
+/* Hover / Keyboard Cursor Inspection & Neighbor Blast Preview */
+.cell.is-cursor {
+  border-color: var(--cool);
+  box-shadow: 0 0 0 2px rgba(63, 217, 255, 0.45), inset 0 0 12px rgba(63, 217, 255, 0.22);
+  z-index: 2;
+}
+
+.cell.is-hovered {
+  background: #182a54;
+  border-color: #8eeaff;
+  box-shadow: 0 0 0 2px rgba(142, 234, 255, 0.55), inset 0 0 14px rgba(63, 217, 255, 0.26);
+  z-index: 2;
+}
+
+.cell.will-burst.is-hovered,
+.cell.will-burst.is-cursor {
+  border-color: var(--hot);
+  box-shadow: 0 0 0 2px rgba(255, 90, 110, 0.7), 0 0 16px rgba(255, 90, 110, 0.45), inset 0 0 14px rgba(255, 90, 110, 0.28);
+}
+
+.cell.is-neighbor {
+  border-color: rgba(63, 217, 255, 0.6);
+  background: #122346;
+  box-shadow: inset 0 0 10px rgba(63, 217, 255, 0.18);
+}
+
+.cell.is-neighbor-burst {
+  border-color: var(--warm);
+  background: rgba(255, 184, 77, 0.14);
+  box-shadow: 0 0 12px rgba(255, 184, 77, 0.28), inset 0 0 12px rgba(255, 184, 77, 0.22);
+}
+
+/* Queued Move Indicator */
+.cell.is-queued {
+  border-color: #ffffff;
+  box-shadow: 0 0 14px rgba(63, 217, 255, 0.7);
+}
+
+.cell-queue-dot {
+  position: absolute;
+  bottom: 6%;
+  left: 6%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 8px var(--cool);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+
+.cell.is-queued .cell-queue-dot {
+  opacity: 1;
+}
+
+/* Cell Charge Badge (e.g. 2/3) */
+.cell-badge {
+  position: absolute;
+  top: 4%;
+  right: 5%;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: rgba(4, 9, 22, 0.88);
+  border: 1px solid rgba(63, 217, 255, 0.55);
+  color: #e6f6ff;
+  font-family: var(--font-display);
+  font-size: clamp(0.5rem, 1.15vmin, 0.66rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+  transition: opacity 0.1s ease;
+}
+
+.cell.is-hovered .cell-badge,
+.cell.is-cursor .cell-badge {
+  opacity: 1;
+}
+
+.cell.will-burst.is-hovered .cell-badge,
+.cell.will-burst.is-cursor .cell-badge {
+  border-color: var(--hot);
+  color: #ffd2d8;
+  background: rgba(46, 10, 20, 0.92);
+}
+
+/* Orbs */
+.orbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 9%;
+  width: 78%;
+  pointer-events: none;
+}
+
+.orb {
+  width: 27%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #bff4ff, var(--cool) 62%);
+  box-shadow: 0 0 8px rgba(63, 217, 255, 0.92);
+  transition: transform 0.15s ease;
+}
+
+.cell[data-orbs="1"] .orb {
+  width: 34%;
+}
+
+.cell.warm .orb {
+  background: radial-gradient(circle at 35% 30%, #ffe9c4, var(--warm) 62%);
+  box-shadow: 0 0 9px rgba(255, 184, 77, 0.95);
+}
+
+.cell.hot .orb {
+  background: radial-gradient(circle at 35% 30%, #ffd2d8, var(--hot) 62%);
+  box-shadow: 0 0 13px rgba(255, 90, 110, 1);
+  animation: orbPulse 0.7s infinite alternate;
+}
+
+@keyframes orbPulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.22); }
+}
+
+/* Explosion Shockwaves & Floating Scores */
+#fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  overflow: visible;
+}
+
+.ring {
+  position: absolute;
+  border: 2px solid #9df;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0.15);
+  animation: ringExpand 0.45s ease-out forwards;
+}
+
+@keyframes ringExpand {
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+.fs {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-size: clamp(0.7rem, 1.5vmin, 0.88rem);
+  font-weight: 800;
+  color: #bff0ff;
+  text-shadow: 0 0 8px rgba(63, 217, 255, 0.95), 1px 1px 0 #040814;
+  animation: scoreFloat 0.72s ease-out forwards;
+  white-space: nowrap;
+}
+
+@keyframes scoreFloat {
+  to {
+    transform: translate(-50%, -185%);
+    opacity: 0;
+  }
+}
+
+.chain-callout {
+  position: absolute;
+  left: 50%;
+  top: 24%;
+  transform: translate(-50%, -50%) scale(0.85);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(13, 20, 36, 0.92);
+  border: 2px solid #f472b6;
+  box-shadow: 0 0 22px rgba(244, 114, 182, 0.55);
+  font-family: var(--font-display);
+  font-size: clamp(0.82rem, 2.2vmin, 1.15rem);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: #fbcfe8;
+  pointer-events: none;
+  animation: calloutPop 0.95s ease-out forwards;
+  white-space: nowrap;
+}
+
+@keyframes calloutPop {
+  0% { opacity: 0; transform: translate(-50%, -30%) scale(0.8); }
+  20% { opacity: 1; transform: translate(-50%, -55%) scale(1.06); }
+  80% { opacity: 1; transform: translate(-50%, -75%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -100%) scale(0.95); }
+}
+
+.board-flash {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.18);
+  pointer-events: none;
+  animation: boardFlashFade 0.25s ease-out forwards;
+}
+
+@keyframes boardFlashFade {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* Bottom Compact Hint */
+.game-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.game-hint {
+  margin: 0;
+  font-size: clamp(0.64rem, 0.92vw, 0.76rem);
+  color: var(--txt-muted);
+  letter-spacing: 0.04em;
+}
+
+.game-hint b {
+  color: var(--txt);
+}
+
+@media (max-height: 540px) {
+  .game-footer {
+    display: none;
+  }
+}

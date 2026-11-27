@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#070b16" />
+  <title>Chain Reaction</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Orbitron:wght@600;800;900&display=swap" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/hud.css" />
+  <link rel="stylesheet" href="css/game.css" />
+  <link rel="stylesheet" href="css/screens.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- HOME SCREEN (100dvh, zero scroll) -->
+    <section id="screen-home" class="screen active" aria-label="Mode Select">
+      <header class="home-header">
+        <div class="home-brand">
+          <img class="home-emblem" src="assets/ui/emblem.svg" alt="Chain Reaction Emblem" />
+          <div class="home-title-group">
+            <span class="home-kicker">PLASMA CASCADE PUZZLE</span>
+            <h1 class="home-title">CHAIN REACTION</h1>
+          </div>
+        </div>
+
+        <div class="home-header-actions">
+          <button id="btn-home-mute" class="btn btn-secondary btn-sm btn-mute" type="button" aria-pressed="false">🔊 SOUND ON</button>
+        </div>
+      </header>
+
+      <main class="home-stage">
+        <div class="mode-grid">
+          <!-- Mode 1: CLASSIC -->
+          <article id="card-classic" class="mode-card mode-classic is-selected">
+            <div class="mode-card-top">
+              <div class="mode-head-row">
+                <span class="mode-badge">OPEN GRIDS</span>
+                <span class="mode-key-hint" title="Press 1">1</span>
+              </div>
+              <h2 class="mode-name">CLASSIC</h2>
+              <p class="mode-desc">Open reactor grids across escalating levels. Obstacles enter from Level 3.</p>
+            </div>
+
+            <div class="mode-stats-box">
+              <div class="mode-stat-cell">
+                <span class="mode-stat-label">BEST SCORE</span>
+                <strong id="classic-best-score" class="mode-stat-value">0</strong>
+              </div>
+              <div class="mode-stat-cell">
+                <span class="mode-stat-label">HIGHEST LVL</span>
+                <strong id="classic-best-level" class="mode-stat-value">1</strong>
+              </div>
+              <div class="mode-stat-cell">
+                <span class="mode-stat-label">BEST CHAIN</span>
+                <strong id="classic-best-chain" class="mode-stat-value">0</strong>
+              </div>
+            </div>
+
+            <div class="mode-rules-pill">8 Base Moves · Escalating 6×6 to 9×9 Grids</div>
+
+            <div class="mode-actions">
+              <button id="btn-start-classic" class="btn btn-primary" type="button">START CLASSIC ▶</button>
+            </div>
+          </article>
+
+          <!-- Mode 2: REACTOR CHAMBERS -->
+          <article id="card-chambers" class="mode-card mode-chambers">
+            <div class="mode-card-top">
+              <div class="mode-head-row">
+                <span class="mode-badge badge-chambers">ARCADE+ VARIANT</span>
+                <span class="mode-key-hint" title="Press 2">2</span>
+              </div>
+              <h2 class="mode-name">REACTOR CHAMBERS</h2>
+              <p class="mode-desc">Every chamber starts with blocked tiles. One fewer move and extra primed orbs reward surgical chains.</p>
+            </div>
+
+            <div class="mode-stats-box">
+              <div class="mode-stat-cell">
+                <span class="mode-stat-label">BEST SCORE</span>
+                <strong id="chambers-best-score" class="mode-stat-value">0</strong>
+              </div>
+              <div class="mode-stat-cell">
+                <span class="mode-stat-label">HIGHEST LVL</span>
+                <strong id="chambers-best-level" class="mode-stat-value">1</strong>
+              </div>
+              <div class="mode-stat-cell">
+                <span class="mode-stat-label">BEST CHAIN</span>
+                <strong id="chambers-best-chain" class="mode-stat-value">0</strong>
+              </div>
+            </div>
+
+            <div class="mode-rules-pill">7 Base Moves · Blocked Chambers · Extra Primed Orbs</div>
+
+            <div class="mode-actions">
+              <button id="btn-start-chambers" class="btn btn-warm" type="button">START CHAMBERS ▶</button>
+            </div>
+          </article>
+        </div>
+      </main>
+
+      <footer class="home-footer">
+        <div class="legend-pills" aria-label="Orb charge states">
+          <span class="legend-item"><i class="legend-dot cool"></i>Stable</span>
+          <span class="legend-item"><i class="legend-dot warm"></i>Charged</span>
+          <span class="legend-item"><i class="legend-dot hot"></i>Critical</span>
+        </div>
+        <p class="control-hint">1/2 OR ←/→ SELECT MODE · ENTER/SPACE START · ARROWS/WASD MOVE · M MUTE</p>
+      </footer>
+    </section>
+
+    <!-- GAMEPLAY SCREEN (100dvh, zero scroll) -->
+    <section id="screen-game" class="screen" aria-label="Chain Reaction Board">
+      <header class="game-header">
+        <div class="hud-bar">
+          <div class="hud-left">
+            <span id="hud-mode-pill" class="hud-mode-pill">CLASSIC</span>
+            <div class="hud-stats">
+              <div class="hud-stat"><b id="hud-score">0</b><span>SCORE</span></div>
+              <div class="hud-stat"><b id="hud-level">1</b><span>LEVEL</span></div>
+              <div id="hud-moves-stat" class="hud-stat hud-stat-moves"><b id="hud-moves">8</b><span>MOVES</span></div>
+              <div class="hud-stat hud-stat-chain"><b id="hud-chain">0</b><span>CHAIN</span></div>
+              <div class="hud-stat hud-stat-best"><b id="hud-best">0</b><span>BEST</span></div>
+            </div>
+          </div>
+
+          <div class="hud-right">
+            <button id="btn-hud-retry" class="btn btn-secondary btn-hud" type="button" title="Retry Level (R)">↺ RETRY</button>
+            <button id="btn-hud-mute" class="btn btn-secondary btn-hud btn-hud-icon btn-mute" type="button" title="Mute Sound (M)" aria-label="Toggle Mute">🔊</button>
+            <button id="btn-hud-pause" class="btn btn-secondary btn-hud btn-hud-icon" type="button" title="Pause (P / Esc)" aria-label="Pause Game">❚❚</button>
+          </div>
+        </div>
+
+        <div class="target-line">
+          <span id="target-txt" class="target-label">TARGET 220</span>
+          <div class="target-bar-wrap">
+            <div id="target-bar" class="target-bar-fill"></div>
+          </div>
+          <span id="target-score" class="target-score">0</span>
+        </div>
+      </header>
+
+      <main id="board-stage" class="board-stage">
+        <div id="board" role="grid" aria-label="Reactor Grid">
+          <div id="fx" aria-hidden="true"></div>
+        </div>
+      </main>
+
+      <footer class="game-footer">
+        <p class="game-hint">
+          Hover or use <b>Arrows / WASD</b> to inspect charge &amp; blast routes · <b>Click / Space / Enter</b> drops orb · <b>R</b> retry · <b>P</b> pause
+        </p>
+      </footer>
+    </section>
+
+    <!-- PAUSE MODAL -->
+    <section id="screen-pause" class="screen screen-modal" aria-label="Paused">
+      <div class="modal-card">
+        <span class="modal-kicker">CHAMBER SUSPENDED</span>
+        <h2 class="modal-title">PAUSED</h2>
+        <p id="pause-subtitle" class="modal-subtitle">Classic · Level 1</p>
+
+        <div class="modal-stack">
+          <button id="btn-resume" class="btn btn-primary" type="button">RESUME ▶</button>
+          <button id="btn-pause-retry" class="btn btn-secondary" type="button">RETRY LEVEL</button>
+          <button id="btn-pause-restart" class="btn btn-secondary" type="button">NEW RUN (LVL 1)</button>
+          <button id="btn-pause-mute" class="btn btn-ghost" type="button">MUTE SOUND (M)</button>
+          <button id="btn-pause-home" class="btn btn-ghost" type="button">HOME</button>
+        </div>
+        <p class="modal-shortcut-note">P / ESC / ENTER TO RESUME</p>
+      </div>
+    </section>
+
+    <!-- OUT OF MOVES MODAL -->
+    <section id="screen-fail" class="screen screen-modal" aria-label="Out of Moves">
+      <div class="modal-card">
+        <span class="modal-kicker kicker-danger">ENERGY DEPLETED</span>
+        <h2 class="modal-title">OUT OF MOVES</h2>
+        <p id="fail-subtitle" class="modal-subtitle">You needed <strong>0</strong> more points.</p>
+
+        <div class="modal-stats-grid">
+          <div class="modal-stat-box">
+            <span class="modal-stat-label">POINTS NEEDED</span>
+            <strong id="fail-needed" class="modal-stat-val warm">0</strong>
+          </div>
+          <div class="modal-stat-box">
+            <span class="modal-stat-label">BEST CHAIN</span>
+            <strong id="fail-chain" class="modal-stat-val accent">0</strong>
+          </div>
+          <div class="modal-stat-box">
+            <span class="modal-stat-label">TOTAL SCORE</span>
+            <strong id="fail-score" class="modal-stat-val">0</strong>
+          </div>
+          <div class="modal-stat-box">
+            <span class="modal-stat-label">MODE BEST</span>
+            <strong id="fail-best" class="modal-stat-val">0</strong>
+          </div>
+        </div>
+
+        <div class="modal-actions modal-actions-3">
+          <button id="btn-fail-retry" class="btn btn-primary" type="button">RETRY LEVEL</button>
+          <button id="btn-fail-restart" class="btn btn-secondary" type="button">NEW RUN</button>
+          <button id="btn-fail-home" class="btn btn-ghost" type="button">HOME</button>
+        </div>
+        <p class="modal-shortcut-note">R / ENTER / SPACE TO RETRY LEVEL</p>
+      </div>
+    </section>
+
+    <!-- LEVEL CLEARED MODAL -->
+    <section id="screen-victory" class="screen screen-modal" aria-label="Level Cleared">
+      <div class="modal-card">
+        <div class="victory-banner">
+          <img src="assets/ui/victory.svg" alt="Reactor Cascade Victory" />
+        </div>
+        <span class="modal-kicker kicker-warm">CRITICAL CASCADE COMPLETE</span>
+        <h2 id="victory-title" class="modal-title">LEVEL 1 CLEARED</h2>
+        <p id="victory-subtitle" class="modal-subtitle">Moves bonus <strong>+0</strong></p>
+
+        <div class="modal-stats-grid">
+          <div class="modal-stat-box">
+            <span class="modal-stat-label">MOVES BONUS</span>
+            <strong id="victory-bonus" class="modal-stat-val warm">+0</strong>
+          </div>
+          <div class="modal-stat-box">
+            <span class="modal-stat-label">BEST CHAIN</span>
+            <strong id="victory-chain" class="modal-stat-val accent">0</strong>
+          </div>
+          <div class="modal-stat-box">
+            <span class="modal-stat-label">TOTAL SCORE</span>
+            <strong id="victory-score" class="modal-stat-val">0</strong>
+          </div>
+          <div class="modal-stat-box">
+            <span class="modal-stat-label">MODE BEST</span>
+            <strong id="victory-best" class="modal-stat-val">0</strong>
+          </div>
+        </div>
+
+        <div class="modal-actions modal-actions-3">
+          <button id="btn-victory-next" class="btn btn-primary" type="button">NEXT LEVEL ▶</button>
+          <button id="btn-victory-restart" class="btn btn-secondary" type="button">NEW RUN</button>
+          <button id="btn-victory-home" class="btn btn-ghost" type="button">HOME</button>
+        </div>
+        <p class="modal-shortcut-note">ENTER / SPACE FOR NEXT LEVEL</p>
+      </div>
+    </section>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/config/modes.js"></script>
+  <script src="js/services/storage.js"></script>
+  <script src="js/services/audio.js"></script>
+  <script src="js/game/chain-reaction.js"></script>
+  <script src="js/ui/screen-manager.js"></script>
+  <script src="js/ui/home-ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

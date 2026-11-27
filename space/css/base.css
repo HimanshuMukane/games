@@ -1,0 +1,355 @@
+/* ==========================================================================
+   Dash Wave — Base Reset, Arcade Geometric Tokens & Shared Components
+   ========================================================================== */
+
+:root {
+  --accent: #38bdf8;
+  --accent-2: #a855f7;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --gold: #fbbf24;
+  --emerald: #34d399;
+  --danger: #fb7185;
+
+  --surface-inset: #060914;
+  --surface-dark: #090e1c;
+  --surface-card: #0e1528;
+  --surface-elevated: #16203a;
+  --panel: rgba(7, 10, 22, 0.92);
+  --panel-strong: #070a16;
+  --border-dim: rgba(148, 163, 184, 0.3);
+  --border-subtle: rgba(148, 163, 184, 0.18);
+  --border-strong: rgba(226, 232, 240, 0.56);
+
+  --ink: #f8fafc;
+  --ink-muted: #94a3b8;
+
+  --radius-lg: 6px;
+  --radius-md: 4px;
+  --radius-sm: 4px;
+
+  --shadow-hard: 3px 3px 0 #02040a;
+  --shadow-hard-lg: 4px 4px 0 #02040a;
+  --shadow-hard-accent: 3px 3px 0 var(--accent);
+  --shadow-hard-gold: 3px 3px 0 var(--gold);
+
+  --font-display: 'Orbitron', 'Chakra Petch', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'Chakra Petch', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* Optional preset themes toggled via data-theme or class */
+[data-theme="solar"],
+.theme-solar {
+  --accent: #fb923c;
+  --accent-2: #f43f5e;
+  --accent-soft: rgba(251, 146, 60, 0.16);
+}
+
+[data-theme="emerald"],
+.theme-emerald {
+  --accent: #34d399;
+  --accent-2: #06b6d4;
+  --accent-soft: rgba(52, 211, 153, 0.16);
+}
+
+[data-theme="crimson"],
+.theme-crimson {
+  --accent: #f43f5e;
+  --accent-2: #a855f7;
+  --accent-soft: rgba(244, 63, 94, 0.16);
+}
+
+[data-theme="violet"],
+.theme-violet {
+  --accent: #c084fc;
+  --accent-2: #38bdf8;
+  --accent-soft: rgba(192, 132, 252, 0.16);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100vw;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #040714;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* Full-bleed Phaser 3 canvas container */
+#game {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+#game canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Shared Screen Stack */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: none;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* Gem Counter Pill */
+.gem-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px 5px 12px;
+  background: var(--panel);
+  border: 2px solid var(--border-dim);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-hard);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.gem-icon {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.gem-count {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.94rem;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.btn-gem-add {
+  width: 26px;
+  height: 26px;
+  border: 2px solid #ffffff;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #040714;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 #02040a;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease;
+}
+
+.btn-gem-add:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #02040a;
+}
+
+.btn-gem-add:focus-visible,
+.btn:focus-visible,
+.btn-step:focus-visible,
+.toggle-input:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* Shared Arcade Geometric Buttons */
+.btn {
+  appearance: none;
+  border: 2px solid var(--border-dim);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.84rem;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-hard);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition:
+    transform 0.1s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.1s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.12s ease,
+    border-color 0.12s ease,
+    color 0.12s ease;
+  white-space: nowrap;
+}
+
+.btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #02040a;
+}
+
+.btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-sm {
+  padding: 7px 12px;
+  font-size: 0.74rem;
+  border-radius: var(--radius-sm);
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: #ffffff;
+  color: #040714;
+  font-weight: 900;
+  box-shadow: 3px 3px 0 #02040a;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent);
+  filter: brightness(1.08);
+  border-color: #ffffff;
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 #02040a;
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #02040a;
+}
+
+.btn-secondary {
+  background: var(--surface-card);
+  border-color: var(--border-dim);
+  color: var(--ink);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-elevated);
+  border-color: var(--accent);
+  box-shadow: 4px 4px 0 #02040a;
+}
+
+.btn-ghost {
+  background: var(--surface-inset);
+  border-color: rgba(148, 163, 184, 0.22);
+  color: var(--ink-muted);
+  box-shadow: 2px 2px 0 #02040a;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  color: var(--ink);
+  border-color: var(--border-strong);
+  background: var(--surface-card);
+  box-shadow: 3px 3px 0 #02040a;
+}
+
+.btn-gold {
+  background: var(--gold);
+  border-color: #fef3c7;
+  color: #140b00;
+  font-weight: 900;
+  box-shadow: 3px 3px 0 #02040a;
+}
+
+.btn-gold:hover:not(:disabled) {
+  background: #fcd34d;
+  border-color: #ffffff;
+  box-shadow: 5px 5px 0 #02040a;
+}
+
+.btn-accent-outline {
+  background: var(--surface-inset);
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 3px 3px 0 #02040a;
+}
+
+.btn-accent-outline:hover:not(:disabled) {
+  background: var(--accent-soft);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.btn-danger {
+  background: #2b0b16;
+  border-color: var(--danger);
+  color: #fda4af;
+  box-shadow: 3px 3px 0 #02040a;
+}
+
+.btn-danger:hover:not(:disabled),
+.btn-danger.is-armed {
+  background: var(--danger);
+  border-color: #ffffff;
+  color: #040714;
+}
+
+.btn-danger.is-armed {
+  box-shadow: 4px 4px 0 #02040a;
+}
+
+/* Toast Notification Bar */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(20px, env(safe-area-inset-bottom, 20px));
+  transform: translate(-50%, 16px);
+  z-index: 100;
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  background: var(--panel-strong);
+  border: 2px solid var(--accent);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-hard-accent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  max-width: min(90vw, 440px);
+  text-align: center;
+}
+
+.toast.show,
+.toast.active,
+.toast.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

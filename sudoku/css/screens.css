@@ -1,0 +1,192 @@
+/* ==========================================================================
+   Sudoku — Modal Screens (Pause, Three Strikes Game Over, Victory)
+   ========================================================================== */
+
+.screen-modal.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(14px, 3vw, 24px);
+  background: rgba(4, 7, 16, 0.84);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  z-index: 30;
+}
+
+.modal-card {
+  width: min(92vw, 440px);
+  max-height: 92dvh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(20px, 3.2vw, 28px);
+  background: var(--surface-dark);
+  border: 2px solid var(--border-strong);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-hard-lg);
+  animation: modalPop 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#screen-fail .modal-card {
+  border-top-color: var(--strikes);
+}
+
+#screen-victory .modal-card {
+  border-top-color: var(--good);
+}
+
+.modal-compact {
+  width: min(90vw, 360px);
+  text-align: center;
+}
+
+.modal-results {
+  text-align: center;
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-emblem-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-emblem {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  max-height: 112px;
+  object-fit: contain;
+  display: block;
+}
+
+.victory-emblem {
+  max-width: 320px;
+  max-height: 126px;
+}
+
+.modal-kicker {
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--user);
+}
+
+.kicker-danger {
+  color: var(--strikes);
+}
+
+.kicker-gold {
+  color: var(--good);
+}
+
+.kicker-record {
+  color: var(--gold);
+}
+
+.modal-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.38rem, 3vw, 1.85rem);
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.modal-subtitle {
+  margin: -8px 0 0;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+
+.modal-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.modal-stack .btn-primary {
+  padding: 13px 18px;
+  font-size: 0.9rem;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stat-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 11px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-inset);
+  border: 2px solid rgba(148, 163, 184, 0.25);
+  box-shadow: inset 2px 2px 0 rgba(2, 4, 10, 0.7);
+}
+
+.stat-label {
+  font-family: var(--font-display);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+}
+
+.stat-val {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 900;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.val-danger {
+  color: var(--strikes);
+}
+
+.val-gold {
+  color: var(--gold);
+}
+
+.modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+  padding-top: 12px;
+  border-top: 2px solid var(--border-subtle);
+}
+
+.modal-actions-split {
+  justify-content: space-between;
+}
+
+.modal-actions-split .btn {
+  flex: 1;
+}
+
+.modal-actions-split .btn-ghost {
+  flex: 0 0 38%;
+}

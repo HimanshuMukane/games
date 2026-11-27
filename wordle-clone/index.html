@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1120" />
+  <title>Wordle</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/hud.css" />
+  <link rel="stylesheet" href="css/game.css" />
+  <link rel="stylesheet" href="css/screens.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- HOME SCREEN (100vw x 100dvh, zero scroll) -->
+    <section id="screen-home" class="screen active" aria-label="Home">
+      <header class="home-header">
+        <div class="home-brand">
+          <img class="home-emblem" src="assets/ui/emblem.svg" alt="Wordle Emblem" />
+          <div class="home-brand-text">
+            <span class="home-kicker">5-LETTER LOGIC PUZZLE</span>
+            <h1 class="home-title">WORDLE</h1>
+          </div>
+        </div>
+
+        <div class="home-top-actions">
+          <button id="btn-home-rules" class="btn btn-ghost btn-sm" type="button">HOW TO PLAY</button>
+          <button id="btn-home-mute" class="btn btn-secondary btn-sm" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+            </svg>
+            <span class="mute-label">SOUND: ON</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="home-stage">
+        <div class="mode-grid">
+          <!-- Mode 1: Classic -->
+          <article id="card-classic" class="mode-card mode-classic is-selected" data-mode="classic">
+            <div class="mode-card-top">
+              <div class="mode-card-head-row">
+                <span class="mode-badge">1 · STANDARD · 6 TRIES</span>
+                <span class="mode-selected-pill">SELECTED</span>
+              </div>
+              <h2 class="mode-name">CLASSIC</h2>
+              <p class="mode-desc">Guess the hidden 5-letter word in 6 attempts using green &amp; gold position clues.</p>
+            </div>
+
+            <div class="mode-preview" aria-hidden="true">
+              <div class="preview-tiles">
+                <span class="preview-tile is-green">W</span>
+                <span class="preview-tile is-gold">O</span>
+                <span class="preview-tile is-absent">R</span>
+                <span class="preview-tile is-green">D</span>
+                <span class="preview-tile is-green">S</span>
+              </div>
+              <span class="preview-caption">Open Guessing Across All Rows</span>
+            </div>
+
+            <div class="mode-stats-grid" aria-label="Classic Stats">
+              <div class="mode-stat-box">
+                <span id="home-classic-played" class="mode-stat-val">0</span>
+                <span class="mode-stat-lbl">Played</span>
+              </div>
+              <div class="mode-stat-box">
+                <span id="home-classic-winpct" class="mode-stat-val">0%</span>
+                <span class="mode-stat-lbl">Win %</span>
+              </div>
+              <div class="mode-stat-box">
+                <span id="home-classic-streak" class="mode-stat-val">0</span>
+                <span class="mode-stat-lbl">Streak</span>
+              </div>
+              <div class="mode-stat-box">
+                <span id="home-classic-best" class="mode-stat-val">0</span>
+                <span class="mode-stat-lbl">Best</span>
+              </div>
+            </div>
+
+            <div class="mode-actions">
+              <button id="btn-start-classic" class="btn btn-primary" type="button">PLAY CLASSIC ▶</button>
+            </div>
+          </article>
+
+          <!-- Mode 2: Hard Wordle -->
+          <article id="card-hard" class="mode-card mode-hard" data-mode="hard">
+            <div class="mode-card-top">
+              <div class="mode-card-head-row">
+                <span class="mode-badge">2 · ARCADE+ · STRICT</span>
+                <span class="mode-selected-pill">SELECTED</span>
+              </div>
+              <h2 class="mode-name">HARD WORDLE</h2>
+              <p class="mode-desc">Every later guess must keep known green positions &amp; include all known yellow letters.</p>
+            </div>
+
+            <div class="mode-preview" aria-hidden="true">
+              <div class="preview-tiles">
+                <span class="preview-tile is-green">S</span>
+                <span class="preview-tile is-green">M</span>
+                <span class="preview-tile is-gold">A</span>
+                <span class="preview-tile is-absent">R</span>
+                <span class="preview-tile is-green">T</span>
+              </div>
+              <span class="preview-caption">Strict Clues · Rejections Explain Why</span>
+            </div>
+
+            <div class="mode-stats-grid" aria-label="Hard Wordle Stats">
+              <div class="mode-stat-box">
+                <span id="home-hard-played" class="mode-stat-val">0</span>
+                <span class="mode-stat-lbl">Played</span>
+              </div>
+              <div class="mode-stat-box">
+                <span id="home-hard-winpct" class="mode-stat-val">0%</span>
+                <span class="mode-stat-lbl">Win %</span>
+              </div>
+              <div class="mode-stat-box">
+                <span id="home-hard-streak" class="mode-stat-val">0</span>
+                <span class="mode-stat-lbl">Streak</span>
+              </div>
+              <div class="mode-stat-box">
+                <span id="home-hard-best" class="mode-stat-val">0</span>
+                <span class="mode-stat-lbl">Best</span>
+              </div>
+            </div>
+
+            <div class="mode-actions">
+              <button id="btn-start-hard" class="btn btn-gold" type="button">PLAY HARD WORDLE ▶</button>
+            </div>
+          </article>
+        </div>
+      </main>
+
+      <footer class="home-footer">
+        <div class="dict-chip">
+          <span class="dict-dot" aria-hidden="true"></span>
+          <strong id="home-dict-count">500 ANSWERS · 1,932 VALID WORDS</strong>
+        </div>
+
+        <p class="control-hint">1 / 2 OR ← → PICK MODE · ENTER / SPACE START · M MUTE</p>
+
+        <span class="footer-badge">6 × 5 GRID</span>
+      </footer>
+    </section>
+
+    <!-- GAMEPLAY SCREEN (HUD + Responsive 6x5 Board + Interactive Keyboard) -->
+    <section id="screen-play" class="screen" aria-label="Wordle Board">
+      <header id="hud-game">
+        <div class="hud-left">
+          <button id="btn-hud-home" class="btn-hud btn-hud-icon" type="button" tabindex="-1" title="Mode Select" aria-label="Back to Home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10.5L12 3l9 7.5"/>
+              <path d="M5 9.5V20h5v-5h4v5h5V9.5"/>
+            </svg>
+          </button>
+
+          <div class="hud-brand-pill">
+            <span class="hud-title-text">WORDLE</span>
+          </div>
+
+          <span id="hud-mode-badge" class="hud-mode-pill">CLASSIC</span>
+          <div id="hud-stats" class="hud-stats" aria-live="polite"></div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-hud-mute" class="btn-hud" type="button" tabindex="-1" aria-pressed="false" title="Toggle Sound">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            </svg>
+            <span class="hud-mute-label btn-hud-label-hide-sm">SFX</span>
+          </button>
+
+          <button id="btn-hud-new" class="btn-hud" type="button" tabindex="-1" title="New Word (F2)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+              <polyline points="21 3 21 9 15 9"/>
+            </svg>
+            <span class="btn-hud-label-hide-sm">NEW WORD</span>
+          </button>
+
+          <button id="btn-hud-pause" class="btn-hud btn-hud-icon" type="button" tabindex="-1" title="Pause (Esc)" aria-label="Pause Game">❚❚</button>
+        </div>
+      </header>
+
+      <main class="play-stage">
+        <div id="board" class="board" aria-label="Wordle 6 by 5 grid"></div>
+      </main>
+
+      <footer class="keyboard-dock">
+        <div id="play-status-bar" class="play-status-bar" aria-live="polite"></div>
+        <div id="keyboard" class="keyboard" aria-label="On-screen keyboard"></div>
+      </footer>
+    </section>
+
+    <!-- PAUSE MODAL -->
+    <section id="screen-pause" class="screen screen-modal" aria-label="Paused">
+      <div id="pause-card" class="modal-card modal-compact">
+        <div class="modal-header">
+          <span id="pause-kicker" class="modal-kicker">CLASSIC · PAUSED</span>
+          <h2 class="modal-title">PAUSED</h2>
+        </div>
+
+        <div class="modal-stack">
+          <button id="btn-pause-resume" class="btn btn-primary" type="button">RESUME (ESC)</button>
+          <button id="btn-pause-restart" class="btn btn-secondary" type="button">NEW WORD (R)</button>
+          <button id="btn-pause-mute" class="btn btn-secondary" type="button">SOUND: ON (M)</button>
+          <button id="btn-pause-rules" class="btn btn-ghost" type="button">HOW TO PLAY</button>
+          <button id="btn-pause-home" class="btn btn-ghost" type="button">MODE SELECT (H)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- END-OF-ROUND RESULT MODAL (WIN / GAME OVER) -->
+    <section id="screen-result" class="screen screen-modal" aria-label="Round Result">
+      <div id="result-card" class="modal-card is-win">
+        <div class="result-banner">
+          <img id="result-banner-img" src="assets/ui/victory.svg" alt="Round Result Emblem" />
+        </div>
+
+        <div class="modal-header">
+          <span id="result-kicker" class="modal-kicker">CLASSIC · WORD CRACKED</span>
+          <h2 id="result-title" class="modal-title">SPLENDID!</h2>
+          <p id="result-text" class="modal-subtitle">Solved in 4 of 6 guesses</p>
+        </div>
+
+        <div id="result-stats-row" class="result-stats-row"></div>
+
+        <div class="dist-section">
+          <span class="dist-heading">Guess Distribution</span>
+          <div id="result-dist"></div>
+        </div>
+
+        <div class="modal-actions modal-actions-3">
+          <button id="btn-result-inspect" class="btn btn-ghost btn-sm" type="button" title="Close modal to inspect board">BOARD (ESC)</button>
+          <button id="btn-result-home" class="btn btn-secondary btn-sm" type="button">HOME (H)</button>
+          <button id="btn-result-next" class="btn btn-primary btn-next-word" type="button">NEXT WORD ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW TO PLAY / RULES MODAL -->
+    <section id="screen-rules" class="screen screen-modal" aria-label="How To Play">
+      <div class="modal-card">
+        <div class="modal-header">
+          <span class="modal-kicker">FIELD GUIDE</span>
+          <h2 class="modal-title">HOW TO PLAY</h2>
+        </div>
+
+        <div class="rules-list">
+          <div class="rule-item">
+            <strong>Color Clues</strong>
+            <span>Guess the 5-letter word in 6 tries. Each guess must be a valid 5-letter English word.</span>
+            <div class="rule-legend">
+              <span class="legend-chip"><span class="legend-dot green"></span>Correct Spot</span>
+              <span class="legend-chip"><span class="legend-dot gold"></span>Wrong Spot</span>
+              <span class="legend-chip"><span class="legend-dot slate"></span>Not In Word</span>
+            </div>
+          </div>
+
+          <div class="rule-item is-gold">
+            <strong>Hard Wordle Mode</strong>
+            <span>Every subsequent guess must keep all revealed green letters in their exact slots and include every revealed yellow letter.</span>
+          </div>
+
+          <div class="rule-item">
+            <strong>Cursor &amp; Queue Controls</strong>
+            <span>Use <b>← / →</b> or click any tile in the active row to jump the cursor. Keystrokes typed during the tile-flip reveal are queued automatically!</span>
+          </div>
+        </div>
+
+        <div class="modal-actions modal-actions-split">
+          <button id="btn-rules-close" class="btn btn-primary" type="button">GOT IT</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- Scripts in strict dependency order -->
+  <script src="js/config/words.js"></script>
+  <script src="js/config/modes.js"></script>
+  <script src="js/services/storage.js"></script>
+  <script src="js/services/audio.js"></script>
+  <script src="js/ui/screen-manager.js"></script>
+  <script src="js/game/wordle.js"></script>
+  <script src="js/ui/home-ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

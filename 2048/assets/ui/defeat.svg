@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 140" fill="none">
+  <polygon points="42,70 74,20 346,20 378,70 346,120 74,120" fill="#181113" stroke="#ff8ea1" stroke-width="3.5"/>
+  <polygon points="58,70 84,32 336,32 362,70 336,108 84,108" fill="#231619" stroke="rgba(255,142,161,0.45)" stroke-width="1.5"/>
+  <polygon points="18,70 42,48 42,92" fill="#ff8ea1"/>
+  <polygon points="402,70 378,48 378,92" fill="#ff8ea1"/>
+  <!-- Locked Grid Graphic -->
+  <rect x="166" y="40" width="88" height="60" rx="8" fill="#120c0e" stroke="#ff8ea1" stroke-width="2.5"/>
+  <line x1="195" y1="40" x2="195" y2="100" stroke="rgba(255,142,161,0.35)" stroke-width="2"/>
+  <line x1="225" y1="40" x2="225" y2="100" stroke="rgba(255,142,161,0.35)" stroke-width="2"/>
+  <line x1="166" y1="70" x2="254" y2="70" stroke="rgba(255,142,161,0.35)" stroke-width="2"/>
+  <path d="M198 58 L222 82 M222 58 L198 82" stroke="#ff8ea1" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

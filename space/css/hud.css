@@ -1,0 +1,201 @@
+/* ==========================================================================
+   Dash Wave — In-Game Top HUD (#hud-game)
+   ========================================================================== */
+
+#hud-game {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 15;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: max(10px, env(safe-area-inset-top, 10px)) clamp(12px, 2.2vw, 24px) 10px;
+  background: transparent;
+  pointer-events: none;
+}
+
+#hud-game.active {
+  display: flex;
+}
+
+.hud-left,
+.hud-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.hud-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  border: 2px solid var(--border-dim);
+  box-shadow: 2px 2px 0 #02040a;
+  line-height: 26px;
+}
+
+.hud-stat-label {
+  font-family: var(--font-display);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.hud-stat-dust .hud-stat-label {
+  color: var(--gold);
+  font-size: 0.7rem;
+}
+
+.hud-stat-val {
+  font-family: var(--font-display);
+  font-size: clamp(0.74rem, 1.05vw, 0.86rem);
+  font-weight: 800;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  border: 2px solid var(--border-dim);
+  box-shadow: 2px 2px 0 #02040a;
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.hud-rank {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* Top-Center Minimal Progress Percentage + Razor-Thin 3px Bar */
+.hud-progress-wrap {
+  position: absolute;
+  left: 50%;
+  top: max(13px, env(safe-area-inset-top, 13px));
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 148px;
+  max-width: 148px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  pointer-events: none;
+}
+
+.hud-progress-label {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  text-shadow: 1px 1px 0 #02040a;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-progress-track {
+  width: 100%;
+  height: 3px;
+  border-radius: 0;
+  background: rgba(148, 163, 184, 0.28);
+  overflow: hidden;
+}
+
+.hud-progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 0;
+  background: var(--accent);
+  transition: width 0.1s linear;
+}
+
+/* Top-Right Square Pause Button */
+.btn-hud-pause {
+  pointer-events: auto;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  border: 2px solid var(--border-dim);
+  box-shadow: 2px 2px 0 #02040a;
+  color: var(--ink);
+  font-size: 0.78rem;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.btn-hud-pause:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  border-color: var(--accent);
+  background: var(--surface-card);
+  color: var(--accent);
+  box-shadow: 3px 3px 0 #02040a;
+}
+
+.btn-hud-pause:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #02040a;
+}
+
+@media (max-width: 640px) {
+  .hud-mode {
+    display: none;
+  }
+
+  .hud-stat {
+    height: 28px;
+    padding: 0 7px;
+    line-height: 24px;
+  }
+
+  .hud-pill {
+    height: 28px;
+    padding: 0 7px;
+  }
+
+  .hud-stat-label {
+    font-size: 0.54rem;
+  }
+
+  .hud-stat-val {
+    font-size: 0.7rem;
+  }
+
+  .hud-progress-wrap {
+    width: 92px;
+    max-width: 92px;
+  }
+
+  .hud-progress-label {
+    font-size: 0.64rem;
+  }
+
+  .btn-hud-pause {
+    width: 32px;
+    height: 32px;
+    font-size: 0.7rem;
+  }
+}

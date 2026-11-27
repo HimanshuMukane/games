@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" fill="none">
+  <!-- Dummy Victory SVG: Replace this file with your custom Victory graphic -->
+  <polygon points="40,100 76,34 404,34 440,100 404,166 76,166" fill="#090e1c" stroke="#fbbf24" stroke-width="4"/>
+  <polygon points="56,100 84,48 396,48 424,100 396,152 84,152" fill="#0e1528" stroke="#38bdf8" stroke-width="2"/>
+  <polygon points="18,100 46,68 46,132" fill="#38bdf8"/>
+  <polygon points="462,100 434,68 434,132" fill="#38bdf8"/>
+  <polygon points="240,18 258,42 222,42" fill="#fbbf24"/>
+  <polygon points="240,182 258,158 222,158" fill="#fbbf24"/>
+  <!-- Center geometric crest / wings -->
+  <polygon points="240,60 256,92 292,92 263,112 274,146 240,126 206,146 217,112 188,92 224,92" fill="#fbbf24"/>
+  <polygon points="118,84 166,84 150,100 166,116 118,116 134,100" fill="#38bdf8"/>
+  <polygon points="362,84 314,84 330,100 314,116 362,116 346,100" fill="#38bdf8"/>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 84" fill="none">
+  <!-- Maze corridor rails -->
+  <rect x="6" y="6" width="228" height="72" rx="12" fill="#070b1e" stroke="#3f6dff" stroke-width="2.5"/>
+  <line x1="20" y1="16" x2="220" y2="16" stroke="#1e357d" stroke-width="2" stroke-linecap="round"/>
+  <line x1="20" y1="68" x2="220" y2="68" stroke="#1e357d" stroke-width="2" stroke-linecap="round"/>
+  <!-- Pellets track -->
+  <circle cx="96" cy="42" r="3.2" fill="#ffd9a0"/>
+  <circle cx="114" cy="42" r="3.2" fill="#ffd9a0"/>
+  <circle cx="132" cy="42" r="6" fill="#ffeccd"/>
+  <circle cx="132" cy="42" r="9.5" stroke="#ffd9a0" stroke-opacity="0.35" stroke-width="1.5"/>
+  <!-- Pac-Man -->
+  <path d="M52 42 L71 29 A21 21 0 1 0 71 55 Z" fill="#ffe14d"/>
+  <!-- Chaser Ghost -->
+  <g transform="translate(178, 42)">
+    <path d="M-18 18 L-18 -2 A18 18 0 0 1 18 -2 L18 18 Q12 12 6 18 Q0 12 -6 18 Q-12 12 -18 18 Z" fill="#ff4b5c"/>
+    <ellipse cx="-6.5" cy="-3" rx="5.2" ry="6" fill="#ffffff"/>
+    <ellipse cx="6.5" cy="-3" rx="5.2" ry="6" fill="#ffffff"/>
+    <circle cx="-8.5" cy="-3" r="2.7" fill="#1b2360"/>
+    <circle cx="4.5" cy="-3" r="2.7" fill="#1b2360"/>
+  </g>
+</svg>

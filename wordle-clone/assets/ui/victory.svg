@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 112" fill="none">
+  <polygon points="30,56 54,14 306,14 330,56 306,98 54,98" fill="#0b1324" stroke="#4ecb71" stroke-width="3"/>
+  <polygon points="44,56 64,24 296,24 316,56 296,88 64,88" fill="#101b33" stroke="#5ee388" stroke-width="1.5" stroke-opacity="0.55"/>
+  <polygon points="10,56 32,36 32,76" fill="#4ecb71"/>
+  <polygon points="350,56 328,36 328,76" fill="#4ecb71"/>
+  <!-- Decorative solved 5-tile ribbon -->
+  <rect x="82" y="38" width="32" height="36" rx="6" fill="#2e8a4c" stroke="#7fe3a0" stroke-width="2"/>
+  <rect x="122" y="38" width="32" height="36" rx="6" fill="#4ecb71" stroke="#bbf7d0" stroke-width="2"/>
+  <rect x="162" y="33" width="36" height="46" rx="7" fill="#eacc5e" stroke="#fef08a" stroke-width="2.5"/>
+  <rect x="206" y="38" width="32" height="36" rx="6" fill="#4ecb71" stroke="#bbf7d0" stroke-width="2"/>
+  <rect x="246" y="38" width="32" height="36" rx="6" fill="#2e8a4c" stroke="#7fe3a0" stroke-width="2"/>
+  <!-- Center crown star -->
+  <polygon points="180,42 184,51 194,51 186,57 189,67 180,61 171,67 174,57 166,51 176,51" fill="#09111f"/>
+  <!-- Flanking check glyphs -->
+  <path d="M92 56 L96 60 L104 51" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M132 56 L136 60 L144 51" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M216 56 L220 60 L228 51" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M256 56 L260 60 L268 51" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

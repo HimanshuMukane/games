@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 156" fill="none">
+  <!-- Geometric Trophy Frame -->
+  <polygon points="36,78 66,24 354,24 384,78 354,132 66,132" fill="#090e1c" stroke="#4ade80" stroke-width="3.5"/>
+  <polygon points="50,78 74,35 346,35 370,78 346,121 74,121" fill="#0e1528" stroke="#7dd3fc" stroke-width="1.8"/>
+  <!-- Side wing chevrons -->
+  <polygon points="14,78 38,52 38,104" fill="#7dd3fc"/>
+  <polygon points="406,78 382,52 382,104" fill="#7dd3fc"/>
+  <polygon points="94,64 142,64 128,78 142,92 94,92 108,78" fill="#38bdf8" opacity="0.85"/>
+  <polygon points="326,64 278,64 292,78 278,92 326,92 312,78" fill="#38bdf8" opacity="0.85"/>
+  <!-- Top & bottom accent diamonds -->
+  <polygon points="210,10 226,30 194,30" fill="#4ade80"/>
+  <polygon points="210,146 226,126 194,126" fill="#4ade80"/>
+  <!-- Center solved 2x2 matrix crest -->
+  <rect x="178" y="46" width="28" height="28" rx="5" fill="#16a34a" stroke="#86efac" stroke-width="2"/>
+  <text x="192" y="65" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="900" font-size="14">1</text>
+  <rect x="214" y="46" width="28" height="28" rx="5" fill="#16a34a" stroke="#86efac" stroke-width="2"/>
+  <text x="228" y="65" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="900" font-size="14">2</text>
+  <rect x="178" y="82" width="28" height="28" rx="5" fill="#16a34a" stroke="#86efac" stroke-width="2"/>
+  <text x="192" y="101" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="900" font-size="14">3</text>
+  <rect x="214" y="82" width="28" height="28" rx="5" fill="#060914" stroke="#4ade80" stroke-width="2" stroke-dasharray="4 2"/>
+  <path d="M222 96L226 100L235 91" stroke="#4ade80" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

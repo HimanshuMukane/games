@@ -1,0 +1,194 @@
+/* ==========================================================================
+   Color Match Rush — Pause & Game Over Modal Overlays
+   ========================================================================== */
+
+.screen-modal {
+  align-items: center;
+  justify-content: center;
+  padding: clamp(14px, 3vw, 24px);
+  background: rgba(4, 7, 18, 0.84);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  z-index: 30;
+}
+
+.modal-card {
+  width: min(92vw, 470px);
+  max-height: 92dvh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  padding: clamp(20px, 3.2vw, 28px);
+  background: var(--surface-dark);
+  border: 2px solid var(--border-strong);
+  border-top: 5px solid var(--accent);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-hard-lg), var(--shadow-glow-blue);
+  animation: modalPop 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-compact {
+  width: min(90vw, 370px);
+}
+
+#screen-gameover .modal-card {
+  border-top-color: var(--gold);
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.victory-banner {
+  width: min(84vw, 340px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.victory-banner img {
+  width: 100%;
+  height: auto;
+  max-height: 112px;
+  object-fit: contain;
+  display: block;
+}
+
+.modal-kicker {
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.kicker-gold {
+  color: var(--gold);
+}
+
+.modal-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 3.2vw, 2rem);
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.modal-subtitle {
+  margin: -6px 0 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+
+.modal-subtitle.is-record {
+  color: var(--gold);
+}
+
+.modal-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  padding-top: 4px;
+}
+
+.modal-stack .btn {
+  width: 100%;
+  padding: 12px 18px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.stat-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-inset);
+  border: 2px solid rgba(148, 163, 184, 0.24);
+}
+
+.stat-label {
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.stat-val {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 900;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-val-score {
+  color: var(--accent);
+}
+
+.stat-val-streak {
+  color: var(--amber);
+}
+
+.stat-val-best {
+  color: var(--gold);
+}
+
+.stat-val-acc {
+  color: var(--emerald);
+}
+
+.modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 10px;
+  width: 100%;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.modal-actions .btn {
+  width: 100%;
+  padding: 12px 14px;
+}
+
+.modal-hint {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 400px) {
+  .modal-actions {
+    grid-template-columns: 1fr;
+  }
+}

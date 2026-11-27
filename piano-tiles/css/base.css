@@ -1,0 +1,252 @@
+/* ==========================================================================
+   Piano Tiles — Base Reset, Neon Indigo Tokens & Shared Arcade Components
+   ========================================================================== */
+
+:root {
+  --accent: #59d8ff;
+  --accent-mid: #3a7bff;
+  --accent-2: #a78bfa;
+  --accent-violet: #6a4dff;
+  --accent-soft: rgba(89, 216, 255, 0.14);
+  --rest-cyan: #54c8ee;
+  --gold: #fbbf24;
+  --emerald: #34d399;
+  --danger: #ff5e6c;
+
+  --surface-bg: #070914;
+  --surface-inset: #0a0d1a;
+  --surface-dark: #0d1226;
+  --surface-card: #121833;
+  --surface-elevated: #192246;
+  --panel: rgba(11, 15, 34, 0.92);
+  --panel-strong: #090d1e;
+  --border-dim: rgba(130, 150, 255, 0.28);
+  --border-subtle: rgba(130, 150, 255, 0.16);
+  --border-strong: rgba(190, 220, 255, 0.6);
+
+  --ink: #f4f6ff;
+  --ink-muted: #8e98c4;
+
+  --radius-lg: 8px;
+  --radius-md: 5px;
+  --radius-sm: 4px;
+
+  --shadow-hard: 3px 3px 0 #02040a;
+  --shadow-hard-lg: 5px 5px 0 #02040a;
+  --shadow-hard-accent: 3px 3px 0 var(--accent);
+  --shadow-hard-violet: 3px 3px 0 var(--accent-2);
+
+  --font-display: 'Orbitron', 'Chakra Petch', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'Chakra Petch', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100vw;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% -10%, rgba(58, 123, 255, 0.24) 0%, transparent 62%),
+    radial-gradient(ellipse 80% 50% at 50% 112%, rgba(106, 77, 255, 0.24) 0%, transparent 62%),
+    #0a0d1a;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* Ambient Subtle Grid Backdrop */
+.bg-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(120, 145, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 145, 255, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0.9) 25%, transparent 88%);
+  -webkit-mask-image: radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0.9) 25%, transparent 88%);
+}
+
+/* Shared Screen Stack */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: none;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.screen.active {
+  display: flex;
+}
+
+.btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* Shared Arcade Geometric Buttons */
+.btn {
+  appearance: none;
+  border: 2px solid var(--border-dim);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.84rem;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-hard);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition:
+    transform 0.1s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.1s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.12s ease,
+    border-color 0.12s ease,
+    color 0.12s ease;
+  white-space: nowrap;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  border-color: var(--border-strong);
+  box-shadow: 4px 4px 0 #02040a;
+}
+
+.btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #02040a;
+}
+
+.btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-sm {
+  padding: 7px 12px;
+  font-size: 0.72rem;
+  border-radius: var(--radius-sm);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-mid) 100%);
+  border-color: #ffffff;
+  color: #050816;
+  font-weight: 900;
+  box-shadow: var(--shadow-hard);
+}
+
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+  border-color: #ffffff;
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 #02040a;
+}
+
+.btn-violet {
+  background: linear-gradient(135deg, var(--accent-2) 0%, var(--accent-violet) 100%);
+  border-color: #ffffff;
+  color: #050816;
+  font-weight: 900;
+  box-shadow: var(--shadow-hard);
+}
+
+.btn-violet:hover:not(:disabled) {
+  filter: brightness(1.08);
+  border-color: #ffffff;
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 #02040a;
+}
+
+.btn-secondary {
+  background: var(--surface-card);
+  border-color: var(--border-dim);
+  color: var(--ink);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-elevated);
+  border-color: var(--accent);
+}
+
+.btn-ghost {
+  background: var(--surface-inset);
+  border-color: rgba(130, 150, 255, 0.24);
+  color: var(--ink-muted);
+  box-shadow: 2px 2px 0 #02040a;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  color: var(--ink);
+  border-color: var(--border-strong);
+  background: var(--surface-card);
+  box-shadow: 3px 3px 0 #02040a;
+}
+
+.btn-ghost.is-muted {
+  border-color: rgba(255, 94, 108, 0.55);
+  color: #fda4af;
+}
+
+/* Toast Notification Bar */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom, 18px));
+  transform: translate(-50%, 16px);
+  z-index: 100;
+  padding: 9px 18px;
+  border-radius: var(--radius-md);
+  background: var(--panel-strong);
+  border: 2px solid var(--accent);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-hard-accent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  max-width: min(90vw, 440px);
+  text-align: center;
+}
+
+.toast.show,
+.toast.active {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

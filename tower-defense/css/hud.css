@@ -1,0 +1,191 @@
+/* ==========================================================================
+   Tower Defense — Top Tactical HUD (#hud-game)
+   ========================================================================== */
+
+#hud-game.hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: max(7px, env(safe-area-inset-top, 7px)) clamp(10px, 1.8vw, 20px) 7px;
+  background: linear-gradient(180deg, rgba(11, 20, 35, 0.98), rgba(7, 13, 24, 0.96));
+  border-bottom: 2px solid var(--border-dim);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  z-index: 4;
+  min-height: 0;
+}
+
+.hud-left,
+.hud-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.hud-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-inset);
+  border: 2px solid var(--accent);
+  box-shadow: 2px 2px 0 #02050c;
+  font-family: var(--font-display);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.hud-pill.is-siege {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.hud-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-card);
+  border: 2px solid var(--border-dim);
+  box-shadow: 2px 2px 0 #02050c;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-stat b {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.hud-stat small {
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.ico.gold {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #fff3c4, #ffc94a 55%, #b87b13);
+  box-shadow: 0 0 8px rgba(255, 201, 74, 0.5);
+}
+
+.ico.heart {
+  color: var(--danger);
+  filter: drop-shadow(0 0 6px rgba(251, 113, 133, 0.45));
+}
+
+.ico.star {
+  color: var(--accent);
+}
+
+.ico.wave {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  position: relative;
+}
+
+.ico.wave::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.hud-status {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 6px;
+}
+
+.btn-hud {
+  height: 30px;
+  padding: 0 9px;
+  font-size: 0.68rem;
+  gap: 5px;
+  border-radius: var(--radius-sm);
+  box-shadow: 2px 2px 0 #02050c;
+}
+
+.btn-hud.on {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(56, 189, 248, 0.14);
+}
+
+.btn-hud.is-muted {
+  border-color: var(--danger);
+  color: #fda4af;
+}
+
+.btn-hud-ghost {
+  background: var(--surface-inset);
+  color: var(--ink-muted);
+}
+
+@media (max-width: 1080px) {
+  .hud-status {
+    display: none;
+  }
+}
+
+@media (max-width: 780px) {
+  #hud-game.hud {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+
+  .hud-mode,
+  .hud-stat small,
+  .btn-hud kbd {
+    display: none;
+  }
+
+  .hud-stat {
+    height: 28px;
+    padding: 0 7px;
+    gap: 4px;
+  }
+
+  .hud-stat b {
+    font-size: 0.76rem;
+  }
+
+  .btn-hud {
+    height: 28px;
+    padding: 0 7px;
+    font-size: 0.64rem;
+  }
+}

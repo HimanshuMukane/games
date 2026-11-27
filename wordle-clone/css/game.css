@@ -1,0 +1,327 @@
+/* ==========================================================================
+   Wordle Clone — Gameplay Stage, 6x5 Board, Active Cursor & Keyboard
+   ========================================================================== */
+
+#screen-play.active {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  z-index: 12;
+}
+
+/* Play Stage — container-aware board scaling with zero overflow */
+.play-stage {
+  container-type: size;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(4px, 1.1dvh, 14px) 12px;
+}
+
+.board {
+  --tile-gap: clamp(4px, 0.9cqh, 7px);
+  --tile-size: min(
+    calc((100cqw - 44px) / 5),
+    calc((100cqh - 44px) / 6),
+    74px
+  );
+  display: grid;
+  grid-template-rows: repeat(6, var(--tile-size));
+  gap: var(--tile-gap);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(5, var(--tile-size));
+  gap: var(--tile-gap);
+}
+
+.tile {
+  position: relative;
+  width: var(--tile-size);
+  height: var(--tile-size);
+  border: 2px solid var(--tile-border);
+  border-radius: clamp(6px, 1.2cqh, 9px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(var(--tile-size) * 0.48);
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.38);
+  transition: border-color 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+}
+
+.tile.is-clickable {
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .tile.is-clickable:hover {
+    border-color: rgba(148, 163, 184, 0.72);
+    background: rgba(255, 255, 255, 0.06);
+  }
+}
+
+.tile.filled {
+  border-color: var(--tile-filled-border);
+  background: rgba(90, 98, 156, 0.16);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35), 0 0 12px rgba(120, 140, 255, 0.22);
+}
+
+.tile.pop {
+  animation: tilePop 0.12s ease;
+}
+
+@keyframes tilePop {
+  0% { transform: scale(0.8); }
+  65% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+/* Active Tile Cursor in Current Row */
+.tile.cursor {
+  border-color: var(--emerald-bright);
+  background: rgba(78, 203, 113, 0.12);
+  box-shadow:
+    0 0 0 2px rgba(94, 227, 136, 0.3),
+    0 0 16px rgba(78, 203, 113, 0.28),
+    inset 0 -4px 0 var(--emerald-bright);
+}
+
+.board.is-hard .tile.cursor {
+  border-color: var(--gold);
+  background: rgba(234, 204, 94, 0.12);
+  box-shadow:
+    0 0 0 2px rgba(234, 204, 94, 0.3),
+    0 0 16px rgba(234, 204, 94, 0.26),
+    inset 0 -4px 0 var(--gold);
+}
+
+.tile.cursor:not(.filled)::after {
+  content: '';
+  width: 34%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  animation: cursorBlink 1.05s ease-in-out infinite;
+}
+
+@keyframes cursorBlink {
+  0%, 100% { opacity: 0.9; transform: scaleX(1); }
+  50% { opacity: 0.28; transform: scaleX(0.75); }
+}
+
+/* Tile Flip & Reveal Evaluation Colors */
+.tile.flip {
+  animation: tileFlip 0.5s ease forwards;
+}
+
+@keyframes tileFlip {
+  0% { transform: rotateX(0); }
+  50% { transform: rotateX(90deg); }
+  100% { transform: rotateX(0); }
+}
+
+.tile.correct {
+  background: linear-gradient(160deg, var(--emerald), var(--emerald-deep));
+  border-color: var(--emerald-bright);
+  box-shadow: 0 0 20px rgba(74, 222, 128, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.tile.present {
+  background: linear-gradient(160deg, var(--gold-mid), var(--gold-deep));
+  border-color: var(--gold);
+  box-shadow: 0 0 20px rgba(234, 204, 94, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.tile.absent {
+  background: var(--absent-bg);
+  border-color: var(--absent-border);
+  color: var(--absent-ink);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+/* Row Shake & Win Bounce */
+.row.shake {
+  animation: rowShake 0.48s ease;
+}
+
+@keyframes rowShake {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(4px); }
+  30%, 50%, 70% { transform: translateX(-6px); }
+  40%, 60% { transform: translateX(6px); }
+}
+
+.tile.win {
+  animation: tileBounce 0.95s ease;
+}
+
+@keyframes tileBounce {
+  0%, 20% { transform: translateY(0); }
+  40% { transform: translateY(-22%); }
+  60% { transform: translateY(0); }
+  80% { transform: translateY(-9%); }
+  100% { transform: translateY(0); }
+}
+
+/* Keyboard Dock */
+.keyboard-dock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(5px, 0.9dvh, 8px);
+  width: 100%;
+  padding: 2px clamp(6px, 1.8vw, 16px) max(10px, env(safe-area-inset-bottom, 10px));
+  flex-shrink: 0;
+}
+
+.play-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 24px;
+  font-size: clamp(0.62rem, 0.9vw, 0.72rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.play-status-bar.is-hard {
+  color: var(--gold);
+}
+
+.play-status-bar.is-over {
+  color: var(--ink);
+}
+
+.status-action-btn {
+  border: 1px solid var(--emerald);
+  background: var(--emerald-soft);
+  color: var(--emerald-bright);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-family: inherit;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.status-action-btn.is-secondary {
+  border-color: var(--border-dim);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .status-action-btn:hover {
+    filter: brightness(1.15);
+  }
+}
+
+.keyboard {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4px, 0.8dvh, 7px);
+  width: min(520px, 97vw);
+  align-items: center;
+}
+
+.krow {
+  display: flex;
+  gap: clamp(4px, 0.8vw, 6px);
+  width: 100%;
+  justify-content: center;
+}
+
+.key {
+  flex: 1 1 0;
+  max-width: 46px;
+  height: clamp(38px, 6.4dvh, 54px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: clamp(0.78rem, 1.3vw, 0.94rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 7px;
+  background: linear-gradient(180deg, #4b5277, #3a4061);
+  color: #edf1ff;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
+  transition: transform 0.07s ease, background 0.14s ease, box-shadow 0.07s ease, border-color 0.14s ease;
+  touch-action: manipulation;
+}
+
+.key:active,
+.key.is-pressed {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
+}
+
+.key.wide {
+  flex: 1.55 1 0;
+  max-width: 74px;
+  font-size: clamp(0.64rem, 1vw, 0.74rem);
+  letter-spacing: 0.06em;
+}
+
+@media (hover: hover) {
+  .key:hover {
+    background: #5b6391;
+    transform: translateY(-1px);
+  }
+}
+
+.key.correct {
+  background: linear-gradient(180deg, var(--emerald), var(--emerald-deep));
+  border-color: var(--emerald-bright);
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(74, 222, 128, 0.35), 0 3px 0 rgba(0, 0, 0, 0.4);
+}
+
+.key.present {
+  background: linear-gradient(180deg, var(--gold-mid), var(--gold-deep));
+  border-color: var(--gold);
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(234, 204, 94, 0.3), 0 3px 0 rgba(0, 0, 0, 0.4);
+}
+
+.key.absent {
+  background: #1c1f31;
+  color: #555c7e;
+  border-color: #272c46;
+  box-shadow: none;
+}
+
+/* Short Landscape Adjustments */
+@media (max-height: 540px) {
+  .keyboard-dock {
+    gap: 3px;
+    padding-bottom: 6px;
+  }
+
+  .play-status-bar {
+    display: none;
+  }
+
+  .key {
+    height: 34px;
+    font-size: 0.74rem;
+  }
+}

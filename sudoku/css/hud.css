@@ -1,0 +1,194 @@
+/* ==========================================================================
+   Sudoku — In-Game Top HUD (#hud-game)
+   ========================================================================== */
+
+.hud-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: max(8px, env(safe-area-inset-top, 8px)) clamp(10px, 2.2vw, 24px) 8px;
+  background: rgba(9, 13, 24, 0.9);
+  border-bottom: 2px solid var(--border-subtle);
+  flex-shrink: 0;
+  z-index: 15;
+}
+
+.hud-left,
+.hud-center,
+.hud-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-left,
+.hud-right {
+  flex-shrink: 0;
+}
+
+.hud-center {
+  justify-content: center;
+}
+
+.hud-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-card);
+  border: 2px solid var(--accent);
+  box-shadow: 2px 2px 0 #02040a;
+  font-family: var(--font-display);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--user);
+  white-space: nowrap;
+}
+
+.hud-pill.is-strikes {
+  border-color: var(--strikes);
+  color: var(--strikes);
+}
+
+.hud-select {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-card);
+  border: 2px solid var(--border-dim);
+  box-shadow: 2px 2px 0 #02040a;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.hud-select:hover {
+  border-color: var(--accent);
+}
+
+.hud-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-card);
+  border: 2px solid var(--border-dim);
+  box-shadow: 2px 2px 0 #02040a;
+}
+
+.hud-stat-label {
+  font-family: var(--font-display);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.hud-stat-val {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Three Strikes Pips inside #hud-mistakes-box */
+.strike-pips {
+  display: none;
+  align-items: center;
+  gap: 4px;
+}
+
+.hud-stat.is-strikes-mode .strike-pips {
+  display: inline-flex;
+}
+
+.strike-pip {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--surface-inset);
+  border: 1.5px solid rgba(251, 113, 133, 0.55);
+  transition: background-color 0.14s ease, transform 0.14s ease;
+}
+
+.strike-pip.is-hit {
+  background: var(--strikes);
+  border-color: #ffffff;
+  transform: scale(1.08);
+}
+
+.btn-hud-icon {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  line-height: 1;
+}
+
+.btn-hud-sm {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  font-size: 0.68rem;
+}
+
+@media (max-width: 640px) {
+  .hud-bar {
+    padding: max(6px, env(safe-area-inset-top, 6px)) 8px 6px;
+    gap: 6px;
+  }
+
+  .hud-left,
+  .hud-center,
+  .hud-right {
+    gap: 4px;
+  }
+
+  .hud-pill {
+    display: none;
+  }
+
+  .hud-select {
+    height: 30px;
+    padding: 0 6px;
+    font-size: 0.62rem;
+  }
+
+  .hud-stat {
+    height: 30px;
+    padding: 0 7px;
+    gap: 4px;
+  }
+
+  .hud-stat-label {
+    display: none;
+  }
+
+  .hud-stat-val {
+    font-size: 0.76rem;
+  }
+
+  .btn-hud-icon {
+    width: 30px;
+    height: 30px;
+    font-size: 0.74rem;
+  }
+
+  .btn-hud-sm {
+    height: 30px;
+    padding: 0 8px;
+    font-size: 0.62rem;
+  }
+}

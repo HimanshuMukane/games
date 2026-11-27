@@ -1,0 +1,398 @@
+/* ==========================================================================
+   Math Blocks — Gameplay Layout, 6x6 Grid, Chain Overlay & Animations
+   ========================================================================== */
+
+#screen-play.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  padding:
+    max(10px, env(safe-area-inset-top, 10px))
+    clamp(10px, 2.2vw, 24px)
+    max(10px, env(safe-area-inset-bottom, 10px));
+  gap: clamp(6px, 1.2dvh, 12px);
+}
+
+.play-shell {
+  width: min(100%, 660px);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(6px, 1.2dvh, 12px);
+  min-height: 0;
+}
+
+/* Center Stage wrapping the 6x6 board generously */
+.board-center {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.board-frame {
+  position: relative;
+  /* Scale dynamically to maximize viewport usage while never overflowing HUD/bar */
+  width: min(calc(100vw - 26px), calc(100dvh - 196px), 560px);
+  height: min(calc(100vw - 26px), calc(100dvh - 196px), 560px);
+  aspect-ratio: 1 / 1;
+  padding: clamp(8px, 1.5vw, 13px);
+  border-radius: 16px;
+  background: rgba(12, 21, 40, 0.94);
+  border: 2px solid var(--border-dim);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.55),
+    0 0 50px -16px rgba(45, 212, 191, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+}
+
+.board-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.grid {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: repeat(6, minmax(0, 1fr));
+  gap: clamp(5px, 1.1vw, 9px);
+  padding: clamp(7px, 1.3vw, 11px);
+  border-radius: 12px;
+  background: var(--surface-inset);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* SVG Chain Connector Layer */
+.chain-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+  overflow: visible;
+}
+
+.chain-line-glow {
+  fill: none;
+  stroke: rgba(45, 212, 191, 0.45);
+  stroke-width: 12;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chain-line-core {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.92);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chain-line-over .chain-line-glow {
+  stroke: rgba(251, 113, 133, 0.52);
+}
+
+.chain-line-over .chain-line-core {
+  stroke: #fda4af;
+}
+
+/* Individual Number Block */
+.cell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: clamp(7px, 1.3vw, 11px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.05rem, 3.6vmin, 1.85rem);
+  cursor: pointer;
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  color: #07111e;
+  box-shadow:
+    inset 0 -4px 0 rgba(0, 0, 0, 0.28),
+    inset 0 2px 0 rgba(255, 255, 255, 0.36);
+  transition: transform 0.1s ease, box-shadow 0.12s ease, border-color 0.1s ease, filter 0.1s ease;
+  z-index: 2;
+}
+
+@media (hover: hover) {
+  .cell:hover {
+    transform: scale(1.045);
+    filter: brightness(1.06);
+  }
+}
+
+.cell.is-empty {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border-color: transparent;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+/* Selected Chain State */
+.cell.sel {
+  border-color: #ffffff;
+  transform: scale(0.92);
+  z-index: 5;
+  box-shadow:
+    0 0 18px rgba(255, 255, 255, 0.65),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.28);
+}
+
+.cell.sel.is-head {
+  box-shadow:
+    0 0 22px rgba(45, 212, 191, 0.9),
+    0 0 0 2px #ffffff,
+    inset 0 -4px 0 rgba(0, 0, 0, 0.28);
+}
+
+.cell.sel-over {
+  border-color: #fda4af;
+  box-shadow:
+    0 0 18px rgba(251, 113, 133, 0.8),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.28);
+}
+
+/* Chain Step Order Badge */
+.cell-step {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 3px;
+  border-radius: 999px;
+  background: #07111e;
+  color: #ffffff;
+  border: 1.5px solid #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.56rem;
+  font-weight: 900;
+  line-height: 12px;
+  text-align: center;
+  pointer-events: none;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Keyboard Cursor Ring */
+.cell.cursor {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+  z-index: 6;
+}
+
+.cell.cursor::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: clamp(10px, 1.5vw, 14px);
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 12px rgba(45, 212, 191, 0.7);
+  pointer-events: none;
+}
+
+/* Hint Highlight Pulse */
+.cell.hinted {
+  z-index: 7;
+  animation: hintPulse 0.42s ease-in-out 3 alternate;
+}
+
+@keyframes hintPulse {
+  from {
+    transform: scale(1);
+    box-shadow: 0 0 0 3px var(--gold), 0 0 18px rgba(253, 224, 71, 0.8);
+  }
+  to {
+    transform: scale(1.09);
+    box-shadow: 0 0 0 5px #ffffff, 0 0 28px rgba(56, 189, 248, 0.95);
+  }
+}
+
+/* Refill Pop & Vanish Clear Animations */
+.cell.pop {
+  animation: cellPop 0.32s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@keyframes cellPop {
+  0% {
+    transform: scale(0.32);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.cell.vanish {
+  animation: cellVanish 0.19s ease forwards;
+}
+
+@keyframes cellVanish {
+  to {
+    transform: scale(0.12);
+    opacity: 0;
+  }
+}
+
+/* Floating Score Popup */
+.score-float {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 12;
+  pointer-events: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(7, 17, 30, 0.92);
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: clamp(0.76rem, 1.6vw, 0.96rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+  animation: floatUp 0.72s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -30%) scale(0.75);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -70%) scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -175%) scale(0.95);
+  }
+}
+
+/* Bottom Action & Feedback Bar */
+.play-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  border: 2px solid var(--border-dim);
+  box-shadow: var(--shadow-hard);
+  flex-shrink: 0;
+  min-height: 48px;
+}
+
+.play-msg {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: clamp(0.74rem, 1.05vw, 0.88rem);
+  font-weight: 700;
+  color: #cbd5e1;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.play-msg.is-success {
+  color: var(--emerald);
+}
+
+.play-msg.is-warn {
+  color: var(--danger);
+}
+
+.play-msg.is-hint {
+  color: var(--gold);
+}
+
+.play-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.play-actions .btn {
+  padding: 8px 11px;
+  font-size: 0.72rem;
+}
+
+/* Short Viewport Adjustments */
+@media (max-height: 680px) {
+  .board-frame {
+    width: min(calc(100vw - 24px), calc(100dvh - 166px), 520px);
+    height: min(calc(100vw - 24px), calc(100dvh - 166px), 520px);
+    padding: 7px;
+  }
+
+  .grid {
+    gap: 5px;
+    padding: 6px;
+  }
+
+  .play-bar {
+    padding: 6px 10px;
+    min-height: 42px;
+  }
+}
+
+@media (max-width: 560px) {
+  .board-frame {
+    width: min(calc(100vw - 20px), calc(100dvh - 214px), 480px);
+    height: min(calc(100vw - 20px), calc(100dvh - 214px), 480px);
+    padding: 7px;
+  }
+
+  .cell-step {
+    top: 2px;
+    right: 2px;
+    min-width: 13px;
+    height: 13px;
+    font-size: 0.5rem;
+    line-height: 10px;
+  }
+
+  .play-bar {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 7px 9px;
+  }
+
+  .play-msg {
+    width: 100%;
+    text-align: center;
+  }
+
+  .play-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

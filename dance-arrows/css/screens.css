@@ -1,0 +1,262 @@
+/* ==========================================================================
+   Dance Arrows — Modal Overlays (#screen-pause, #screen-done)
+   ========================================================================== */
+
+.screen-modal.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 3vw, 24px);
+  background: rgba(4, 7, 16, 0.84);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 30;
+}
+
+.modal-card {
+  width: min(94vw, 456px);
+  max-height: 94dvh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(10px, 1.6dvh, 15px);
+  padding: clamp(16px, 2.8dvh, 26px) clamp(18px, 3vw, 26px);
+  background: var(--surface-dark);
+  border: 2px solid var(--border-strong);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-hard-lg);
+  animation: modalPop 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-compact {
+  width: min(92vw, 370px);
+}
+
+.modal-results.is-fail {
+  border-top-color: var(--pink);
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-kicker {
+  font-family: var(--font-display);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.modal-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 1.85rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.modal-subtitle {
+  margin: -4px 0 2px;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+.modal-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+  padding-top: 4px;
+}
+
+.modal-stack .btn-primary {
+  padding: 13px 18px;
+  font-size: 0.9rem;
+}
+
+.modal-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.modal-hint {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-dim);
+  text-transform: uppercase;
+}
+
+/* Victory Banner & Grade */
+.victory-svg-banner {
+  width: min(76vw, 310px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.victory-svg-banner img {
+  width: 100%;
+  height: auto;
+  max-height: clamp(64px, 11dvh, 96px);
+  object-fit: contain;
+  display: block;
+}
+
+.result-tag {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 900;
+  letter-spacing: 0.3em;
+  color: var(--mint);
+  text-transform: uppercase;
+}
+
+.result-tag.fail {
+  color: var(--pink);
+}
+
+.done-mode-tag {
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+  margin-top: -6px;
+}
+
+#grade {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 9.5dvh, 76px);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  background: linear-gradient(180deg, #ffffff, var(--mint));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 22px rgba(124, 255, 178, 0.35));
+}
+
+#grade[data-grade="SS"] {
+  background-image: linear-gradient(180deg, #fff8d6, #ffd166);
+  filter: drop-shadow(0 0 26px rgba(255, 209, 102, 0.52));
+}
+
+#grade[data-grade="S"] {
+  background-image: linear-gradient(180deg, #ffffff, #29c7ff);
+  filter: drop-shadow(0 0 24px rgba(41, 199, 255, 0.45));
+}
+
+#grade[data-grade="A"] {
+  background-image: linear-gradient(180deg, #ffffff, #7cffb2);
+}
+
+#grade[data-grade="B"] {
+  background-image: linear-gradient(180deg, #ffffff, #a9c7ff);
+  filter: drop-shadow(0 0 20px rgba(169, 199, 255, 0.3));
+}
+
+#grade[data-grade="C"] {
+  background-image: linear-gradient(180deg, #ffffff, #ffd166);
+  filter: drop-shadow(0 0 20px rgba(255, 209, 102, 0.3));
+}
+
+#grade[data-grade="D"] {
+  background-image: linear-gradient(180deg, #ffe6d6, #ff9f6b);
+  filter: drop-shadow(0 0 20px rgba(255, 159, 107, 0.3));
+}
+
+#grade[data-grade="F"] {
+  background-image: linear-gradient(180deg, #ffd0dc, #ff5d8f);
+  filter: drop-shadow(0 0 22px rgba(255, 93, 143, 0.42));
+}
+
+.new-record-badge {
+  padding: 3px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 209, 102, 0.15);
+  border: 1.5px solid var(--gold);
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 20px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-inset);
+  border: 1.5px solid rgba(148, 163, 184, 0.22);
+  font-size: 0.76rem;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px dashed rgba(60, 80, 120, 0.35);
+  padding-bottom: 4px;
+}
+
+.stat-row span {
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+}
+
+.stat-row b {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding-top: 6px;
+}
+
+.modal-actions-split .btn {
+  flex: 1;
+}
+
+@media (max-height: 620px) {
+  .victory-svg-banner {
+    display: none;
+  }
+}

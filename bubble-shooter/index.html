@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Bubble Shooter</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Orbitron:wght@600;800;900&display=swap" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/hud.css" />
+  <link rel="stylesheet" href="css/game.css" />
+  <link rel="stylesheet" href="css/screens.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- HOME SCREEN (100dvh, zero scroll, mode chooser) -->
+    <section id="screen-home" class="screen active" aria-label="Home">
+      <header class="home-header">
+        <div class="home-brand">
+          <img class="home-emblem" src="assets/ui/emblem.svg" alt="Bubble Shooter Emblem" />
+          <div class="home-brand-text">
+            <span class="world-kicker">ORBITAL HEX ARCADE</span>
+            <h1 class="home-title">BUBBLE SHOOTER</h1>
+          </div>
+        </div>
+
+        <div class="home-header-actions">
+          <button id="btn-home-mute" class="btn btn-secondary btn-sm btn-sound" type="button" aria-pressed="false">SOUND: ON</button>
+        </div>
+      </header>
+
+      <main class="home-stage">
+        <div class="mode-grid">
+          <!-- Classic Mode Card -->
+          <article id="card-classic" class="mode-card mode-classic selected" aria-pressed="true">
+            <div class="mode-card-top">
+              <div class="mode-card-head">
+                <span class="mode-badge">ORIGINAL</span>
+                <span class="mode-key-tag">[1]</span>
+              </div>
+              <h2 class="mode-name">CLASSIC</h2>
+              <p class="mode-meta">BEST SCORE: <strong id="home-best-classic">0</strong></p>
+            </div>
+
+            <div class="mode-card-visual">
+              <img class="mode-art" src="assets/ui/mode-classic.svg" alt="Classic Hex Bubble Mode" />
+              <p class="mode-desc">Precision hex-grid shooting. Match 3+ bubbles to pop clusters and drop floating chains.</p>
+            </div>
+
+            <div class="mode-actions">
+              <button id="btn-start-classic" class="btn btn-primary" type="button">PLAY CLASSIC ▶</button>
+            </div>
+          </article>
+
+          <!-- Pocket Swap Mode Card -->
+          <article id="card-swap" class="mode-card mode-swap" aria-pressed="false">
+            <div class="mode-card-top">
+              <div class="mode-card-head">
+                <span class="mode-badge badge-swap">ARCADE+</span>
+                <span class="mode-key-tag">[2]</span>
+              </div>
+              <h2 class="mode-name">POCKET SWAP</h2>
+              <p class="mode-meta">BEST SCORE: <strong id="home-best-swap">0</strong></p>
+            </div>
+
+            <div class="mode-card-visual">
+              <img class="mode-art" src="assets/ui/mode-swap.svg" alt="Pocket Swap Mode" />
+              <p class="mode-desc">Swap your current and next bubble once per shot for tactical bank shots and mega drops.</p>
+            </div>
+
+            <div class="mode-actions">
+              <button id="btn-start-swap" class="btn btn-swap-accent" type="button">PLAY POCKET SWAP ▶</button>
+            </div>
+          </article>
+        </div>
+      </main>
+
+      <footer class="home-footer">
+        <p class="control-hint">
+          <strong>AIM:</strong> MOUSE / DRAG / ← → (SHIFT SLOW) &middot;
+          <strong>FIRE:</strong> L-CLICK / RELEASE / ENTER / ↑ &middot;
+          <strong>SWAP:</strong> R-CLICK / WHEEL / SPACE
+        </p>
+        <span class="home-kb-hint">1 / 2 OR ← → TO PICK &middot; ENTER TO START</span>
+      </footer>
+    </section>
+
+    <!-- GAMEPLAY SCREEN (Top HUD strictly above responsive 3:4 canvas) -->
+    <section id="screen-game" class="screen" aria-label="Bubble Shooter Board">
+      <header id="hud-game" aria-label="Gameplay HUD">
+        <div class="hud-group hud-left">
+          <span id="hud-mode-tag" class="hud-pill hud-mode-tag">CLASSIC</span>
+          <div class="hud-stat">
+            <span class="hud-stat-label">SCORE</span>
+            <span id="hud-score" class="hud-stat-val">0</span>
+          </div>
+          <div class="hud-stat hud-stat-best">
+            <span class="hud-stat-label">BEST</span>
+            <span id="hud-best" class="hud-stat-val">0</span>
+          </div>
+        </div>
+
+        <div class="hud-group hud-center">
+          <div id="hud-drop-box" class="hud-drop-box" title="Misses before ceiling row drops">
+            <span class="hud-drop-label">DROP IN</span>
+            <div id="hud-drop-pips" class="hud-drop-pips" aria-hidden="true">
+              <span class="drop-pip active"></span>
+              <span class="drop-pip active"></span>
+              <span class="drop-pip active"></span>
+              <span class="drop-pip active"></span>
+              <span class="drop-pip active"></span>
+            </div>
+            <span id="hud-drop-count" class="hud-drop-count">5</span>
+          </div>
+
+          <button id="btn-hud-swap" class="btn btn-hud-swap is-ready" type="button" style="display:none" title="Swap current &amp; next bubble (Space / Right-click / Wheel)">⇄ SWAP [SPACE]</button>
+        </div>
+
+        <div class="hud-group hud-right">
+          <button id="btn-hud-mute" class="btn btn-secondary btn-hud btn-hud-icon btn-sound" type="button" title="Mute Sound (M)" aria-label="Toggle Sound" aria-pressed="false">🔊</button>
+          <button id="btn-hud-restart" class="btn btn-secondary btn-hud" type="button" title="Restart (R)">RESTART</button>
+          <button id="btn-hud-pause" class="btn btn-secondary btn-hud btn-hud-icon" type="button" title="Pause (P / Esc)" aria-label="Pause Game">❚❚</button>
+          <button id="btn-hud-home" class="btn btn-ghost btn-hud" type="button" title="Mode Select">HOME</button>
+        </div>
+      </header>
+
+      <main id="stage-wrap" class="stage-wrap">
+        <div class="canvas-frame">
+          <canvas id="game" width="480" height="640"></canvas>
+        </div>
+      </main>
+
+      <footer class="game-controls-bar">
+        <span id="game-controls-hint">AIM: <strong>MOUSE / DRAG / ← →</strong> (SHIFT SLOW) &middot; FIRE: <strong>CLICK / SPACE / ENTER / ↑</strong></span>
+      </footer>
+    </section>
+
+    <!-- PAUSE OVERLAY -->
+    <section id="screen-pause" class="screen-modal" aria-label="Paused">
+      <div class="modal-card modal-compact">
+        <span class="modal-kicker">ORBIT SUSPENDED</span>
+        <h2 class="modal-title">PAUSED</h2>
+        <p class="modal-subtitle">Press P or Esc to resume firing.</p>
+        <div class="modal-stack">
+          <button id="btn-pause-resume" class="btn btn-primary" type="button">RESUME ▶</button>
+          <button id="btn-pause-restart" class="btn btn-secondary" type="button">RESTART (R)</button>
+          <button id="btn-pause-home" class="btn btn-ghost" type="button">MODE SELECT</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME OVER OVERLAY -->
+    <section id="screen-gameover" class="screen-modal" aria-label="Game Over">
+      <div class="modal-card">
+        <div class="modal-banner">
+          <img src="assets/ui/victory.svg" alt="Bubble Shooter Results Crest" />
+        </div>
+        <span id="over-kicker" class="modal-kicker kicker-danger">DANGER LINE BREACHED</span>
+        <h2 class="modal-title">GAME OVER</h2>
+        <span class="new-best-pill">★ NEW HIGH SCORE ★</span>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">SCORE</span>
+            <strong id="over-score" class="stat-val">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">BEST</span>
+            <strong id="over-best" class="stat-val">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">POPPED</span>
+            <strong id="over-popped" class="stat-val">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">DROPPED</span>
+            <strong id="over-dropped" class="stat-val">0</strong>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-over-home" class="btn btn-ghost" type="button">MODE SELECT</button>
+          <button id="btn-over-retry" class="btn btn-primary" type="button">PLAY AGAIN ▶</button>
+        </div>
+        <p class="modal-hint">ENTER / SPACE TO PLAY AGAIN &middot; R TO RESTART</p>
+      </div>
+    </section>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- Scripts in exact dependency order -->
+  <script src="js/config/modes.js"></script>
+  <script src="js/services/storage.js"></script>
+  <script src="js/services/audio.js"></script>
+  <script src="js/game/bubble-shooter.js"></script>
+  <script src="js/ui/screen-manager.js"></script>
+  <script src="js/ui/home-ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

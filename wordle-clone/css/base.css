@@ -1,0 +1,264 @@
+/* ==========================================================================
+   Wordle Clone — Base Reset, Dark Emerald/Slate Tokens & Shared Components
+   ========================================================================== */
+
+:root {
+  --emerald: #4ecb71;
+  --emerald-deep: #2e8a4c;
+  --emerald-bright: #5ee388;
+  --emerald-glow: rgba(78, 203, 113, 0.34);
+  --emerald-soft: rgba(78, 203, 113, 0.14);
+
+  --gold: #eacc5e;
+  --gold-mid: #d9b73f;
+  --gold-deep: #a8871f;
+  --gold-glow: rgba(234, 204, 94, 0.32);
+  --gold-soft: rgba(234, 204, 94, 0.14);
+
+  --danger: #fb7185;
+  --danger-soft: rgba(251, 113, 133, 0.14);
+
+  --surface-inset: #080c18;
+  --surface-dark: #0c1220;
+  --surface-card: #111a2e;
+  --surface-elevated: #17233d;
+  --panel: rgba(12, 18, 34, 0.92);
+  --panel-strong: #0a1020;
+
+  --tile-border: #2e3554;
+  --tile-filled-border: #606aa8;
+  --absent-bg: #22263d;
+  --absent-border: #313756;
+  --absent-ink: #727b9e;
+
+  --border-dim: rgba(148, 163, 184, 0.24);
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(226, 232, 240, 0.48);
+
+  --ink: #f1f5f9;
+  --ink-muted: #8b98b8;
+
+  --radius-lg: 12px;
+  --radius-md: 8px;
+  --radius-sm: 6px;
+
+  --shadow-hard: 3px 3px 0 #03050c;
+  --shadow-hard-lg: 5px 5px 0 #03050c;
+
+  --font-display: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 75% 46% at 50% -6%, rgba(62, 158, 87, 0.22) 0%, transparent 62%),
+    radial-gradient(ellipse 46% 36% at 88% 104%, rgba(181, 159, 59, 0.14) 0%, transparent 56%),
+    linear-gradient(160deg, #0b1120 0%, #101a2e 52%, #090d19 100%);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* Shared Screen Stack */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: none;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* Shared Arcade Geometric Buttons */
+.btn {
+  appearance: none;
+  border: 2px solid var(--border-dim);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.84rem;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-hard);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition:
+    transform 0.1s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.1s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.12s ease,
+    border-color 0.12s ease,
+    filter 0.12s ease,
+    color 0.12s ease;
+}
+
+.btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .btn:hover:not(:disabled) {
+    transform: translate(-1px, -1px);
+    border-color: var(--border-strong);
+    box-shadow: 4px 4px 0 #03050c;
+  }
+}
+
+.btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #03050c;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-sm {
+  padding: 7px 12px;
+  font-size: 0.74rem;
+  border-radius: var(--radius-sm);
+}
+
+.btn-primary {
+  background: linear-gradient(155deg, var(--emerald), var(--emerald-deep));
+  border-color: var(--emerald-bright);
+  color: #ffffff;
+  font-weight: 900;
+  box-shadow: 3px 3px 0 #03050c, 0 0 18px rgba(62, 158, 87, 0.28);
+}
+
+@media (hover: hover) {
+  .btn-primary:hover:not(:disabled) {
+    filter: brightness(1.1);
+    border-color: #bbf7d0;
+    box-shadow: 4px 4px 0 #03050c, 0 0 22px rgba(78, 203, 113, 0.42);
+  }
+}
+
+.btn-gold {
+  background: linear-gradient(155deg, var(--gold), var(--gold-deep));
+  border-color: #fef08a;
+  color: #140f02;
+  font-weight: 900;
+  box-shadow: 3px 3px 0 #03050c, 0 0 18px rgba(234, 204, 94, 0.25);
+}
+
+@media (hover: hover) {
+  .btn-gold:hover:not(:disabled) {
+    filter: brightness(1.08);
+    border-color: #ffffff;
+    box-shadow: 4px 4px 0 #03050c, 0 0 22px rgba(234, 204, 94, 0.4);
+  }
+}
+
+.btn-secondary {
+  background: var(--surface-card);
+  border-color: var(--border-dim);
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .btn-secondary:hover:not(:disabled) {
+    background: var(--surface-elevated);
+    border-color: var(--emerald);
+  }
+}
+
+.btn-ghost {
+  background: var(--surface-inset);
+  border-color: rgba(148, 163, 184, 0.22);
+  color: var(--ink-muted);
+  box-shadow: 2px 2px 0 #03050c;
+}
+
+@media (hover: hover) {
+  .btn-ghost:hover:not(:disabled) {
+    color: var(--ink);
+    border-color: var(--border-strong);
+    background: var(--surface-card);
+  }
+}
+
+.btn-muted-active {
+  border-color: var(--danger);
+  color: #fda4af;
+  background: rgba(251, 113, 133, 0.12);
+}
+
+/* Toast Notification */
+#toast {
+  position: fixed;
+  top: max(62px, calc(env(safe-area-inset-top, 10px) + 52px));
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  z-index: 90;
+  background: #eef2ff;
+  color: #0e1426;
+  border: 2px solid #ffffff;
+  font-weight: 800;
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+  padding: 10px 18px;
+  border-radius: 10px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  max-width: min(92vw, 420px);
+  text-align: center;
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Confetti Particles */
+.cf {
+  position: fixed;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  z-index: 80;
+  pointer-events: none;
+}

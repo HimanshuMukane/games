@@ -1,0 +1,255 @@
+/* ==========================================================================
+   Color Match Rush — Base Reset, Stroop Arcade Tokens & Shared Components
+   ========================================================================== */
+
+:root {
+  --accent: #38bdf8;
+  --accent-indigo: #818cf8;
+  --accent-violet: #c084fc;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --gold: #fde047;
+  --amber: #fdba74;
+  --emerald: #4ade80;
+  --emerald-deep: #16a34a;
+  --danger: #f87171;
+  --danger-deep: #dc2626;
+
+  --bg-deep: #090e1c;
+  --bg-navy: #0f172a;
+  --surface-inset: #070b18;
+  --surface-dark: #0b1120;
+  --surface-card: #111a33;
+  --surface-elevated: #192547;
+  --panel: rgba(11, 17, 32, 0.9);
+  --panel-strong: #080d1b;
+
+  --border-dim: rgba(125, 211, 252, 0.22);
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(125, 211, 252, 0.56);
+
+  --ink: #f8fafc;
+  --ink-muted: #94a3b8;
+  --ink-dim: #64748b;
+
+  --radius-xl: 18px;
+  --radius-lg: 12px;
+  --radius-md: 8px;
+  --radius-sm: 6px;
+
+  --shadow-hard: 3px 3px 0 #030612;
+  --shadow-hard-lg: 5px 5px 0 #030612;
+  --shadow-glow-blue: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 56px -18px rgba(56, 189, 248, 0.28);
+
+  --font-display: 'Orbitron', 'Chakra Petch', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Chakra Petch', system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100vw;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  background:
+    radial-gradient(950px 640px at 50% -10%, rgba(37, 99, 235, 0.34), transparent 62%),
+    radial-gradient(760px 540px at 90% 112%, rgba(99, 102, 241, 0.28), transparent 62%),
+    radial-gradient(560px 420px at 10% 95%, rgba(56, 189, 248, 0.14), transparent 60%),
+    var(--bg-navy);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* Subtle arcade grid backdrop */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(125, 211, 252, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 211, 252, 0.035) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(ellipse at 50% 45%, #000 35%, transparent 90%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000 35%, transparent 90%);
+}
+
+/* Screen Stack */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: none;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* Shared Arcade Geometric Buttons */
+.btn {
+  appearance: none;
+  border: 2px solid var(--border-dim);
+  border-radius: var(--radius-md);
+  padding: 10px 18px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.84rem;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-hard);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition:
+    transform 0.1s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.1s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.12s ease,
+    border-color 0.12s ease,
+    color 0.12s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  border-color: var(--border-strong);
+  box-shadow: 4px 4px 0 #030612;
+}
+
+.btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #030612;
+}
+
+.btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.btn-sm {
+  padding: 7px 12px;
+  font-size: 0.72rem;
+  border-radius: var(--radius-sm);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #38bdf8, #818cf8);
+  border-color: #e0f2fe;
+  color: #060b18;
+  font-weight: 900;
+  box-shadow: 3px 3px 0 #030612, 0 8px 24px -8px rgba(56, 189, 248, 0.55);
+}
+
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+  border-color: #ffffff;
+  box-shadow: 4px 4px 0 #030612, 0 10px 28px -8px rgba(56, 189, 248, 0.7);
+}
+
+.btn-violet {
+  background: linear-gradient(135deg, #c084fc, #6366f1);
+  border-color: #f3e8ff;
+  color: #080518;
+  font-weight: 900;
+  box-shadow: 3px 3px 0 #030612, 0 8px 24px -8px rgba(192, 132, 252, 0.55);
+}
+
+.btn-violet:hover:not(:disabled) {
+  filter: brightness(1.08);
+  border-color: #ffffff;
+  box-shadow: 4px 4px 0 #030612, 0 10px 28px -8px rgba(192, 132, 252, 0.7);
+}
+
+.btn-secondary {
+  background: var(--surface-card);
+  border-color: var(--border-dim);
+  color: var(--ink);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-elevated);
+  border-color: var(--accent);
+}
+
+.btn-ghost {
+  background: var(--surface-inset);
+  border-color: rgba(148, 163, 184, 0.24);
+  color: var(--ink-muted);
+  box-shadow: 2px 2px 0 #030612;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  color: var(--ink);
+  border-color: var(--border-strong);
+  background: var(--surface-card);
+  box-shadow: 3px 3px 0 #030612;
+}
+
+.btn-sound {
+  background: var(--panel);
+  border: 2px solid var(--border-dim);
+  color: var(--ink);
+  min-width: 112px;
+}
+
+.btn-sound.is-muted {
+  border-color: rgba(248, 113, 113, 0.55);
+  color: #fda4af;
+}
+
+/* Toast Notification Bar */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom, 18px));
+  transform: translate(-50%, 16px);
+  z-index: 100;
+  padding: 9px 18px;
+  border-radius: var(--radius-md);
+  background: var(--panel-strong);
+  border: 2px solid var(--accent);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: 3px 3px 0 var(--accent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  max-width: min(90vw, 440px);
+  text-align: center;
+}
+
+.toast.show,
+.toast.active {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

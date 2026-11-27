@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0d1a" />
+  <title>Piano Tiles</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Orbitron:wght@600;800;900&display=swap" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/hud.css" />
+  <link rel="stylesheet" href="css/game.css" />
+  <link rel="stylesheet" href="css/screens.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="bg-backdrop" aria-hidden="true"></div>
+
+    <!-- HOME SCREEN (100dvh, zero scroll) -->
+    <section id="screen-home" class="screen active" aria-label="Home">
+      <header class="home-header">
+        <div class="home-brand">
+          <img class="brand-emblem" src="assets/ui/emblem.svg" alt="Piano Tiles Emblem" />
+          <div class="brand-text">
+            <span class="world-kicker">NEON RHYTHM ARCADE</span>
+            <h1 class="home-title">PIANO TILES</h1>
+          </div>
+        </div>
+
+        <div class="home-top-right">
+          <div class="stat-pill" aria-label="Overall Best Score">
+            <span class="stat-pill-label">TOP RECORD</span>
+            <span id="home-overall-best" class="stat-pill-val">0</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="home-stage">
+        <div class="mode-grid">
+          <!-- Classic Mode Card -->
+          <article id="card-classic" class="mode-card mode-classic is-selected">
+            <div class="mode-card-top">
+              <div class="mode-top-row">
+                <span class="mode-badge">STANDARD</span>
+                <span class="mode-key-tag">KEY 1</span>
+              </div>
+              <h2 class="mode-name">CLASSIC</h2>
+              <p class="mode-meta">
+                <span>BEST: <strong id="home-best-classic">0</strong></span>
+                <span>MAX COMBO: <strong id="home-combo-classic">0x</strong></span>
+              </p>
+            </div>
+
+            <div class="mode-card-visual">
+              <div class="mini-tiles" aria-hidden="true">
+                <span class="mini-tile"></span>
+                <span class="mini-tile"></span>
+                <span class="mini-tile"></span>
+              </div>
+              <p class="mode-desc">Accelerating solid tiles. Hit every glowing note before it passes the bottom.</p>
+            </div>
+
+            <div class="mode-actions">
+              <button id="btn-start-classic" class="btn btn-primary" type="button">PLAY CLASSIC ▶</button>
+            </div>
+          </article>
+
+          <!-- Offbeat Mode Card -->
+          <article id="card-offbeat" class="mode-card mode-offbeat">
+            <div class="mode-card-top">
+              <div class="mode-top-row">
+                <span class="mode-badge badge-offbeat">ARCADE+</span>
+                <span class="mode-key-tag">KEY 2</span>
+              </div>
+              <h2 class="mode-name">OFFBEAT</h2>
+              <p class="mode-meta">
+                <span>BEST: <strong id="home-best-offbeat">0</strong></span>
+                <span>MAX COMBO: <strong id="home-combo-offbeat">0x</strong></span>
+              </p>
+            </div>
+
+            <div class="mode-card-visual">
+              <div class="mini-tiles" aria-hidden="true">
+                <span class="mini-tile"></span>
+                <span class="mini-tile mini-rest">REST</span>
+                <span class="mini-tile"></span>
+              </div>
+              <p class="mode-desc">Outlined REST decoy tiles drop between notes. Let rests pass untouched!</p>
+            </div>
+
+            <div class="mode-actions">
+              <button id="btn-start-offbeat" class="btn btn-violet" type="button">PLAY OFFBEAT ▶</button>
+            </div>
+          </article>
+        </div>
+      </main>
+
+      <footer class="home-footer">
+        <div class="footer-chip">
+          <span id="home-mode-dot" class="chip-dot" aria-hidden="true"></span>
+          <span id="home-mode-label" class="footer-mode-label">SELECTED: CLASSIC</span>
+        </div>
+
+        <p class="control-hint">D F J K · 1 2 3 4 · ARROWS · CLICK/TAP LANES · ENTER START · M MUTE</p>
+
+        <div class="footer-actions">
+          <button id="btn-home-mute" class="btn btn-ghost btn-sm" type="button" aria-pressed="false">SOUND: ON</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- GAMEPLAY SCREEN -->
+    <section id="screen-game" class="screen" aria-label="Gameplay">
+      <header id="hud-game" aria-label="Gameplay HUD">
+        <div class="hud-left">
+          <button id="btn-hud-home" class="btn btn-hud-icon" type="button" title="Mode Select">HOME</button>
+          <span id="hud-mode" class="hud-pill">CLASSIC</span>
+        </div>
+
+        <div class="hud-center">
+          <span id="hud-score" class="hud-score">0</span>
+          <span id="hud-combo" class="hud-combo-badge">x0</span>
+        </div>
+
+        <div class="hud-right">
+          <div class="hud-stat">
+            <span class="hud-stat-label">BEST</span>
+            <span id="hud-best" class="hud-stat-val">0</span>
+          </div>
+          <button id="btn-hud-mute" class="btn btn-hud-icon" type="button" title="Mute (M)" aria-label="Toggle Sound">🔊</button>
+          <button id="btn-hud-restart" class="btn btn-hud-icon" type="button" title="Restart (R)" aria-label="Restart Run">↻</button>
+          <button id="btn-hud-pause" class="btn btn-hud-icon" type="button" title="Pause (P / Esc)" aria-label="Pause Game">❚❚</button>
+        </div>
+      </header>
+
+      <main class="playfield-shell">
+        <div class="cabinet">
+          <div id="board" aria-label="Piano Tiles Playfield">
+            <div class="lane-divider" style="left: 25%"></div>
+            <div class="lane-divider" style="left: 50%"></div>
+            <div class="lane-divider" style="left: 75%"></div>
+            <div class="lane-flash" style="left: 0; width: 25%"></div>
+            <div class="lane-flash" style="left: 25%; width: 25%"></div>
+            <div class="lane-flash" style="left: 50%; width: 25%"></div>
+            <div class="lane-flash" style="left: 75%; width: 25%"></div>
+            <canvas id="fx-canvas" aria-hidden="true"></canvas>
+          </div>
+
+          <div id="key-guides" class="key-guides" aria-label="Lane Key Controls">
+            <button class="key-guide" type="button" data-lane="0"><span>D</span><span class="key-guide-alt">1 / ←</span></button>
+            <button class="key-guide" type="button" data-lane="1"><span>F</span><span class="key-guide-alt">2 / ↓</span></button>
+            <button class="key-guide" type="button" data-lane="2"><span>J</span><span class="key-guide-alt">3 / ↑</span></button>
+            <button class="key-guide" type="button" data-lane="3"><span>K</span><span class="key-guide-alt">4 / →</span></button>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <!-- PAUSE MODAL -->
+    <section id="screen-pause" class="screen screen-modal" aria-label="Paused">
+      <div class="modal-card modal-compact">
+        <span class="modal-kicker">TEMPO SUSPENDED</span>
+        <h2 class="modal-title">PAUSED</h2>
+        <div class="modal-stack">
+          <button id="btn-pause-resume" class="btn btn-primary" type="button">RESUME</button>
+          <button id="btn-pause-restart" class="btn btn-secondary" type="button">RESTART (R)</button>
+          <button id="btn-pause-home" class="btn btn-ghost" type="button">HOME</button>
+        </div>
+        <p class="modal-hint">P / ESC / SPACE TO RESUME</p>
+      </div>
+    </section>
+
+    <!-- GAME OVER MODAL -->
+    <section id="screen-gameover" class="screen screen-modal" aria-label="Game Over">
+      <div class="modal-card">
+        <div class="victory-banner">
+          <img src="assets/ui/victory.svg" alt="New Record Crest" />
+        </div>
+        <span id="go-kicker" class="modal-kicker kicker-danger">RUN ENDED</span>
+        <h2 class="modal-title">GAME OVER</h2>
+        <span class="new-best-badge">★ NEW RECORD! ★</span>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">SCORE</span>
+            <strong id="go-score" class="stat-val">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">BEST</span>
+            <strong id="go-best" class="stat-val">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">MAX COMBO</span>
+            <strong id="go-combo" class="stat-val">0x</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">PEAK TEMPO</span>
+            <strong id="go-speed" class="stat-val">1.00x</strong>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-go-restart" class="btn btn-primary" type="button">PLAY AGAIN</button>
+          <button id="btn-go-home" class="btn btn-ghost" type="button">HOME</button>
+        </div>
+        <p class="modal-hint">SPACE / ENTER / R TO RESTART · ESC FOR HOME</p>
+      </div>
+    </section>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/config/modes.js"></script>
+  <script src="js/services/storage.js"></script>
+  <script src="js/services/audio.js"></script>
+  <script src="js/ui/screen-manager.js"></script>
+  <script src="js/ui/home-ui.js"></script>
+  <script src="js/game/piano-tiles.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

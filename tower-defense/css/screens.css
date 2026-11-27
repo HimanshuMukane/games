@@ -1,0 +1,188 @@
+/* ==========================================================================
+   Tower Defense — Modal Overlays (Pause, Victory / Defeat)
+   ========================================================================== */
+
+.screen-modal.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(14px, 3vw, 24px);
+  background: rgba(4, 7, 16, 0.8);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  z-index: 30;
+}
+
+.modal-card {
+  width: min(92vw, 460px);
+  max-height: 92dvh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: clamp(20px, 3vw, 28px);
+  background: var(--surface-dark);
+  border: 2px solid var(--border-strong);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-hard-lg);
+  animation: modalPop 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-compact {
+  width: min(90vw, 350px);
+}
+
+.modal-end.is-victory {
+  border-top-color: var(--gold);
+}
+
+.modal-end.is-defeat {
+  border-top-color: var(--danger);
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.end-svg-banner {
+  width: min(82vw, 340px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.end-svg-banner img {
+  width: 100%;
+  height: auto;
+  max-height: 124px;
+  object-fit: contain;
+  display: block;
+}
+
+.modal-kicker {
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.modal-end.is-victory .modal-kicker {
+  color: var(--gold);
+}
+
+.modal-end.is-defeat .modal-kicker {
+  color: var(--danger);
+}
+
+.modal-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.38rem, 3vw, 1.9rem);
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.modal-subtitle {
+  margin: -6px 0 0;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+
+.record-pill {
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--gold-soft);
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+}
+
+.modal-stack {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding-top: 4px;
+}
+
+.modal-stack .btn {
+  width: 100%;
+}
+
+.stats-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.stat-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-inset);
+  border: 2px solid rgba(148, 163, 184, 0.25);
+  box-shadow: inset 2px 2px 0 rgba(2, 5, 12, 0.7);
+}
+
+.stat-label {
+  font-family: var(--font-display);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.stat-val {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.modal-actions {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 2px solid var(--border-subtle);
+}
+
+.modal-actions-split .btn {
+  flex: 1;
+}
+
+@media (max-width: 420px) {
+  .modal-actions-split {
+    flex-direction: column-reverse;
+  }
+
+  .modal-actions-split .btn {
+    width: 100%;
+  }
+}

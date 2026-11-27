@@ -1,0 +1,191 @@
+/* ==========================================================================
+   Chain Reaction — In-Game Top HUD & Target Meter
+   ========================================================================== */
+
+.game-header {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1dvh, 10px);
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  flex-shrink: 0;
+}
+
+.hud-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.hud-left,
+.hud-right {
+  display: flex;
+  align-items: center;
+  gap: clamp(5px, 0.8vw, 8px);
+  min-width: 0;
+}
+
+.hud-mode-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  border: 2px solid var(--cool);
+  box-shadow: 2px 2px 0 #02050d;
+  font-family: var(--font-display);
+  font-size: clamp(0.56rem, 0.8vw, 0.66rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cool);
+  white-space: nowrap;
+}
+
+.hud-mode-pill.is-chambers {
+  border-color: var(--warm);
+  color: var(--warm);
+}
+
+.hud-stats {
+  display: flex;
+  align-items: center;
+  gap: clamp(5px, 0.8vw, 8px);
+  flex-wrap: wrap;
+}
+
+.hud-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: clamp(56px, 6.5vw, 78px);
+  height: 36px;
+  padding: 2px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  border: 2px solid var(--line-strong);
+  box-shadow: 2px 2px 0 #02050d;
+}
+
+.hud-stat b {
+  font-family: var(--font-display);
+  font-size: clamp(0.76rem, 1.1vw, 0.92rem);
+  font-weight: 900;
+  line-height: 1.05;
+  color: #ffffff;
+}
+
+.hud-stat span {
+  font-family: var(--font-display);
+  font-size: 0.52rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--txt-muted);
+  text-transform: uppercase;
+}
+
+.hud-stat-moves.is-low {
+  border-color: var(--hot);
+}
+
+.hud-stat-moves.is-low b {
+  color: var(--hot);
+}
+
+.btn-hud {
+  height: 36px;
+  padding: 0 10px;
+  font-size: 0.68rem;
+  border-radius: var(--radius-sm);
+}
+
+.btn-hud-icon {
+  width: 36px;
+  padding: 0;
+  font-size: 0.85rem;
+}
+
+/* Target Progress Line */
+.target-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 12px;
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  border: 2px solid var(--line);
+  box-shadow: 2px 2px 0 #02050d;
+}
+
+.target-label,
+.target-score {
+  font-family: var(--font-display);
+  font-size: clamp(0.62rem, 0.9vw, 0.74rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.target-label {
+  color: var(--txt-muted);
+}
+
+.target-score {
+  color: var(--cool);
+  min-width: 48px;
+  text-align: right;
+}
+
+.target-bar-wrap {
+  flex: 1;
+  height: 9px;
+  background: var(--surface-inset);
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.target-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #1b7fbf, var(--cool));
+  box-shadow: 0 0 12px rgba(63, 217, 255, 0.8);
+  transition: width 0.24s ease;
+}
+
+.target-bar-fill.is-complete {
+  background: linear-gradient(90deg, #10b981, #34d399);
+  box-shadow: 0 0 14px rgba(52, 211, 153, 0.85);
+}
+
+@media (max-width: 720px) {
+  .hud-mode-pill {
+    display: none;
+  }
+
+  .hud-stat {
+    min-width: 48px;
+    padding: 2px 6px;
+    height: 32px;
+  }
+
+  .btn-hud {
+    height: 32px;
+    padding: 0 8px;
+    font-size: 0.62rem;
+  }
+
+  .btn-hud-icon {
+    width: 32px;
+  }
+
+  .hud-stat-best,
+  .hud-stat-chain {
+    display: none;
+  }
+}

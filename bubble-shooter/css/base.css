@@ -1,0 +1,260 @@
+/* ==========================================================================
+   Bubble Shooter — Base Reset, Deep Space Neon Tokens & Shared Components
+   ========================================================================== */
+
+:root {
+  --accent: #38bdf8;
+  --accent-2: #a855f7;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --swap-soft: rgba(168, 85, 247, 0.16);
+  --gold: #fbbf24;
+  --emerald: #34d399;
+  --danger: #fb7185;
+
+  --surface-inset: #060914;
+  --surface-dark: #090e1c;
+  --surface-card: #0e1528;
+  --surface-elevated: #16203a;
+  --panel: rgba(9, 14, 28, 0.92);
+  --panel-strong: #070a16;
+
+  --border-dim: rgba(148, 163, 184, 0.3);
+  --border-subtle: rgba(148, 163, 184, 0.18);
+  --border-strong: rgba(226, 232, 240, 0.56);
+
+  --ink: #f8fafc;
+  --ink-muted: #94a3b8;
+
+  --radius-lg: 6px;
+  --radius-md: 4px;
+  --radius-sm: 4px;
+
+  --shadow-hard: 3px 3px 0 #02040a;
+  --shadow-hard-lg: 4px 4px 0 #02040a;
+  --shadow-hard-accent: 3px 3px 0 var(--accent);
+  --shadow-hard-swap: 3px 3px 0 var(--accent-2);
+  --shadow-hard-gold: 3px 3px 0 var(--gold);
+
+  --font-display: 'Orbitron', 'Chakra Petch', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'Chakra Petch', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100vw;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 15%, rgba(56, 189, 248, 0.12) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 85%, rgba(168, 85, 247, 0.12) 0%, transparent 50%),
+    #040714;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* Subtle cosmic grid backdrop */
+#app::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Shared Screen Stack */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: none;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* Shared Arcade Geometric Buttons */
+.btn {
+  appearance: none;
+  border: 2px solid var(--border-dim);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-hard);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition:
+    transform 0.1s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.1s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.12s ease,
+    border-color 0.12s ease,
+    color 0.12s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  border-color: var(--border-strong);
+  box-shadow: 4px 4px 0 #02040a;
+}
+
+.btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #02040a;
+}
+
+.btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.btn-sm {
+  padding: 7px 12px;
+  font-size: 0.72rem;
+  border-radius: var(--radius-sm);
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: #ffffff;
+  color: #040714;
+  font-weight: 900;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #67d2fc;
+  border-color: #ffffff;
+  box-shadow: 5px 5px 0 #02040a;
+}
+
+.btn-swap-accent {
+  background: var(--accent-2);
+  border-color: #ffffff;
+  color: #ffffff;
+  font-weight: 900;
+}
+
+.btn-swap-accent:hover:not(:disabled) {
+  background: #ba75f9;
+  border-color: #ffffff;
+  box-shadow: 5px 5px 0 #02040a;
+}
+
+.btn-secondary {
+  background: var(--surface-card);
+  border-color: var(--border-dim);
+  color: var(--ink);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-elevated);
+  border-color: var(--accent);
+}
+
+.btn-ghost {
+  background: var(--surface-inset);
+  border-color: rgba(148, 163, 184, 0.24);
+  color: var(--ink-muted);
+  box-shadow: 2px 2px 0 #02040a;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  color: var(--ink);
+  border-color: var(--border-strong);
+  background: var(--surface-card);
+  box-shadow: 3px 3px 0 #02040a;
+}
+
+.btn-gold {
+  background: var(--gold);
+  border-color: #fef3c7;
+  color: #140b00;
+  font-weight: 900;
+}
+
+.btn-gold:hover:not(:disabled) {
+  background: #fcd34d;
+  border-color: #ffffff;
+}
+
+/* Sound status indicator on mute buttons */
+.btn-sound.is-muted {
+  border-color: rgba(251, 113, 133, 0.65);
+  color: var(--danger);
+}
+
+/* Toast Notification Bar */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom, 18px));
+  transform: translate(-50%, 16px);
+  z-index: 100;
+  padding: 9px 18px;
+  border-radius: var(--radius-md);
+  background: var(--panel-strong);
+  border: 2px solid var(--accent);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-hard-accent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  max-width: min(90vw, 440px);
+  text-align: center;
+}
+
+.toast.show,
+.toast.active {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

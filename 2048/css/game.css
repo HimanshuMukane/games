@@ -1,0 +1,188 @@
+/* ==========================================================================
+   2048 — Gameplay Screen, Responsive Square Board, Tiles & Animations
+   ========================================================================== */
+
+#screen-game.active {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  padding: max(10px, env(safe-area-inset-top, 10px)) clamp(10px, 2.5vw, 28px) max(10px, env(safe-area-inset-bottom, 10px));
+  gap: clamp(8px, 1.5dvh, 16px);
+}
+
+.board-stage {
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+#game.board {
+  position: relative;
+  width: min(92vw, 72dvh, 600px);
+  height: min(92vw, 72dvh, 600px);
+  background: rgba(12, 9, 8, 0.72);
+  border: 2px solid var(--border-dim);
+  border-radius: 16px;
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.65), inset 0 0 26px rgba(0, 0, 0, 0.45);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: visible;
+  cursor: grab;
+}
+
+#game.board:active {
+  cursor: grabbing;
+}
+
+#game.board.shake {
+  animation: boardShake 0.3s ease;
+}
+
+@keyframes boardShake {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-5px, 2px); }
+  50% { transform: translate(5px, -2px); }
+  75% { transform: translate(-3px, -2px); }
+}
+
+.cell-bg {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 225, 196, 0.06);
+  border-radius: 10px;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.32);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.tile {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 900;
+  border-radius: 10px;
+  transition: left 0.11s ease, top 0.11s ease;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  letter-spacing: -0.02em;
+}
+
+.tile.new {
+  animation: tileSpawn 0.18s ease;
+}
+
+.tile.merged {
+  z-index: 3;
+  animation: tileMergePop 0.2s ease;
+}
+
+@keyframes tileSpawn {
+  from {
+    transform: scale(0);
+    opacity: 0.4;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes tileMergePop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+.floater {
+  position: absolute;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.05rem, 2.2vw, 1.45rem);
+  color: var(--gold);
+  text-shadow: 0 0 14px rgba(255, 170, 80, 0.85), 0 2px 6px rgba(0, 0, 0, 0.75);
+  pointer-events: none;
+  transform: translate(-50%, 0);
+  animation: floatUp 0.85s ease-out forwards;
+  z-index: 15;
+  white-space: nowrap;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translate(-50%, 0) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -10px) scale(1.12);
+  }
+  100% {
+    transform: translate(-50%, -54px) scale(1);
+    opacity: 0;
+  }
+}
+
+/* Footer Status & Controls Hint */
+.game-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 6px 14px;
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  border: 1px solid var(--border-subtle);
+  min-height: 0;
+}
+
+.game-status {
+  font-family: var(--font-sans);
+  font-size: clamp(0.7rem, 1vw, 0.82rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.game-controls-hint {
+  font-family: var(--font-sans);
+  font-size: clamp(0.64rem, 0.9vw, 0.74rem);
+  font-weight: 600;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .game-footer {
+    justify-content: center;
+  }
+
+  .game-controls-hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .floater,
+  #game.board.shake {
+    animation: none !important;
+    transition: none !important;
+  }
+}

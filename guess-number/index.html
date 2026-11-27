@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#040714" />
+  <title>Guess Number — Thermal Targeting</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Orbitron:wght@600;800;900&display=swap" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/hud.css" />
+  <link rel="stylesheet" href="css/game.css" />
+  <link rel="stylesheet" href="css/screens.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- HOME SCREEN (#screen-home, 100vw x 100dvh, zero scroll) -->
+    <section id="screen-home" class="screen active" aria-label="Home">
+      <header class="home-header">
+        <div class="home-brand-wrap">
+          <img class="home-emblem" src="assets/ui/emblem.svg" alt="Guess Number Emblem" />
+          <div class="home-brand">
+            <span class="home-kicker">THERMAL RADAR DEDUCTION</span>
+            <h1 class="home-title">GUESS NUMBER</h1>
+          </div>
+        </div>
+
+        <div class="home-header-actions">
+          <div class="range-pill" aria-label="Target Range 1 to 100">RANGE 1–100 · 10 TRIES</div>
+          <button id="btn-home-mute" class="btn btn-ghost btn-sm" type="button" aria-label="Toggle Sound">🔊 SOUND: ON</button>
+        </div>
+      </header>
+
+      <main class="home-stage">
+        <div class="mode-grid" role="listbox" aria-label="Select Game Mode">
+          <!-- Classic Mode Card -->
+          <article id="card-classic" class="mode-card mode-classic is-selected" role="option" aria-selected="true">
+            <div class="mode-card-top">
+              <div class="mode-top-row">
+                <span class="mode-badge">STANDARD</span>
+                <span class="mode-hotkey">[1]</span>
+              </div>
+              <h2 class="mode-name">CLASSIC (1–100)</h2>
+              <p class="mode-best">FEWEST GUESSES: <strong id="home-best-classic">—</strong></p>
+            </div>
+
+            <div class="mode-card-visual">
+              <span class="mode-glyph" aria-hidden="true">1–100</span>
+              <p class="mode-desc">Higher / lower direction clues + thermal closeness meter and warmer/colder shifts across 10 guesses.</p>
+              <div class="mode-tags">
+                <span class="mode-tag">Higher / Lower</span>
+                <span class="mode-tag">Auto-Eliminate</span>
+                <span class="mode-tag">10 Tries</span>
+              </div>
+            </div>
+
+            <div class="mode-actions">
+              <button id="btn-start-classic" class="btn btn-primary" type="button">START CLASSIC ▶</button>
+            </div>
+          </article>
+
+          <!-- Blind Search Mode Card -->
+          <article id="card-blind" class="mode-card mode-blind" role="option" aria-selected="false">
+            <div class="mode-card-top">
+              <div class="mode-top-row">
+                <span class="mode-badge badge-blind">BLIND (+)</span>
+                <span class="mode-hotkey">[2]</span>
+              </div>
+              <h2 class="mode-name">BLIND SEARCH</h2>
+              <p class="mode-best">FEWEST GUESSES: <strong id="home-best-blind">—</strong></p>
+            </div>
+
+            <div class="mode-card-visual">
+              <span class="mode-glyph" aria-hidden="true">◎</span>
+              <p class="mode-desc">Higher / lower arrows removed! Compare warmer/colder shifts and trigger a one-use 20-number neighborhood scanner.</p>
+              <div class="mode-tags">
+                <span class="mode-tag">No Arrows</span>
+                <span class="mode-tag">Warmer / Colder</span>
+                <span class="mode-tag">1× Scanner [H]</span>
+              </div>
+            </div>
+
+            <div class="mode-actions">
+              <button id="btn-start-blind" class="btn btn-amber" type="button">START BLIND SEARCH ▶</button>
+            </div>
+          </article>
+        </div>
+      </main>
+
+      <footer class="home-footer">
+        <div class="control-hint-group">
+          <p class="control-hint"><strong>[1 / 2]</strong> OR <strong>◀ ▶</strong> MODE · <strong>ENTER / SPACE</strong> START</p>
+          <p class="control-hint control-hint-secondary">IN-GAME: <strong>CLICK TILE</strong> OR TYPE <strong>0–9</strong> · <strong>SPACE</strong> MIDPOINT · <strong>H</strong> SCAN · <strong>M</strong> MUTE</p>
+        </div>
+      </footer>
+    </section>
+
+    <!-- GAMEPLAY SCREEN (#screen-play, 100vw x 100dvh, zero scroll) -->
+    <section id="screen-play" class="screen" aria-label="Gameplay">
+      <header id="hud-game" aria-label="Game Status HUD">
+        <div class="hud-left">
+          <span id="hud-mode-tag" class="hud-pill">CLASSIC</span>
+          <div id="hud-tries-wrap" class="hud-stat hud-stat-tries">
+            <span class="hud-stat-label">GUESSES</span>
+            <span id="hud-tries" class="hud-stat-val">10 / 10</span>
+          </div>
+          <div class="hud-stat hud-stat-best">
+            <span class="hud-stat-label">BEST</span>
+            <span id="hud-best" class="hud-stat-val">—</span>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div class="hud-stat hud-stat-range">
+            <span class="hud-stat-label">RANGE</span>
+            <span id="hud-range" class="hud-stat-val">1–100</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-hud-mute" class="btn btn-ghost btn-hud btn-hud-icon" type="button" title="Mute Sound (M)" aria-label="Toggle Sound">🔊</button>
+          <button id="btn-hud-restart" class="btn btn-secondary btn-hud" type="button" title="Restart Round (R)">↻ <span class="btn-hud-text">RESTART</span></button>
+          <button id="btn-hud-pause" class="btn btn-secondary btn-hud" type="button" title="Pause (P / Esc)">❚❚ <span class="btn-hud-text">PAUSE</span></button>
+          <button id="btn-hud-home" class="btn btn-ghost btn-hud" type="button" title="Mode Select">HOME</button>
+        </div>
+      </header>
+
+      <main class="game-stage">
+        <!-- Top Row: Numeric Entry + Thermal Meter & Clues -->
+        <section class="command-row" aria-label="Guess Controls and Thermal Feedback">
+          <div id="guess-entry-box" class="panel-card entry-card">
+            <div class="entry-header">
+              <span class="section-kicker">TARGET INPUT (1–100)</span>
+              <span class="entry-wheel-hint">Type 0–9 · Wheel ±1</span>
+            </div>
+
+            <div class="entry-controls">
+              <button id="btn-step-down" class="btn btn-secondary btn-step-guess" type="button" aria-label="Decrease Guess by 1">−</button>
+              <input id="guessInput" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="?" autocomplete="off" aria-label="Number Guess Input" />
+              <button id="btn-step-up" class="btn btn-secondary btn-step-guess" type="button" aria-label="Increase Guess by 1">+</button>
+            </div>
+
+            <div class="entry-actions">
+              <button id="midBtn" class="btn btn-secondary" type="button" title="Jump to Range Midpoint (Space / Shift+Up)">MID [SPACE]</button>
+              <button id="guessBtn" class="btn btn-primary" type="button">GUESS [ENTER]</button>
+            </div>
+
+            <div id="scanner-row" class="scanner-row" aria-live="polite">
+              <button id="scanBtn" class="btn btn-amber" type="button" disabled>SCAN [H]</button>
+              <div id="scanner-status" class="scanner-status">SCAN READY · MAKE 1 GUESS FIRST</div>
+            </div>
+          </div>
+
+          <div class="panel-card feedback-card" aria-live="polite">
+            <div class="feedback-top">
+              <div class="hint-wrap">
+                <div id="hint-main" class="hint-main">Make your first guess between 1 and 100!</div>
+                <div id="hint-sub" class="hint-sub">Click any tile below, or type <strong>0–9</strong> and press <strong>Enter</strong>.</div>
+              </div>
+              <span id="tier-badge" class="tier-badge">READY</span>
+            </div>
+
+            <div class="temp-meter-wrap">
+              <div class="temp-meter-labels">
+                <span>FREEZING</span>
+                <span>THERMAL PROXIMITY · <strong id="temp-pct" class="temp-pct">0%</strong></span>
+                <span>EXACT</span>
+              </div>
+              <div class="tempbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div id="tempbar-fill" class="tempbar-fill"></div>
+                <div class="tempbar-ticks" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Range Bar -->
+        <section class="panel-card range-bar-card" aria-label="Active Range Indicator">
+          <div class="range-bar-head">
+            <span class="range-bar-title">NUMBER SPECTRUM 1–100</span>
+            <span id="range-bar-span" class="range-bar-span">ACTIVE RANGE: 1 – 100</span>
+          </div>
+          <div id="range-track" class="range-track" aria-hidden="true"></div>
+        </section>
+
+        <!-- Interactive 1–100 Clickable Board -->
+        <section class="panel-card board-card" aria-label="1 to 100 Clickable Guess Board">
+          <div id="number-grid" class="number-grid"></div>
+        </section>
+
+        <!-- Guess History Chips -->
+        <section class="panel-card history-card" aria-label="Guess History">
+          <div id="history-chips" class="history-chips">
+            <span class="history-empty">No guesses logged yet — 10 tries available.</span>
+          </div>
+          <span class="kbd-legend">ARROWS ±1 · SPACE MID · H SCAN · R RESTART · P PAUSE</span>
+        </section>
+      </main>
+    </section>
+
+    <!-- PAUSE MODAL (#screen-pause) -->
+    <section id="screen-pause" class="screen screen-modal" aria-label="Paused">
+      <div class="modal-card modal-compact">
+        <span class="modal-kicker">ROUND SUSPENDED</span>
+        <h2 class="modal-title">PAUSED</h2>
+        <div class="modal-stack">
+          <button id="btn-resume" class="btn btn-primary" type="button">RESUME [P / ESC]</button>
+          <button id="btn-pause-restart" class="btn btn-secondary" type="button">RESTART [R]</button>
+          <button id="btn-pause-home" class="btn btn-ghost" type="button">MODE SELECT</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- END OVERLAY (#screen-end: Victory & Out of Guesses) -->
+    <section id="screen-end" class="screen screen-modal" aria-label="Round Summary">
+      <div class="modal-card">
+        <div class="end-svg-banner">
+          <img id="end-banner-img" src="assets/ui/victory.svg" alt="Round Result Emblem" />
+        </div>
+
+        <span id="end-kicker" class="modal-kicker">TARGET ACQUIRED</span>
+        <h2 id="end-title" class="modal-title">YOU GOT IT!</h2>
+        <p id="end-subtitle" class="modal-subtitle">Pinpointed in 4 guesses.</p>
+        <div id="end-new-best" class="new-best-pill hidden">★ NEW FEWEST-GUESSES RECORD ★</div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">TARGET</span>
+            <strong id="end-target" class="stat-val">42</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">GUESSES</span>
+            <strong id="end-guesses" class="stat-val">4 / 10</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">BEST</span>
+            <strong id="end-best" class="stat-val">4</strong>
+          </div>
+        </div>
+
+        <div id="end-trail" class="end-trail" aria-label="Round Guess Trail"></div>
+
+        <div class="modal-actions-split">
+          <button id="btn-end-home" class="btn btn-ghost" type="button">HOME</button>
+          <button id="btn-end-again" class="btn btn-primary" type="button">PLAY AGAIN ▶</button>
+        </div>
+        <p class="modal-shortcut-hint">ENTER / SPACE PLAY AGAIN · R RESTART · ESC HOME</p>
+      </div>
+    </section>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/config/modes.js"></script>
+  <script src="js/services/storage.js"></script>
+  <script src="js/services/audio.js"></script>
+  <script src="js/game/guess-number.js"></script>
+  <script src="js/ui/screen-manager.js"></script>
+  <script src="js/ui/home-ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

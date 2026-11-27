@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#07101f"/>
+  <rect x="3" y="3" width="58" height="58" rx="11" stroke="#2dd4bf" stroke-width="2.5" stroke-opacity="0.7"/>
+  <!-- Chain connector -->
+  <path d="M21 21 L43 21 L43 43" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.85"/>
+  <!-- Top-left tile -->
+  <rect x="10" y="10" width="20" height="20" rx="5" fill="#fde047"/>
+  <text x="20" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="14" fill="#07101f">4</text>
+  <!-- Top-right tile -->
+  <rect x="34" y="10" width="20" height="20" rx="5" fill="#2dd4bf"/>
+  <text x="44" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="14" fill="#07101f">6</text>
+  <!-- Bottom-left tile -->
+  <rect x="10" y="34" width="20" height="20" rx="5" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8" stroke-width="2"/>
+  <text x="20" y="49" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="14" fill="#e2e8f0">2</text>
+  <!-- Bottom-right tile -->
+  <rect x="34" y="34" width="20" height="20" rx="5" fill="#4ade80"/>
+  <text x="44" y="49" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="14" fill="#07101f">+</text>
+</svg>
